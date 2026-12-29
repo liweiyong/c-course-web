@@ -289,8 +289,9 @@ def build_chapter(c):
     idx = 0
     for t in c['task_cards']:
         idx += 1
+        title = re.sub(r'^任务\s*\d+-\d+\s*', '', t['title'])
         tasks.append('<div class="site-task"><h4>任务 %d-%d　%s</h4><ol>%s</ol><div class="check">验收：%s</div></div>'
-                     % (n, idx, escape(t['title']),
+                     % (n, idx, escape(title),
                         ''.join('<li>%s</li>' % escape(s) for s in t['steps']), escape(t['check'])))
     sec5 = ('<section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收'
             '<span class="meta">%d 张任务卡 · 100 分自评</span></h2>%s</section>' % (c['tasks'], ''.join(tasks)))
@@ -356,9 +357,10 @@ def build_tasks():
         cards = []
         for i, t in enumerate(c['task_cards'], 1):
             total += 1
+            title = re.sub(r'^任务\s*\d+-\d+\s*', '', t['title'])
             cards.append('<div class="site-task"><h4>任务 %d-%d（第 %d 章）　%s</h4><ol>%s</ol>'
                          '<div class="check">验收：%s</div></div>'
-                         % (c['n'], i, c['n'], escape(t['title']),
+                         % (c['n'], i, c['n'], escape(title),
                             ''.join('<li>%s</li>' % escape(s) for s in t['steps']), escape(t['check'])))
         blocks.append('<section class="site-sec"><h2><span class="no">%02d</span>第 %d 章 · %s'
                       '<span class="meta">%d 张卡</span></h2>%s</section>'

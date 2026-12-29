@@ -6,7 +6,7 @@ COURSE = {
     "subtitle": "高职 · 零基础 · 项目任务驱动 · 72 学时",
     "hours": 72,
     "chapters": 12,
-    "tasks": 60,
+    "tasks": 26,
     "brand": "C",
     "project": "青蓝社团成绩与活动管理平台（控制台版）",
     "ide": "Dev-C++ / VS Code + MinGW-w64（GCC）",
@@ -1120,6 +1120,8 @@ int main(void) {
 ]
 
 # 任务数由任务卡实际条目自动汇总，避免手工统计与正文不一致
+for _c in CHAPTERS:
+    _c["tasks"] = len(_c["task_cards"])
 for _m in COURSE["modules"]:
     _m["tasks"] = sum(len(_c["task_cards"]) for _c in CHAPTERS if _c["n"] in _m["chapters"])
 COURSE["tasks"] = sum(len(_c["task_cards"]) for _c in CHAPTERS)

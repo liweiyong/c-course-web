@@ -97,7 +97,7 @@
       "n": 1,
       "title": "走进 C 语言与开发环境",
       "hours": 4,
-      "tasks": 4,
+      "tasks": 2,
       "module": 1,
       "page": "chapters/ch01.html"
     },
@@ -105,7 +105,7 @@
       "n": 2,
       "title": "数据类型、运算符与表达式",
       "hours": 6,
-      "tasks": 5,
+      "tasks": 2,
       "module": 2,
       "page": "chapters/ch02.html"
     },
@@ -113,7 +113,7 @@
       "n": 3,
       "title": "顺序结构与输入输出",
       "hours": 6,
-      "tasks": 5,
+      "tasks": 2,
       "module": 2,
       "page": "chapters/ch03.html"
     },
@@ -121,7 +121,7 @@
       "n": 4,
       "title": "选择结构程序设计",
       "hours": 6,
-      "tasks": 6,
+      "tasks": 2,
       "module": 3,
       "page": "chapters/ch04.html"
     },
@@ -129,7 +129,7 @@
       "n": 5,
       "title": "循环结构程序设计",
       "hours": 8,
-      "tasks": 6,
+      "tasks": 2,
       "module": 3,
       "page": "chapters/ch05.html"
     },
@@ -137,7 +137,7 @@
       "n": 6,
       "title": "数组与字符串",
       "hours": 8,
-      "tasks": 7,
+      "tasks": 2,
       "module": 4,
       "page": "chapters/ch06.html"
     },
@@ -145,7 +145,7 @@
       "n": 7,
       "title": "函数与模块化程序设计",
       "hours": 8,
-      "tasks": 6,
+      "tasks": 2,
       "module": 5,
       "page": "chapters/ch07.html"
     },
@@ -153,7 +153,7 @@
       "n": 8,
       "title": "预处理命令与工程组织",
       "hours": 4,
-      "tasks": 3,
+      "tasks": 2,
       "module": 5,
       "page": "chapters/ch08.html"
     },
@@ -161,7 +161,7 @@
       "n": 9,
       "title": "指针与动态内存",
       "hours": 8,
-      "tasks": 6,
+      "tasks": 2,
       "module": 6,
       "page": "chapters/ch09.html"
     },
@@ -169,7 +169,7 @@
       "n": 10,
       "title": "结构体、共用体与枚举",
       "hours": 6,
-      "tasks": 4,
+      "tasks": 2,
       "module": 6,
       "page": "chapters/ch10.html"
     },
@@ -177,7 +177,7 @@
       "n": 11,
       "title": "文件操作与程序调试",
       "hours": 4,
-      "tasks": 4,
+      "tasks": 2,
       "module": 7,
       "page": "chapters/ch11.html"
     },
