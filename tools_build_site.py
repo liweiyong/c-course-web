@@ -124,206 +124,52 @@ def write(path, text):
 
 
 def build_index():
-    """按《Java程序设计》参考站首页七段式版式重构，内容全部采用 C 课程真实口径。"""
-    p = []
-    hd = header('index.html', '《C程序设计》课程教学网站 · 课程首页')
-    hd = hd.replace('<link rel="stylesheet"',
-                    '<meta name="description" content="《C程序设计》课程教学网站：高职计算机类专业零基础课程，'
-                    '72 学时、8 个教学模块、12 章、26 个实训任务，含完整章节页面、课程目录与配套资源。">\n'
-                    '<link rel="stylesheet"', 1)
-    p.append(hd)
-    p.append(crumb([('首页', None)]))
-    p.append('<main class="site-wrap">')
+    """按已上线《Java程序设计》现代简约风格重构首页，数据全部来自 content_data.py。"""
+    tpl = open(os.path.join(DST, 'home_template.html'), encoding='utf-8').read()
+    assert COURSE['chapters'] == 12 and COURSE['hours'] == 72 and COURSE['tasks'] == 26
 
-    # 顶部标题区
-    p.append(
-        '<div class="site-title">'
-        '<h1>《C程序设计》课程</h1>'
-        '<p class="lead">高职计算机类专业 · <b>零基础适用</b> · 项目任务驱动体例 · 共 <b>%d 学时</b>，'
-        '按"<b>%d 个教学模块 · %d 章 · %d 个实训任务</b>"组织教学。每一章都是一条完整的业务线：'
-        '从需求做到可编译运行的程序，代码逐行可跑、GCC 报错原文可查。</p>'
-        '<p class="site-crumbs-line">技术底座：Dev-C++ / VS Code ＋ MinGW-w64（GCC 13.x）＋ C11 标准 ＋ GDB 调试'
-        '　｜　贯穿项目：%s　｜　双 AI 教学：Qoder CN ＋ DeepSeek</p>'
-        '<div class="site-chips">'
-        '<span class="site-chip b">%d 个教学模块</span>'
-        '<span class="site-chip b">%d 章</span>'
-        '<span class="site-chip b">%d 个实训任务</span>'
-        '<span class="site-chip g">8 段式统一体例</span>'
-        '<span class="site-chip g">代码零占位</span>'
-        '<span class="site-chip o">双 AI 融入每个任务</span>'
-        '</div>'
-        '<div class="site-actions">'
-        '<a class="site-btn" href="chapters.html">进入课程目录</a>'
-        '<a class="site-btn ghost" href="resources.html">配套资源</a>'
-        '<a class="site-btn ghost" href="companion/learn-outline.html">学习提纲</a>'
-        '<a class="site-btn ghost" href="companion/tasks.html">学习任务卡</a>'
-        '</div></div>'
-        % (COURSE['hours'], len(COURSE['modules']), COURSE['chapters'], COURSE['tasks'],
-           escape(COURSE['project']), len(COURSE['modules']), COURSE['chapters'], COURSE['tasks'])
-    )
-
-    # 一、课程概览
-    p.append(
-        '<div class="site-sec"><h2><span class="no">一</span>课程概览</h2>'
-        '<div class="site-grid2"><div>'
-        '<h3>课程定位</h3>'
-        '<p>面向高职计算机类专业零基础学生，以"能做出东西"为目标组织内容：每章围绕一条真实业务线展开，'
-        '从情境导入出发，经知识储备、实训任务、报错诊断，落到可编译运行的控制台交付物。</p>'
-        '<p>C 语言把"<b>数据怎么存、程序怎么跑、内存怎么用</b>"摊开给初学者看。它不依赖庞大框架，'
-        '却能解释后续 Java、Python、Kotlin 中的数组、栈帧、引用与异常；全书聚焦三件事：'
-        '把语言基础打牢、把指针与动态内存用稳、用结构体与文件做出可持久化的管理程序。</p>'
-        '<p class="note">贯穿项目：%s。从第 1 章的个人名片到第 12 章的学生成绩管理系统，'
-        '同一条业务线逐章生长，最终交付菜单驱动的完整控制台应用。</p>'
-        '</div><div>'
-        '<h3>技术底座（全书统一）</h3>'
-        '<table class="site-tbl"><thead><tr><th style="width:108px;">类别</th><th>选定技术</th></tr></thead>'
-        '<tbody>'
-        '<tr><td>开发工具</td><td>Dev-C++ 5.11 或 VS Code ＋ C/C++ 扩展 ＋ Git</td></tr>'
-        '<tr><td>语言标准</td><td>C11（ISO/IEC 9899:2011），编译参数 <code>-std=c11</code></td></tr>'
-        '<tr><td>编译器</td><td>GCC 13.x（MinGW-w64），统一开启 <code>-Wall</code> 并关注每条警告</td></tr>'
-        '<tr><td>调试工具</td><td>GDB（<code>gcc -g -Wall</code>）＋ IDE 断点与变量监视</td></tr>'
-        '<tr><td>构建方式</td><td><code>gcc -std=c11 -Wall -g main.c -o main</code>，零第三方库</td></tr>'
-        '<tr><td>贯穿数据</td><td>%s（成员姓名、成绩、活动分类跨章口径一致）</td></tr>'
-        '</tbody></table>'
-        '</div></div></div>'
-        % (escape(COURSE['project']), escape(COURSE['project']))
-    )
-
-    # 二、8 段式教学流程
-    flow = [
-        ('一', '学习目标', '知道本章要会什么（知识 / 能力 / 素养三类目标，逐条可检验）'),
-        ('二', '需求工单', '进入贯穿项目的一条真实需求，明确本章要交付什么程序'),
-        ('三', '知识储备', '按小节学够完成任务所必需的知识点，配可编译 C 示例'),
-        ('四', '本章知识地图', '用分组速查表核对本章知识点是否全部覆盖，便于考前复盘'),
-        ('五', '实训任务与验收', '按任务卡动手做，逐条勾选 100 分制验收标准'),
-        ('六', '高频报错与调试', '对照真实 GCC 报错原文，先查行号与符号，再定位根因'),
-        ('七', '习题、自检与 AI 助学', '完成巩固题，用 AI 提问示例追问概念与变式，人工验证结论'),
-        ('八', '本章小结', '一页收束核心结论，跑通全部代码后再进入下一章'),
+    stage_def = [
+        ('stage1', '基础阶段', 'basic', [1, 2, 3]),
+        ('stage2', '构造与模块化', 'basic', [4, 5]),
+        ('stage3', '内存与持久化', 'advanced', [6, 7]),
+        ('stage4', '综合实战', 'project', [8]),
     ]
-    flow_rows = ''.join('<tr><td class="c">%s</td><td>%s</td><td>%s</td></tr>'
-                        % (a, escape(b), escape(c)) for a, b, c in flow)
-    p.append(
-        '<div class="site-sec"><h2><span class="no">二</span>8 段式教学流程</h2>'
-        '<p>每一章都按下面的固定顺序写，学生跟着走一遍就能完成一章的学习闭环；'
-        '每个实训任务内部再按"<b>要求 → 步骤 → 运行 → 讲解 → 改错 → AI 验证</b>"六件套展开。</p>'
-        '<table class="site-tbl">'
-        '<thead><tr><th style="width:52px;">序</th><th style="width:150px;">板块</th>'
-        '<th>学生要完成的事</th></tr></thead><tbody>%s</tbody></table></div>' % flow_rows
-    )
+    mod_stage = {}
+    for key, label, color, idxs in stage_def:
+        for m in COURSE['modules']:
+            if m['idx'] in idxs:
+                for n in m['chapters']:
+                    mod_stage[n] = (key, label, color)
 
-    # 三、模块与章节
-    stages = [
-        ('基础阶段', [1, 2, 3]),
-        ('构造与模块化', [4, 5]),
-        ('内存与持久化', [6, 7]),
-        ('综合实战', [8]),
-    ]
-    st_rows = []
-    for label, idxs in stages:
-        ms = [m for m in COURSE['modules'] if m['idx'] in idxs]
-        ch_n = sum(len(m['chapters']) for m in ms)
-        hrs = sum(m['hours'] for m in ms)
-        tsk = sum(m['tasks'] for m in ms)
-        st_rows.append('<tr><td>%s</td><td class="c">%d</td><td class="c">%d</td>'
-                       '<td class="c">%d</td><td class="c">%d</td></tr>'
-                       % (label, len(ms), ch_n, hrs, tsk))
-    mods = []
-    for m in COURSE['modules']:
-        lis = ''.join('<li><span class="n">第 %d 章</span><a href="chapters/ch%02d.html">%s</a></li>'
-                      % (n, n, escape(next(c['title'] for c in CHAPTERS if c['n'] == n)))
-                      for n in m['chapters'])
-        first, last = min(m['chapters']), max(m['chapters'])
-        mods.append(
-            '<div class="site-modcard"><div class="hd"><b>%s</b>'
-            '<span>第 %d–%d 章 · %d 章 · %d 学时 · %d 个任务</span></div><ul>%s</ul></div>'
-            % (escape(m['name']), first, last, len(m['chapters']), m['hours'], m['tasks'], lis)
+    tabs = ['<button class="tab active" role="tab" aria-selected="true" data-filter="all">全部</button>']
+    for key, label, color, idxs in stage_def:
+        tabs.append('<button class="tab" role="tab" aria-selected="false" data-filter="%s">%s</button>' % (key, label))
+
+    cards = []
+    for i, c in enumerate(CHAPTERS):
+        key, label, color = mod_stage[c['n']]
+        desc = c['summary']
+        if len(desc) > 46:
+            desc = desc[:46] + '…'
+        cards.append(
+            '<a class="chapter-card" href="chapters/ch%02d.html" data-group="%s" '
+            'style="display:block;text-decoration:none;color:inherit;animation-delay:%dms">'
+            '<div class="chapter-top">'
+            '<span class="chapter-no">CHAPTER %02d</span>'
+            '<span class="chapter-tag %s">%s</span></div>'
+            '<h3>%s</h3><p class="chapter-desc">%s</p>'
+            '<div class="chapter-meta">'
+            '<span><svg><use href="#i-clock"/></svg>%d 课时</span>'
+            '<span><svg><use href="#i-book"/></svg>%d 个任务</span>'
+            '<span class="chapter-play"><svg><use href="#i-play"/></svg></span></div>'
+            '<div class="chapter-progress"><i style="width:0%%"></i></div></a>'
+            % (c['n'], key, i * 25, c['n'], color, label, escape(c['title']),
+               escape(desc), c['hours'], c['tasks'])
         )
-    p.append(
-        '<div class="site-sec"><h2><span class="no">三</span>模块与章节'
-        '<span class="meta">共 %d 章 · %d 个实训任务</span></h2>'
-        '<table class="site-tbl">'
-        '<thead><tr><th>阶段</th><th class="c">模块数</th><th class="c">章数</th>'
-        '<th class="c">学时</th><th class="c">实训任务</th></tr></thead>'
-        '<tbody>%s</tbody></table>'
-        '<p class="note">点击任意章名进入该章页面；也可以先到"课程目录"按关键词筛选。</p>'
-        '<div class="site-cards">%s</div></div>'
-        % (COURSE['chapters'], COURSE['tasks'], ''.join(st_rows), ''.join(mods))
-    )
 
-    # 四、代码与规范（两段示例逐字取自教材正文）
-    c9 = CHAPTERS[8]['knowledge'][2]['code']
-    c11 = CHAPTERS[10]['knowledge'][0]['code']
-    code9 = code_block('第 9 章 · %s　·　逐字取自教材正文' % c9['cap'], c9['src'])
-    code11 = code_block('第 11 章 · %s　·　逐字取自教材正文' % c11['cap'], c11['src'])
-    p.append(
-        '<div class="site-sec"><h2><span class="no">四</span>代码与规范</h2>'
-        '<p>全书代码遵循三条硬规矩：<b>① 零占位</b>——所有代码都能直接复制进 Dev-C++ 或 GCC 编译运行；'
-        '<b>② 报错原文</b>——"故意写错"的示例也贴真实编译器输出（如 <code>expected \';\' before</code>、'
-        '<code>segmentation fault</code>）；<b>③ 口径一致</b>——跨章共用同一份贯穿项目数据'
-        '（<code>%s</code>）。代码块按 C 语法着色：<b>关键字</b>、<b>类型</b>、<b>字符串</b>、'
-        '<b>数字</b>、<b>注释</b>、<b>函数名</b>用不同颜色区分。</p>'
-        '<p class="note">下面两段代码逐字取自教材正文，可点代码块右上角图标一键复制，直接粘进编辑器编译。</p>'
-        '%s%s</div>'
-        % (escape(COURSE['project']), code9, code11)
-    )
-
-    # 五、双 AI 教学
-    p.append(
-        '<div class="site-sec"><h2><span class="no">五</span>双 AI 教学</h2>'
-        '<div class="site-grid2"><div>'
-        '<h3>Qoder CN：编码期用</h3>'
-        '<p>生成代码骨架、补全样板、给出多种写法对照。用法要点：先自己写一遍再让 AI 优化，'
-        '然后把生成的代码"<b>读懂、跑通、改坏它</b>"。</p>'
-        '</div><div>'
-        '<h3>DeepSeek：答疑期用</h3>'
-        '<p>解释 GCC 报错含义、追问指针与内存知识点、出变式题。用法要点：提问要带上'
-        '"我做了什么 / 看到什么报错 / 期望什么"，别直接要答案。</p>'
-        '</div></div>'
-        '<p><b>人工验证要点（每处 AI 融入点都要做）</b>：跑通 → 读懂 → 改坏它。三条红线：'
-        '<b>不代写</b>（作业与考核不许 AI 代做）、<b>不泄密</b>（不许把真实数据、账号密钥贴给外部模型）、'
-        '<b>不盲信</b>（AI 给的代码必须经 GCC 编译验证）。</p></div>'
-    )
-
-    # 六、站点结构
-    site_rows = [
-        ('<code>index.html</code>', '课程首页（当前页）：课程概览、教学流程、模块导航、代码规范、双 AI 教学'),
-        ('<code>chapters.html</code>', '课程目录：%d 个模块 × %d 章，含学时 / 任务 / 知识点，支持关键词筛选' % (len(COURSE['modules']), COURSE['chapters'])),
-        ('<code>resources.html</code>', '配套资源：学习提纲、学习任务卡、附件册与编译环境说明'),
-        ('<code>chapters/ch01.html … ch%02d.html</code>' % COURSE['chapters'], '%d 个章节页，即教材各章正文（含页内导航与上一章 / 下一章翻页）' % COURSE['chapters']),
-        ('<code>companion/learn-outline.html</code>', '学习提纲：六阶段自学路线（含建议投入学时与通关标准）'),
-        ('<code>companion/tasks.html</code>', '%d 个学习任务卡（学习者认领 · 自学通关）' % COURSE['tasks']),
-        ('<code>companion/appendix.html</code>', '教材附件册（ASCII 表、运算符优先级、标准库、真实报错索引与二级对照）'),
-        ('<code>assets/css/site.css</code><br><code>assets/js/site.js</code>', '站点统一样式与脚本（代码复制、目录筛选、打印适配）；零第三方库、零动画'),
-    ]
-    tbl_rows = ''.join('<tr><td>%s</td><td>%s</td></tr>' % (a, b) for a, b in site_rows)
-    p.append(
-        '<div class="site-sec"><h2><span class="no">六</span>站点结构</h2>'
-        '<p>站点与教材结构一一对应：3 个门户页 ＋ %d 个章节页 ＋ 3 个配套文档页。</p>'
-        '<table class="site-tbl"><thead><tr><th style="width:262px;">页面</th><th>说明</th></tr></thead>'
-        '<tbody>%s</tbody></table></div>' % (COURSE['chapters'], tbl_rows)
-    )
-
-    # 七、使用说明
-    p.append(
-        '<div class="site-sec"><h2><span class="no">七</span>使用说明</h2>'
-        '<ol>'
-        '<li>用浏览器打开 <code>index.html</code> 即进入课程首页；从"课程目录"选章，或在目录页顶部输入框按关键词筛选'
-        '（支持章号、章名、模块名）。</li>'
-        '<li>章节页内：按 <b>8 段式顺序</b>自上而下学习；页面底部是<b>上一章 / 下一章</b>翻页；'
-        '代码块右上角图标可<b>一键复制</b>。</li>'
-        '<li>需要纸面材料时，直接用浏览器<b>打印 / 导出 PDF</b>：站点导航自动隐藏，代码块不会被跨页截断。</li>'
-        '</ol>'
-        '<p class="note">本站点零依赖、零动画，双击 <code>index.html</code> 即可离线阅读，'
-        '也可直接托管到 GitHub Pages 在线访问。</p></div>'
-    )
-
-    p.append('</main>')
-    p.append('<nav class="site-pager"><div class="si"><span class="ph"></span>'
-             '<a class="mid" href="chapters.html">进入课程目录</a><span class="ph"></span></div></nav>')
-    p.append(footer())
-    html = ''.join(p)
+    html = tpl.replace('@@TABS@@', ''.join(tabs)).replace('@@CHAPTERS@@', ''.join(cards))
     write('index.html', html)
-    print('built index.html')
+    print('built index.html (Java-style modern hero)')
 
 
 def build_chapters_index():

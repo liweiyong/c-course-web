@@ -1,57 +1,382 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>《C程序设计》课程教学网站 · 课程首页</title>
-<meta name="description" content="《C程序设计》课程教学网站：高职计算机类专业零基础课程，72 学时、8 个教学模块、12 章、26 个实训任务，含完整章节页面、课程目录与配套资源。">
-<link rel="stylesheet" href="assets/css/site.css">
-<script src="assets/js/site.js" defer></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="《C程序设计》课程教学网 · 12 章 · 72 学时 · 8 个教学模块 · 26 个实训任务" />
+  <title>C 程序设计 · 课程教学网</title>
+  <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="index.html" class="on">首页</a><a href="chapters.html">课程目录</a><a href="resources.html">配套资源</a><a href="companion/learn-outline.html">学习提纲</a><a href="companion/tasks.html">学习任务卡</a><a href="companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><b>首页</b></div></div><main class="site-wrap"><div class="site-title"><h1>《C程序设计》课程</h1><p class="lead">高职计算机类专业 · <b>零基础适用</b> · 项目任务驱动体例 · 共 <b>72 学时</b>，按"<b>8 个教学模块 · 12 章 · 26 个实训任务</b>"组织教学。每一章都是一条完整的业务线：从需求做到可编译运行的程序，代码逐行可跑、GCC 报错原文可查。</p><p class="site-crumbs-line">技术底座：Dev-C++ / VS Code ＋ MinGW-w64（GCC 13.x）＋ C11 标准 ＋ GDB 调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）　｜　双 AI 教学：Qoder CN ＋ DeepSeek</p><div class="site-chips"><span class="site-chip b">8 个教学模块</span><span class="site-chip b">12 章</span><span class="site-chip b">26 个实训任务</span><span class="site-chip g">8 段式统一体例</span><span class="site-chip g">代码零占位</span><span class="site-chip o">双 AI 融入每个任务</span></div><div class="site-actions"><a class="site-btn" href="chapters.html">进入课程目录</a><a class="site-btn ghost" href="resources.html">配套资源</a><a class="site-btn ghost" href="companion/learn-outline.html">学习提纲</a><a class="site-btn ghost" href="companion/tasks.html">学习任务卡</a></div></div><div class="site-sec"><h2><span class="no">一</span>课程概览</h2><div class="site-grid2"><div><h3>课程定位</h3><p>面向高职计算机类专业零基础学生，以"能做出东西"为目标组织内容：每章围绕一条真实业务线展开，从情境导入出发，经知识储备、实训任务、报错诊断，落到可编译运行的控制台交付物。</p><p>C 语言把"<b>数据怎么存、程序怎么跑、内存怎么用</b>"摊开给初学者看。它不依赖庞大框架，却能解释后续 Java、Python、Kotlin 中的数组、栈帧、引用与异常；全书聚焦三件事：把语言基础打牢、把指针与动态内存用稳、用结构体与文件做出可持久化的管理程序。</p><p class="note">贯穿项目：青蓝社团成绩与活动管理平台（控制台版）。从第 1 章的个人名片到第 12 章的学生成绩管理系统，同一条业务线逐章生长，最终交付菜单驱动的完整控制台应用。</p></div><div><h3>技术底座（全书统一）</h3><table class="site-tbl"><thead><tr><th style="width:108px;">类别</th><th>选定技术</th></tr></thead><tbody><tr><td>开发工具</td><td>Dev-C++ 5.11 或 VS Code ＋ C/C++ 扩展 ＋ Git</td></tr><tr><td>语言标准</td><td>C11（ISO/IEC 9899:2011），编译参数 <code>-std=c11</code></td></tr><tr><td>编译器</td><td>GCC 13.x（MinGW-w64），统一开启 <code>-Wall</code> 并关注每条警告</td></tr><tr><td>调试工具</td><td>GDB（<code>gcc -g -Wall</code>）＋ IDE 断点与变量监视</td></tr><tr><td>构建方式</td><td><code>gcc -std=c11 -Wall -g main.c -o main</code>，零第三方库</td></tr><tr><td>贯穿数据</td><td>青蓝社团成绩与活动管理平台（控制台版）（成员姓名、成绩、活动分类跨章口径一致）</td></tr></tbody></table></div></div></div><div class="site-sec"><h2><span class="no">二</span>8 段式教学流程</h2><p>每一章都按下面的固定顺序写，学生跟着走一遍就能完成一章的学习闭环；每个实训任务内部再按"<b>要求 → 步骤 → 运行 → 讲解 → 改错 → AI 验证</b>"六件套展开。</p><table class="site-tbl"><thead><tr><th style="width:52px;">序</th><th style="width:150px;">板块</th><th>学生要完成的事</th></tr></thead><tbody><tr><td class="c">一</td><td>学习目标</td><td>知道本章要会什么（知识 / 能力 / 素养三类目标，逐条可检验）</td></tr><tr><td class="c">二</td><td>需求工单</td><td>进入贯穿项目的一条真实需求，明确本章要交付什么程序</td></tr><tr><td class="c">三</td><td>知识储备</td><td>按小节学够完成任务所必需的知识点，配可编译 C 示例</td></tr><tr><td class="c">四</td><td>本章知识地图</td><td>用分组速查表核对本章知识点是否全部覆盖，便于考前复盘</td></tr><tr><td class="c">五</td><td>实训任务与验收</td><td>按任务卡动手做，逐条勾选 100 分制验收标准</td></tr><tr><td class="c">六</td><td>高频报错与调试</td><td>对照真实 GCC 报错原文，先查行号与符号，再定位根因</td></tr><tr><td class="c">七</td><td>习题、自检与 AI 助学</td><td>完成巩固题，用 AI 提问示例追问概念与变式，人工验证结论</td></tr><tr><td class="c">八</td><td>本章小结</td><td>一页收束核心结论，跑通全部代码后再进入下一章</td></tr></tbody></table></div><div class="site-sec"><h2><span class="no">三</span>模块与章节<span class="meta">共 12 章 · 26 个实训任务</span></h2><table class="site-tbl"><thead><tr><th>阶段</th><th class="c">模块数</th><th class="c">章数</th><th class="c">学时</th><th class="c">实训任务</th></tr></thead><tbody><tr><td>基础阶段</td><td class="c">3</td><td class="c">5</td><td class="c">30</td><td class="c">10</td></tr><tr><td>构造与模块化</td><td class="c">2</td><td class="c">3</td><td class="c">20</td><td class="c">6</td></tr><tr><td>内存与持久化</td><td class="c">2</td><td class="c">3</td><td class="c">18</td><td class="c">6</td></tr><tr><td>综合实战</td><td class="c">1</td><td class="c">1</td><td class="c">4</td><td class="c">4</td></tr></tbody></table><p class="note">点击任意章名进入该章页面；也可以先到"课程目录"按关键词筛选。</p><div class="site-cards"><div class="site-modcard"><div class="hd"><b>模块一 · 启航：C 语言与开发环境</b><span>第 1–1 章 · 1 章 · 4 学时 · 2 个任务</span></div><ul><li><span class="n">第 1 章</span><a href="chapters/ch01.html">走进 C 语言与开发环境</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块二 · 数据与输入输出</b><span>第 2–3 章 · 2 章 · 12 学时 · 4 个任务</span></div><ul><li><span class="n">第 2 章</span><a href="chapters/ch02.html">数据类型、运算符与表达式</a></li><li><span class="n">第 3 章</span><a href="chapters/ch03.html">顺序结构与输入输出</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块三 · 程序流程控制</b><span>第 4–5 章 · 2 章 · 14 学时 · 4 个任务</span></div><ul><li><span class="n">第 4 章</span><a href="chapters/ch04.html">选择结构程序设计</a></li><li><span class="n">第 5 章</span><a href="chapters/ch05.html">循环结构程序设计</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块四 · 数组与字符串</b><span>第 6–6 章 · 1 章 · 8 学时 · 2 个任务</span></div><ul><li><span class="n">第 6 章</span><a href="chapters/ch06.html">数组与字符串</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块五 · 函数与模块化</b><span>第 7–8 章 · 2 章 · 12 学时 · 4 个任务</span></div><ul><li><span class="n">第 7 章</span><a href="chapters/ch07.html">函数与模块化程序设计</a></li><li><span class="n">第 8 章</span><a href="chapters/ch08.html">预处理命令与工程组织</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块六 · 指针与复杂类型</b><span>第 9–10 章 · 2 章 · 14 学时 · 4 个任务</span></div><ul><li><span class="n">第 9 章</span><a href="chapters/ch09.html">指针与动态内存</a></li><li><span class="n">第 10 章</span><a href="chapters/ch10.html">结构体、共用体与枚举</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块七 · 文件与程序调试</b><span>第 11–11 章 · 1 章 · 4 学时 · 2 个任务</span></div><ul><li><span class="n">第 11 章</span><a href="chapters/ch11.html">文件操作与程序调试</a></li></ul></div><div class="site-modcard"><div class="hd"><b>模块八 · 综合实战与验收</b><span>第 12–12 章 · 1 章 · 4 学时 · 4 个任务</span></div><ul><li><span class="n">第 12 章</span><a href="chapters/ch12.html">综合实战：学生成绩管理系统</a></li></ul></div></div></div><div class="site-sec"><h2><span class="no">四</span>代码与规范</h2><p>全书代码遵循三条硬规矩：<b>① 零占位</b>——所有代码都能直接复制进 Dev-C++ 或 GCC 编译运行；<b>② 报错原文</b>——"故意写错"的示例也贴真实编译器输出（如 <code>expected ';' before</code>、<code>segmentation fault</code>）；<b>③ 口径一致</b>——跨章共用同一份贯穿项目数据（<code>青蓝社团成绩与活动管理平台（控制台版）</code>）。代码块按 C 语法着色：<b>关键字</b>、<b>类型</b>、<b>字符串</b>、<b>数字</b>、<b>注释</b>、<b>函数名</b>用不同颜色区分。</p><p class="note">下面两段代码逐字取自教材正文，可点代码块右上角图标一键复制，直接粘进编辑器编译。</p><div class="codecap">第 9 章 · 例 9-3　dynamic.c：按实际人数动态存成绩　·　逐字取自教材正文</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
-<span class="kw">#include</span> &lt;stdlib.h&gt;
 
-<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
-    <span class="typ">int</span> n;
-    <span class="fn">printf</span>(<span class="str">&quot;请输入成员人数：&quot;</span>);
-    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt;= <span class="num">0</span>) { <span class="kw">return</span> <span class="num">1</span>; }
+  <!-- ========== 图标库（内联 SVG，零外链依赖） ========== -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="3"/><circle cx="18" cy="5" r="3"/><path d="M6 16V8a4 4 0 0 1 4-4h5"/><path d="M18 8v8a4 4 0 0 1-4 4H9"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 3 14 9-14 9V3z"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  </svg>
 
-    <span class="typ">int</span> *scores = (<span class="typ">int</span> *)<span class="fn">malloc</span>((size_t)n * <span class="kw">sizeof</span>(<span class="typ">int</span>));
-    <span class="kw">if</span> (scores == NULL) {
-        <span class="fn">printf</span>(<span class="str">&quot;内存申请失败\n&quot;</span>);
-        <span class="kw">return</span> <span class="num">1</span>;
-    }
-    <span class="typ">int</span> sum = <span class="num">0</span>;
-    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
-        <span class="fn">printf</span>(<span class="str">&quot;第 %d 人成绩：&quot;</span>, i + <span class="num">1</span>);
-        <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;scores[i]);
-        sum += scores[i];
-    }
-    <span class="fn">printf</span>(<span class="str">&quot;平均分=%.2f\n&quot;</span>, (<span class="typ">double</span>)sum / n);
-    <span class="fn">free</span>(scores);
-    scores = NULL;
-    <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><div class="codecap">第 11 章 · 例 11-1　file_write.c：写入成绩文件　·　逐字取自教材正文</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+  <!-- ========== 顶部导航 ========== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="返回首页">
+        <span class="brand-mark" aria-hidden="true"><svg><use href="#i-code"/></svg></span>
+        <span class="brand-text">C <small>程序设计</small></span>
+      </a>
 
-<span class="kw">typedef</span> <span class="typ">struct</span> {
-    <span class="typ">char</span> name[<span class="num">20</span>];
-    <span class="typ">int</span> score;
-} Member;
+      <nav class="nav-links" id="navLinks" aria-label="主导航">
+        <a href="#overview">课程概览</a>
+        <a href="#features">课程特色</a>
+        <a href="#chapters">章节目录</a>
+        <a href="#ai-lab">AI 加油站</a>
+        <a href="#resources">配套资源</a>
+        <a href="#path">学习路径</a>
+      </nav>
 
-<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
-    Member a[<span class="num">3</span>] = {{<span class="str">&quot;李小明&quot;</span>, <span class="num">88</span>}, {<span class="str">&quot;张雨桐&quot;</span>, <span class="num">92</span>}, {<span class="str">&quot;王晨&quot;</span>, <span class="num">71</span>}};
-    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;members.txt&quot;</span>, <span class="str">&quot;w&quot;</span>);
-    <span class="kw">if</span> (fp == NULL) {
-        <span class="fn">printf</span>(<span class="str">&quot;文件打开失败\n&quot;</span>);
-        <span class="kw">return</span> <span class="num">1</span>;
+      <div class="nav-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="切换深浅主题" title="切换主题">
+          <svg class="icon-sun"><use href="#i-sun"/></svg>
+          <svg class="icon-moon"><use href="#i-moon"/></svg>
+        </button>
+        <a class="btn btn-primary btn-sm nav-cta" href="#chapters">开始学习<svg class="i-xs"><use href="#i-arrow"/></svg></a>
+        <button class="icon-btn menu-toggle" id="menuToggle" type="button" aria-label="打开菜单" aria-expanded="false">
+          <svg class="icon-menu"><use href="#i-menu"/></svg>
+          <svg class="icon-close"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== Hero 主视觉 ========== -->
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="grid-lines" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-copy reveal">
+          <span class="badge"><span class="badge-dot"></span>2026 全新体系 · 12 章 · 72 学时</span>
+          <h1>从零开始<br /><span class="gradient-text">写好 C 程序</span></h1>
+          <p class="hero-lead">面向零基础学习者的任务驱动式课程。C11 + GCC + AI 辅助，跟着做、跟着练，一步一步做出能编译运行的真实项目。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#chapters">免费开始学习<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn-outline btn-lg" href="#ai-lab"><svg class="i-sm"><use href="#i-spark"/></svg>了解 AI 加油站</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatars" aria-hidden="true"><span>L</span><span>H</span><span>M</span><span>+</span></div>
+            <div class="proof-text"><strong>8</strong> 大模块阶梯递进 <span class="sep">·</span> <strong>26</strong> 个实训任务</div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal" aria-hidden="true">
+          <div class="visual-halo"></div>
+          <div class="phone">
+            <div class="phone-screen">
+              <div class="phone-bar"><span>9:41</span><span class="phone-dots"><i></i><i></i><i></i></span></div>
+              <div class="phone-title">我的学习</div>
+              <div class="phone-progress">
+                <div class="pp-top"><span>本周学习目标</span><b>68%</b></div>
+                <div class="pp-bar"><i></i></div>
+              </div>
+              <div class="phone-cards">
+                <div class="pcard"><span class="pcard-ico blue"><svg><use href="#i-code"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico cyan"><svg><use href="#i-spark"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+                <div class="pcard"><span class="pcard-ico purple"><svg><use href="#i-book"/></svg></span><span class="pcard-lines"><i></i><i></i></span></div>
+              </div>
+              <div class="phone-tabbar"><i class="on"></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+          <div class="float-card fc-code">
+            <div class="fc-head"><i></i><i></i><i></i></div>
+            <pre><span class="c-key">#include</span> &lt;stdio.h&gt;
+<span class="c-name">int</span> <span class="c-fn">main</span>(<span class="c-key">void</span>) {
+    printf(<span class="c-str">"Hello, C!"</span>);
+    <span class="c-key">return</span> <span class="c-num">0</span>;
+}</pre>
+          </div>
+          <div class="float-card fc-badge"><span class="fcb-ico"><svg><use href="#i-check"/></svg></span><span><b>第 5 章已完成</b><small>继续第 6 章 →</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 数据概览 ========== -->
+    <section class="stats" id="overview">
+      <div class="container stats-grid">
+        <div class="stat reveal"><div class="stat-num">12<span>章</span></div><div class="stat-label">体系化课程章节</div></div>
+        <div class="stat reveal"><div class="stat-num">72<span>课时</span></div><div class="stat-label">理论＋实训一体化教学</div></div>
+        <div class="stat reveal"><div class="stat-num">26<span>+</span></div><div class="stat-label">贯穿全书的实训任务</div></div>
+        <div class="stat reveal"><div class="stat-num">AI<span> 助学</span></div><div class="stat-label">Qoder CN ＋ DeepSeek 双 AI</div></div>
+      </div>
+    </section>
+
+    <!-- ========== 课程特色 ========== -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">WHY THIS COURSE</span>
+          <h2>为零基础设计，为真实岗位负责</h2>
+          <p>72 学时、8 大模块、12 章、26 个实训任务——把时间留给能上手的能力，而不是一味追"全"。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>零基础起步</h3>
+            <p>面向高职计算机类专业，从 C 语言概述、Dev-C++ / VS Code + MinGW-w64 环境搭建与第一个控制台程序讲起，每一步都踩在前一步的基石上。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-2"><svg><use href="#i-play"/></svg></span>
+            <h3>任务驱动，做中学</h3>
+            <p>26 个实训任务贯穿全书，每章按"目标—工单—储备—地图—任务—报错—习题—小结"8 段式组织，学一个知识点就交付一个能编译运行的作品。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-3"><svg><use href="#i-code"/></svg></span>
+            <h3>双 AI 全程陪跑</h3>
+            <p>Qoder CN 管编码期、DeepSeek 管答疑期；每章专设"习题、自检与 AI 助学"，看不懂的指针、调不通的报错都有人搭把手。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-4"><svg><use href="#i-layers"/></svg></span>
+            <h3>一条工具链走到底</h3>
+            <p>C11 标准 + GCC 13.x + GDB 断点调试，零第三方库；统一 <code>gcc -std=c11 -Wall</code>，配套示例可直接编译运行，少折腾环境。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-5"><svg><use href="#i-route"/></svg></span>
+            <h3>八大模块，阶梯递进</h3>
+            <p>环境与工具 → 数据与输入输出 → 流程控制 → 数组与字符串 → 函数与预处理 → 指针与结构体 → 文件与调试 → 综合实战，循序渐进。</p>
+          </article>
+          <article class="feature-card reveal">
+            <span class="feature-icon tone-6"><svg><use href="#i-check"/></svg></span>
+            <h3>学完就能上手</h3>
+            <p>「青蓝社团成绩与活动管理平台」贯穿全程，第 12 章四轮迭代收口；36 条真实 GCC 报错索引与 26 张任务卡随手可取。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 章节目录 ========== -->
+    <section class="section section-alt" id="chapters">
+      <div class="container">
+        <div class="section-head section-head-row reveal">
+          <div>
+            <span class="eyebrow">COURSE CHAPTERS</span>
+            <h2>12 章，循序渐进</h2>
+            <p>点击任意章节，进入 8 段式教材正文与可编译示例。</p>
+          </div>
+          <div class="tabs" id="chapterTabs" role="tablist" aria-label="章节筛选">
+            <button class="tab active" role="tab" aria-selected="true" data-filter="all">全部</button><button class="tab" role="tab" aria-selected="false" data-filter="stage1">基础阶段</button><button class="tab" role="tab" aria-selected="false" data-filter="stage2">构造与模块化</button><button class="tab" role="tab" aria-selected="false" data-filter="stage3">内存与持久化</button><button class="tab" role="tab" aria-selected="false" data-filter="stage4">综合实战</button>
+          </div>
+        </div>
+        <div class="chapter-grid" id="chapterGrid">
+          <a class="chapter-card" href="chapters/ch01.html" data-group="stage1" style="display:block;text-decoration:none;color:inherit;animation-delay:0ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 01</span><span class="chapter-tag basic">基础阶段</span></div><h3>走进 C 语言与开发环境</h3><p class="chapter-desc">本章建立了 C 程序的五行骨架，并把「写码—编译—排错」的闭环跑通。后续所有章节都在这条链路…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>4 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch02.html" data-group="stage1" style="display:block;text-decoration:none;color:inherit;animation-delay:25ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 02</span><span class="chapter-tag basic">基础阶段</span></div><h3>数据类型、运算符与表达式</h3><p class="chapter-desc">本章把「数据怎么存、怎么算」讲清楚。整数除法与 ==/= 混淆是初学者两大坑，凡是涉及金额与…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>6 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch03.html" data-group="stage1" style="display:block;text-decoration:none;color:inherit;animation-delay:50ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 03</span><span class="chapter-tag basic">基础阶段</span></div><h3>顺序结构与输入输出</h3><p class="chapter-desc">顺序结构看似最简单，却是输入健壮性的第一道关口。记住三件事：scanf 普通变量加 &amp;、检查…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>6 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch04.html" data-group="stage1" style="display:block;text-decoration:none;color:inherit;animation-delay:75ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 04</span><span class="chapter-tag basic">基础阶段</span></div><h3>选择结构程序设计</h3><p class="chapter-desc">选择结构的关键不在语法，而在「边界归属」与「分支互斥」。先用边界表确定 59/60、74/7…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>6 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch05.html" data-group="stage1" style="display:block;text-decoration:none;color:inherit;animation-delay:100ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 05</span><span class="chapter-tag basic">基础阶段</span></div><h3>循环结构程序设计</h3><p class="chapter-desc">循环的三要素是初始化、条件与更新。写循环前先想清「一共执行几次、边界算不算、如何退出」，并用…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>8 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch06.html" data-group="stage2" style="display:block;text-decoration:none;color:inherit;animation-delay:125ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 06</span><span class="chapter-tag basic">构造与模块化</span></div><h3>数组与字符串</h3><p class="chapter-desc">数组把「批量数据」带进程序，也第一次把「内存边界」交到你手上。下标从 0 开始、字符串留 &#x27;…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>8 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch07.html" data-group="stage2" style="display:block;text-decoration:none;color:inherit;animation-delay:150ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 07</span><span class="chapter-tag basic">构造与模块化</span></div><h3>函数与模块化程序设计</h3><p class="chapter-desc">函数是控制复杂度的核心工具。把大程序拆成职责单一的小函数，先写原型再写调用，用 const …</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>8 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch08.html" data-group="stage2" style="display:block;text-decoration:none;color:inherit;animation-delay:175ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 08</span><span class="chapter-tag basic">构造与模块化</span></div><h3>预处理命令与工程组织</h3><p class="chapter-desc">预处理让配置集中、调试可控、代码可跨文件组织。记住宏是文本替换：全加括号、避免副作用，复杂逻…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>4 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch09.html" data-group="stage3" style="display:block;text-decoration:none;color:inherit;animation-delay:200ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 09</span><span class="chapter-tag advanced">内存与持久化</span></div><h3>指针与动态内存</h3><p class="chapter-desc">指针让 C 能直接操作地址，也把内存管理责任交给你。&amp;、*、malloc、free 四件事配…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>8 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch10.html" data-group="stage3" style="display:block;text-decoration:none;color:inherit;animation-delay:225ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 10</span><span class="chapter-tag advanced">内存与持久化</span></div><h3>结构体、共用体与枚举</h3><p class="chapter-desc">结构体让程序开始「按业务实体建模」。把姓名、学号、成绩封装为 Member，再配合指针与数组…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>6 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch11.html" data-group="stage3" style="display:block;text-decoration:none;color:inherit;animation-delay:250ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 11</span><span class="chapter-tag advanced">内存与持久化</span></div><h3>文件操作与程序调试</h3><p class="chapter-desc">文件让程序有了「跨运行记忆」，判空与关闭是两条铁律。调试则是一套可复现的方法：设断点、看变量…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>4 课时</span><span><svg><use href="#i-book"/></svg>2 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a><a class="chapter-card" href="chapters/ch12.html" data-group="stage4" style="display:block;text-decoration:none;color:inherit;animation-delay:275ms"><div class="chapter-top"><span class="chapter-no">CHAPTER 12</span><span class="chapter-tag project">综合实战</span></div><h3>综合实战：学生成绩管理系统</h3><p class="chapter-desc">综合实战把前 11 章串成一条完整工程链：结构体建模、函数分工、指针传参、文件持久化、菜单调…</p><div class="chapter-meta"><span><svg><use href="#i-clock"/></svg>4 课时</span><span><svg><use href="#i-book"/></svg>4 个任务</span><span class="chapter-play"><svg><use href="#i-play"/></svg></span></div><div class="chapter-progress"><i style="width:0%"></i></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AI 加油站 ========== -->
+    <section class="section ai-section" id="ai-lab">
+      <div class="container ai-inner">
+        <div class="ai-copy reveal">
+          <span class="eyebrow eyebrow-light">AI 加油站</span>
+          <h2>你的 24 小时<br />排错助教</h2>
+          <p>把 AI 变成学习伙伴：看不懂的指针让它解释，写不出的功能让它给思路，GCC 报错了还能帮你定位真正的原因。</p>
+          <ul class="ai-list">
+            <li><svg><use href="#i-check"/></svg>C 代码逐行讲解，把内存与地址讲明白</li>
+            <li><svg><use href="#i-check"/></svg>启发式提问，引导你自己找到答案</li>
+            <li><svg><use href="#i-check"/></svg>即时纠错，定位 GCC 报错背后的真实原因</li>
+            <li><svg><use href="#i-check"/></svg>结合 36 条教材真实报错，答完直接给下一步动作</li>
+          </ul>
+          <a class="btn btn-light btn-lg" href="companion/appendix.html">查看真实报错索引<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="chat-card reveal" aria-hidden="true">
+          <div class="chat-head"><span class="chat-avatar"><svg><use href="#i-spark"/></svg></span><span><b>AI 助学助手</b><small>在线 · 随时为你解答</small></span><i class="chat-status"></i></div>
+          <div class="chat-body">
+            <div class="msg msg-user">报错 expected ';' before 'return' 怎么查？</div>
+            <div class="msg msg-ai">
+              <span class="ai-mini"><svg><use href="#i-spark"/></svg></span>
+              <div class="ai-bubble">
+                <p>先别急着改 <b>return</b>，GCC 报的是"<b>在它之前缺分号</b>"</p>
+                <p>往前看上一行是否漏了 <code>;</code>，或者括号、字符串引号没有闭合。</p>
+                <div class="mini-code"><span class="c-name">int</span> sum = a + b;<span class="c-key">  // ← 别漏分号</span></div>
+                <p class="ai-tip">试试：故意删掉分号编译一次，看 GCC 指向哪一行？</p>
+              </div>
+            </div>
+            <div class="chat-input"><span>继续追问...</span><i><svg><use href="#i-arrow"/></svg></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 学习路径 ========== -->
+    <section class="section" id="path">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">LEARNING PATH</span>
+          <h2>四步走，稳稳上手</h2>
+          <p>一条被验证过的学习路线，照着走就不会迷路。</p>
+        </div>
+        <div class="timeline">
+          <article class="step reveal"><div class="step-top"><span class="step-num">01</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第一阶段 · 第 1–3 章 · 16 学时</span><h3>打好语法基础</h3><p>搭好 GCC 环境，掌握数据类型、运算、输入输出与顺序结构。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">02</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第二阶段 · 第 4–8 章 · 34 学时</span><h3>掌握构造与模块化</h3><p>选择与循环、数组与字符串、函数、预处理，把基本功练扎实。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">03</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第三阶段 · 第 9–11 章 · 18 学时</span><h3>攻克内存与持久化</h3><p>指针、动态内存、结构体与枚举、文件读写与断点调试，让程序真正"可用"。</p></div></article>
+          <article class="step reveal"><div class="step-top"><span class="step-num">04</span><span class="step-line"></span></div><div class="step-body"><span class="step-tag">第四阶段 · 第 12 章 · 4 学时</span><h3>项目实战收口</h3><p>四轮迭代独立完成「青蓝社团成绩与活动管理平台」控制台应用。</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 配套资源 ========== -->
+    <section class="section section-alt" id="resources">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">RESOURCES</span>
+          <h2>配套资源，随取随用</h2>
+          <p>学习提纲、26 张任务卡与附件册，全部与课程内容一一对应。</p>
+        </div>
+        <div class="feature-grid">
+          <a class="feature-card reveal" href="companion/learn-outline.html">
+            <span class="feature-icon tone-1"><svg><use href="#i-book"/></svg></span>
+            <h3>课程学习指南</h3>
+            <p>12 章学习提纲与六阶段路线，讲清课程定位、8 大模块安排、8 段式学法与通关标准。</p>
+            <span class="res-link">打开指南 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="companion/tasks.html">
+            <span class="feature-icon tone-2"><svg><use href="#i-play"/></svg></span>
+            <h3>26 张学习任务卡</h3>
+            <p>每张卡给出"在哪儿 / 练什么 / 照着做 / 交出什么 / 验收标准"，按顺序做完即完成对应章节实训。</p>
+            <span class="res-link">浏览任务卡 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+          <a class="feature-card reveal" href="companion/appendix.html">
+            <span class="feature-icon tone-3"><svg><use href="#i-layers"/></svg></span>
+            <h3>附件册与报错速查</h3>
+            <p>ASCII 表、运算符优先级、标准库函数、36 条真实 GCC 报错与调试命令速查，随手可查。</p>
+            <span class="res-link">查看附件册 <svg class="i-xs"><use href="#i-arrow"/></svg></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 结尾 CTA ========== -->
+    <section class="cta-band">
+      <div class="container cta-inner reveal">
+        <div><h2>准备好开始了吗？</h2><p>从第一章开始，今天的你就能写出能编译运行的 C 程序。</p></div>
+        <a class="btn btn-white btn-lg" href="chapters.html">开启学习之旅<svg class="i-sm"><use href="#i-arrow"/></svg></a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== 页脚 ========== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark"><svg><use href="#i-code"/></svg></span><span class="brand-text">C <small>程序设计</small></span></a>
+        <p>面向零基础学习者的任务驱动式课程门户。<br />12 章 72 学时体系化内容与 AI 助学一体。</p>
+      </div>
+      <div class="footer-col"><h4>课程</h4><a href="chapters.html">章节目录</a><a href="#path">学习路径</a><a href="#features">课程特色</a></div>
+      <div class="footer-col"><h4>资源</h4><a href="companion/appendix.html">报错速查</a><a href="companion/learn-outline.html">学习指南</a><a href="companion/tasks.html">学习任务卡</a><a href="resources.html">配套资源</a></div>
+      <div class="footer-col"><h4>关于</h4><a href="index.html">课程首页</a><a href="README.md">使用说明</a><a href="https://liweiyong.github.io/course-portal/">课程学习门户</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© 2026 C 程序设计课程教学网 · <b>李维勇</b>（liwy@njcit.cn） 版权所有</span><span>Copyright © 2026 Li Weiyong (liwy@njcit.cn). All rights reserved.</span></div>
+  </footer>
+
+  <button class="back-top" id="backTop" type="button" aria-label="返回顶部"><svg><use href="#i-up"/></svg></button>
+
+  <script>
+  (function () {
+    'use strict';
+    var root = document.documentElement;
+    var toggle = document.getElementById('themeToggle');
+    var urlTheme = /[?&]theme=(dark|light)/.exec(window.location.search);
+    var saved = null;
+    try { saved = localStorage.getItem('c-theme'); } catch (e) {}
+    root.dataset.theme = urlTheme ? urlTheme[1] : (saved || 'light');
+    if (toggle) toggle.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      try { localStorage.setItem('c-theme', next); } catch (e) {}
+    });
+
+    var menuBtn = document.getElementById('menuToggle');
+    var nav = document.getElementById('navLinks');
+    if (menuBtn && nav) menuBtn.addEventListener('click', function () {
+      var on = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(on));
+    });
+    if (nav) nav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) { nav.classList.remove('open'); menuBtn && menuBtn.setAttribute('aria-expanded', 'false'); }
+    });
+
+    var tabs = document.getElementById('chapterTabs');
+    var grid = document.getElementById('chapterGrid');
+    if (tabs && grid) tabs.addEventListener('click', function (e) {
+      var btn = e.target.closest('.tab');
+      if (!btn) return;
+      tabs.querySelectorAll('.tab').forEach(function (t) {
+        var on = t === btn;
+        t.classList.toggle('active', on);
+        t.setAttribute('aria-selected', String(on));
+      });
+      var f = btn.getAttribute('data-filter');
+      grid.querySelectorAll('.chapter-card').forEach(function (card) {
+        card.style.display = (f === 'all' || card.getAttribute('data-group') === f) ? '' : 'none';
+      });
+    });
+
+    var backTop = document.getElementById('backTop');
+    if (backTop) {
+      window.addEventListener('scroll', function () { backTop.classList.toggle('show', window.scrollY > 480); }, { passive: true });
+      backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: 'smooth' }); });
     }
-    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) {
-        <span class="fn">fprintf</span>(fp, <span class="str">&quot;%s %d\n&quot;</span>, a[i].name, a[i].score);
+
+    var staticMode = /[?&]noanim=1/.test(window.location.search);
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var items = document.querySelectorAll('.reveal');
+    if (!staticMode && !reduce && 'IntersectionObserver' in window) {
+      var groups = new WeakMap();
+      items.forEach(function (el) {
+        el.classList.add('js-reveal');
+        var p = el.parentElement;
+        if (!p) return;
+        var idx = groups.has(p) ? groups.get(p) : 0;
+        groups.set(p, idx + 1);
+        el.style.setProperty('--d', Math.min(idx, 6) * 70 + 'ms');
+      });
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      items.forEach(function (el) { io.observe(el); });
+
+      var sio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          sio.unobserve(entry.target);
+          var node = entry.target.firstChild;
+          if (!node || node.nodeType !== 3) return;
+          var target = parseInt(node.textContent.trim(), 10);
+          if (!isFinite(target)) return;
+          var start = null;
+          function frame(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / 900, 1);
+            node.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.stat-num').forEach(function (el) { sio.observe(el); });
     }
-    <span class="fn">fclose</span>(fp);
-    <span class="fn">printf</span>(<span class="str">&quot;已保存 3 条记录\n&quot;</span>);
-    <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></div><div class="site-sec"><h2><span class="no">五</span>双 AI 教学</h2><div class="site-grid2"><div><h3>Qoder CN：编码期用</h3><p>生成代码骨架、补全样板、给出多种写法对照。用法要点：先自己写一遍再让 AI 优化，然后把生成的代码"<b>读懂、跑通、改坏它</b>"。</p></div><div><h3>DeepSeek：答疑期用</h3><p>解释 GCC 报错含义、追问指针与内存知识点、出变式题。用法要点：提问要带上"我做了什么 / 看到什么报错 / 期望什么"，别直接要答案。</p></div></div><p><b>人工验证要点（每处 AI 融入点都要做）</b>：跑通 → 读懂 → 改坏它。三条红线：<b>不代写</b>（作业与考核不许 AI 代做）、<b>不泄密</b>（不许把真实数据、账号密钥贴给外部模型）、<b>不盲信</b>（AI 给的代码必须经 GCC 编译验证）。</p></div><div class="site-sec"><h2><span class="no">六</span>站点结构</h2><p>站点与教材结构一一对应：3 个门户页 ＋ 12 个章节页 ＋ 3 个配套文档页。</p><table class="site-tbl"><thead><tr><th style="width:262px;">页面</th><th>说明</th></tr></thead><tbody><tr><td><code>index.html</code></td><td>课程首页（当前页）：课程概览、教学流程、模块导航、代码规范、双 AI 教学</td></tr><tr><td><code>chapters.html</code></td><td>课程目录：8 个模块 × 12 章，含学时 / 任务 / 知识点，支持关键词筛选</td></tr><tr><td><code>resources.html</code></td><td>配套资源：学习提纲、学习任务卡、附件册与编译环境说明</td></tr><tr><td><code>chapters/ch01.html … ch12.html</code></td><td>12 个章节页，即教材各章正文（含页内导航与上一章 / 下一章翻页）</td></tr><tr><td><code>companion/learn-outline.html</code></td><td>学习提纲：六阶段自学路线（含建议投入学时与通关标准）</td></tr><tr><td><code>companion/tasks.html</code></td><td>26 个学习任务卡（学习者认领 · 自学通关）</td></tr><tr><td><code>companion/appendix.html</code></td><td>教材附件册（ASCII 表、运算符优先级、标准库、真实报错索引与二级对照）</td></tr><tr><td><code>assets/css/site.css</code><br><code>assets/js/site.js</code></td><td>站点统一样式与脚本（代码复制、目录筛选、打印适配）；零第三方库、零动画</td></tr></tbody></table></div><div class="site-sec"><h2><span class="no">七</span>使用说明</h2><ol><li>用浏览器打开 <code>index.html</code> 即进入课程首页；从"课程目录"选章，或在目录页顶部输入框按关键词筛选（支持章号、章名、模块名）。</li><li>章节页内：按 <b>8 段式顺序</b>自上而下学习；页面底部是<b>上一章 / 下一章</b>翻页；代码块右上角图标可<b>一键复制</b>。</li><li>需要纸面材料时，直接用浏览器<b>打印 / 导出 PDF</b>：站点导航自动隐藏，代码块不会被跨页截断。</li></ol><p class="note">本站点零依赖、零动画，双击 <code>index.html</code> 即可离线阅读，也可直接托管到 GitHub Pages 在线访问。</p></div></main><nav class="site-pager"><div class="si"><span class="ph"></span><a class="mid" href="chapters.html">进入课程目录</a><span class="ph"></span></div></nav><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="index.html">首页</a> · <a href="chapters.html">课程目录</a> · <a href="resources.html">配套资源</a> · <a href="README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+  })();
+  </script>
 </body>
 </html>
