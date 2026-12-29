@@ -12,6 +12,10 @@ sys.stdout.reconfigure(encoding='utf-8')
 DST = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, DST)
 from content_data import COURSE, CHAPTERS
+try:
+    from content_expand import EXPAND
+except ImportError:
+    EXPAND = {}
 
 TYPES = set("char short int long float double void signed unsigned struct union enum _Bool const static extern auto register volatile".split())
 KEYWORDS = set("if else for while do switch case default break continue return sizeof typedef goto".split())
@@ -178,13 +182,13 @@ def build_chapters_index():
         part_rows = []
         for n in m['chapters']:
             c = CHAPTERS[n - 1]
-            kp = sum(len(k['h'].split('、')) for k in c['knowledge'])
+            kp = len(c['knowledge']) + len(EXPAND.get(n, {}).get('sections', []))
             hay = '第 %d 章 %s %s' % (n, c['title'], m['name'])
             part_rows.append(
                 '<tr data-text="%s"><td class="c">%02d</td><td><a href="chapters/ch%02d.html">%s</a></td>'
                 '<td class="n">%d 学时</td><td class="n">%d 个任务</td><td class="n">%d 节</td>'
                 '<td class="c"><a class="go" href="chapters/ch%02d.html">进入</a></td></tr>'
-                % (escape(hay), n, n, escape(c['title']), c['hours'], c['tasks'], len(c['knowledge']), n))
+                % (escape(hay), n, n, escape(c['title']), c['hours'], c['tasks'], kp, n))
         blocks.append('<div data-modblock><h3 class="site-modtitle">%s<span>%d 章 · %d 学时 · %d 个任务</span></h3>'
                       '<table class="site-tbl"><thead><tr><th class="c">章</th><th>章节名称</th>'
                       '<th class="c">学时</th><th class="c">任务</th><th class="c">知识节</th>'
@@ -245,9 +249,62 @@ def build_resources():
     print('built resources.html')
 
 
+def render_table(t):
+    cap = ('<div class="site-cap">%s</div>' % escape(t['cap'])) if t.get('cap') else ''
+    head = ''.join('<th>%s</th>' % escape(h) for h in t['head'])
+    rows = ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % escape(str(x)) for x in r) for r in t['rows'])
+    return (cap + '<div class="site-table-wrap"><table class="site-tbl"><thead><tr>%s</tr></thead>'
+            '<tbody>%s</tbody></table></div>' % (head, rows))
+
+
+def render_tip(tip):
+    if tip.get('items'):
+        body = '<ul>%s</ul>' % ''.join('<li>%s</li>' % escape(x) for x in tip['items'])
+    else:
+        body = ''.join('<p>%s</p>' % escape(x) for x in tip.get('p', []))
+    return '<div class="site-tip %s"><b>%s</b>%s</div>' % (tip.get('type', 'note'), escape(tip['title']), body)
+
+
+def render_faq(items):
+    if not items:
+        return ''
+    return ('<div class="site-faq"><b>初学者常见疑问</b>%s</div>'
+            % ''.join('<details><summary>%s</summary><div class="ans">%s</div></details>'
+                      % (escape(q), ''.join('<p>%s</p>' % escape(a) for a in (ans if isinstance(ans, list) else [ans])))
+                      for q, ans in items))
+
+
+def render_knowledge(k):
+    full = k['h']
+    m = re.match(r'^(\d+\.\d+)\s*(.*)$', full)
+    num, title = (m.group(1), m.group(2)) if m else ('', full)
+    body = ''.join('<p>%s</p>' % escape(p) for p in k.get('p', []))
+    if 'code' in k:
+        body += code_block(k['code']['cap'], k['code']['src'])
+    for cd in k.get('codes', []):
+        body += code_block(cd['cap'], cd['src'])
+    if 'table' in k:
+        body += render_table(k['table'])
+    if 'tip' in k:
+        body += render_tip(k['tip'])
+    if 'faq' in k:
+        body += render_faq(k['faq'])
+    return '<div class="site-kp"><h3><span class="kn">%s</span>%s</h3>%s</div>' % (
+        escape(num), escape(title), body)
+
+
 def build_chapter(c):
     n = c['n']
+    ex_data = EXPAND.get(n, {})
     m = next(x for x in COURSE['modules'] if x['idx'] == c['module'])
+    knowledge = list(c['knowledge']) + list(ex_data.get('sections', []))
+    goals = {g: list(c['goals'][g]) + list(ex_data.get('goals_extra', {}).get(g, []))
+             for g in ('知识', '能力', '素养')}
+    map_items = list(c['map']) + list(ex_data.get('map_extra', []))
+    errors = list(c['errors']) + list(ex_data.get('errors_extra', []))
+    ai_list = list(c['ai']) + list(ex_data.get('ai_extra', []))
+    exercises = ex_data.get('exercises', {})
+
     hero = ('<div class="site-hero"><span class="badge">%s</span>'
             '<h1>第 %d 章　%s</h1><p class="sub">%s ｜ 建议 %d 学时 ｜ %d 个实训任务</p>'
             '<div class="kpis"><div class="kpi"><b>%d</b><span>学时</span></div>'
@@ -255,29 +312,22 @@ def build_chapter(c):
             '<div class="kpi"><b>%d</b><span>知识节</span></div>'
             '<div class="kpi"><b>%d</b><span>真实报错</span></div></div></div>'
             % (escape(c['badge']), n, escape(c['title']), escape(m['name']), c['hours'], c['tasks'],
-               c['hours'], c['tasks'], len(c['knowledge']), len(c['errors'])))
-    goals = ''.join('<div class="site-goal"><b>%s目标</b><ul>%s</ul></div>'
-                    % (k, ''.join('<li>%s</li>' % escape(x) for x in c['goals'][k]))
-                    for k in ('知识', '能力', '素养'))
+               c['hours'], c['tasks'], len(knowledge), len(errors)))
+    goals_html = ''.join('<div class="site-goal"><b>%s目标</b><ul>%s</ul></div>'
+                         % (k, ''.join('<li>%s</li>' % escape(x) for x in goals[k]))
+                         for k in ('知识', '能力', '素养'))
     sec1 = ('<section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标'
-            '<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals">%s</div></section>' % goals)
+            '<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals">%s</div></section>' % goals_html)
     sec2 = ('<section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单'
             '<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">%s</div></section>' % escape(c['ticket']))
-    kp = []
-    for k in c['knowledge']:
-        body = ''.join('<p>%s</p>' % escape(p) for p in k['p'])
-        if 'code' in k:
-            body += code_block(k['code']['cap'], k['code']['src'])
-        kp.append('<h3>%s</h3>%s' % (escape(k['h']), body))
     sec3 = ('<section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备'
-            '<span class="meta">%d 节 · 代码可一键复制</span></h2>%s</section>' % (len(c['knowledge']), ''.join(kp)))
-    mp = ''.join('<div class="site-map"><div class="grp"><b>%s</b>%s</div></div>'
-                 % (escape(g), ''.join('<span>%s</span>' % escape(x) for x in items))
-                 for g, items in c['map'])
+            '<span class="meta">%d 节分层精讲 · %d 个可运行示例 · 代码可一键复制</span></h2>%s</section>'
+            % (len(knowledge), sum(1 for k in knowledge if 'code' in k) + sum(len(k.get('codes', [])) for k in knowledge),
+               ''.join(render_knowledge(k) for k in knowledge)))
     sec4 = ('<section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图'
             '<span class="meta">速查与复盘</span></h2><div class="site-map">%s</div></section>'
             % ''.join('<div class="grp"><b>%s</b>%s</div>' % (escape(g), ''.join('<span>%s</span>' % escape(x) for x in items))
-                      for g, items in c['map']))
+                      for g, items in map_items))
     tasks = []
     idx = 0
     for t in c['task_cards']:
@@ -289,22 +339,46 @@ def build_chapter(c):
     sec5 = ('<section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收'
             '<span class="meta">%d 张任务卡 · 100 分自评</span></h2>%s</section>' % (c['tasks'], ''.join(tasks)))
     errs = ''.join('<div class="site-err"><span class="msg">%s</span><p><b>原因：</b>%s</p><p><b>修复：</b>%s</p></div>'
-                   % (escape(e['msg']), escape(e['cause']), escape(e['fix'])) for e in c['errors'])
+                   % (escape(e['msg']), escape(e['cause']), escape(e['fix'])) for e in errors)
     sec6 = ('<section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试'
-            '<span class="meta">教材真实诊断</span></h2>%s</section>' % errs)
-    ex = ''.join('<li>%s</li>' % escape(x) for x in c['exercises'])
-    ai = ''.join('<li><code>%s</code></li>' % escape(x) for x in c['ai'])
+            '<span class="meta">%d 条真实诊断</span></h2>%s</section>' % (len(errors), errs))
+    ex_html = []
+    if c['exercises']:
+        ex_html.append('<div class="site-ex-group"><h4>A. 基础巩固</h4><ol>%s</ol></div>'
+                       % ''.join('<li>%s</li>' % escape(x) for x in c['exercises']))
+    if exercises.get('concept'):
+        ex_html.append('<div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol>%s</ol></div>'
+                       % ''.join('<li>%s</li>' % escape(x) for x in exercises['concept']))
+    if exercises.get('read'):
+        ex_html.append('<div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol>%s</ol></div>'
+                       % ''.join('<li>%s</li>' % escape(x) for x in exercises['read']))
+    if exercises.get('code'):
+        items = []
+        for idx_q, item in enumerate(exercises['code'], 1):
+            hint = ('<div class="hint">思路提示：%s</div>' % escape(item['hint'])) if item.get('hint') else ''
+            ref = ('<details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary>'
+                   '<div class="ref-body">%s</div></details>' % code_block(item['ref']['cap'], item['ref']['src'])) if item.get('ref') else ''
+            items.append('<li>%s%s%s</li>' % (escape(item['q']), hint, ref))
+        ex_html.append('<div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol>%s</ol></div>' % ''.join(items))
+    ai = ''.join('<li><code>%s</code></li>' % escape(x) for x in ai_list)
     sec7 = ('<section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2>'
-            '<h3>课后习题</h3><ol>%s</ol><h3>AI 提问示例</h3><div class="site-ai"><ul>%s</ul></div>'
-            '<p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section>' % (ex, ai))
+            '%s<h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul>%s</ul></div>'
+            '<p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section>'
+            % (''.join(ex_html), ai))
+    sum_points = ('<ul class="site-summary-list">%s</ul>'
+                  % ''.join('<li>%s</li>' % escape(x) for x in ex_data.get('summary_points', []))
+                  if ex_data.get('summary_points') else '')
+    sum_next = ('<div class="site-next">下一章衔接：%s</div>' % escape(ex_data['next'])
+                if ex_data.get('next') else '')
+    summary_html = '<div class="site-summary">%s%s%s</div>' % (escape(c['summary']), sum_points, sum_next)
     sec8 = ('<section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2>'
-            '<div class="site-summary">%s</div></section>' % escape(c['summary']))
+            '%s</section>' % summary_html)
     html = (header('chapters/ch%02d.html' % n, '第 %d 章 %s ·《C程序设计》' % (n, c['title']))
             + crumb([('首页', 'index.html'), ('课程目录', 'chapters.html'), ('第 %d 章' % n, None)], True)
             + '<main class="site-wrap">' + hero + sec1 + sec2 + sec3 + sec4 + sec5 + sec6 + sec7 + sec8 + '</main>'
             + pager(n) + footer(True))
     write('chapters/ch%02d.html' % n, html)
-    print('built chapters/ch%02d.html' % n)
+    print('built chapters/ch%02d.html: %d sections, %d errors' % (n, len(knowledge), len(errors)))
 
 
 def build_outline():
@@ -478,10 +552,14 @@ C程序设计-教学网站/
 ├── chapters.html                  课程目录（8 模块 × 12 章，支持关键词筛选）
 ├── resources.html                 配套资源（教学文档 / 代码与工程 / 关键数据 / 合规说明）
 ├── README.md                      本文件
-├── assets/css/site.css            站点统一样式（含 C 代码着色、8 段式组件、打印样式）
+├── assets/css/site.css            站点统一样式（含 C 代码着色、8 段式组件、扩充教材组件、打印样式）
 ├── assets/js/site.js              站点脚本（代码复制、目录筛选；无动画）
 ├── data/site-data.json            课程结构数据（模块 / 章节 / 学时 / 任务）
-├── chapters/ch01.html … ch12.html 12 个章节页（＝教材各章 8 段式正文）
+├── content_data.py                原 8 段式课程骨架与任务卡数据
+├── content_expand.py              12 章扩充教材数据汇总入口
+├── expand_ch01_03.py … ch10_12.py 分章扩充数据（分层精讲 / 对照表 / 易错点 / FAQ / 分级习题）
+├── tools_build_site.py            全站幂等构建器（合并 content_data 与 content_expand）
+├── chapters/ch01.html … ch12.html 12 个章节页（＝教材各章 8 段式正文，含扩充精讲）
 └── companion/
     ├── learn-outline.html         学习提纲（六阶段学习路线）
     ├── tasks.html                 %d 张学习任务卡（学习者认领 · 自学通关）
@@ -499,23 +577,40 @@ C程序设计-教学网站/
     for m in COURSE['modules']:
         readme += '| %d | %s | 第 %s 章 | %d | %d |\n' % (
             m['idx'], m['name'], '–'.join([str(min(m['chapters'])), str(max(m['chapters']))]), m['hours'], m['tasks'])
+    n_sec = sum(len(c['knowledge']) + len(EXPAND.get(c['n'], {}).get('sections', [])) for c in CHAPTERS)
+    n_code = sum(
+        sum(1 for k in c['knowledge'] if 'code' in k)
+        + sum(len(k.get('codes', [])) for k in c['knowledge'])
+        + sum(1 for k in EXPAND.get(c['n'], {}).get('sections', []) if 'code' in k)
+        + sum(len(k.get('codes', [])) for k in EXPAND.get(c['n'], {}).get('sections', []))
+        + sum(1 for q in EXPAND.get(c['n'], {}).get('exercises', {}).get('code', []) if q.get('ref'))
+        for c in CHAPTERS)
+    n_err = sum(len(c['errors']) + len(EXPAND.get(c['n'], {}).get('errors_extra', [])) for c in CHAPTERS)
+    n_ex = sum(
+        len(c['exercises'])
+        + sum(len(EXPAND.get(c['n'], {}).get('exercises', {}).get(k, []))
+              for k in ('concept', 'read', 'code'))
+        for c in CHAPTERS)
     readme += """
 ## 三、每章 8 段式体例
 
 ① 章首徽标与统计 → ② 知识·能力·素养目标 → ③ 需求工单 → ④ 知识储备（分节 + C 语法着色 + 一键复制）→ ⑤ 知识地图速查 → ⑥ 实训任务卡与验收标准 → ⑦ 真实 GCC 报错与调试 → ⑧ 习题、自检、AI 提问示例与本章小结。
+
+**零基础扩充版**：全书共 **%d 个知识节、%d 个可编译示例、%d 条真实报错诊断、%d 道分级习题**（基础巩固 / 概念辨析 / 代码阅读 / 编程实战并附可折叠参考代码）。
+每节按「是什么 → 为什么 → 怎么用 → 常见陷阱」展开，配对照表、易错提示与初学者常见疑问；示例统一按 C11 / GCC 编写，可在 `gcc -std=c11 -Wall` 下直接编译运行。
 
 ## 四、怎么用
 
 - **打开**：双击 `index.html`，或把整个目录放到任意静态服务器 / GitHub Pages 根目录。
 - **选章**：`chapters.html` 顶部输入框支持章号、章名、模块关键词筛选，Esc 清空。
 - **复制代码**：每个代码块右上角纯图标按钮，复制内容不含按钮文字。
-- **打印**：打印或导出 PDF 时自动隐藏导航、翻页、页脚与复制按钮。
-- **重建**：修改 `content_data.py` 后执行 `python tools_build_site.py` 即可幂等重生成全站。
+- **打印**：打印或导出 PDF 时自动隐藏导航、翻页、页脚与复制按钮；FAQ 与参考代码自动展开。
+- **重建**：修改 `content_data.py` 或 `expand_ch*.py` 后执行 `python tools_build_site.py` 即可幂等重生成全站。
 
 ## 五、合规提示
 
 正文为面向教学的新编内容，配合 Qoder CN 与 DeepSeek 双 AI 使用；对外发布前请按学校与出版社规范复核。
-"""
+""" % (n_sec, n_code, n_err, n_ex)
     write('README.md', readme)
     print('built data/site-data.json and README.md')
 

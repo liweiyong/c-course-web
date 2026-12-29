@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 4 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块三 · 程序流程控制</span><h1>第 4 章　选择结构程序设计</h1><p class="sub">模块三 · 程序流程控制 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 if、else if、else 的互斥分支与嵌套规则</li><li>掌握 switch-case-break-default 的匹配与贯穿机制</li><li>理解短路求值 &amp;&amp; 与 || 在边界判断中的作用</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>实现成绩等级评定、活动报名资格审核</li><li>把多分支条件改写成清晰的 switch 结构</li><li>设计边界测试用例验证分支覆盖</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>用大括号明确代码块归属，避免悬空 else</li><li>测试 0、60、90、100 等关键边界值</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团活动报名规则：成绩 ≥ 90 可任选题目，75～89 可报提升组，60～74 只能报基础组，低于 60 需先补考。请编写资格审核程序，输入成绩后输出分组与可参加的活动名称，并对 59、60、74、75、89、90 六个边界值逐一测试。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>4.1 if 表达式与分支边界</h3><p>C 中非 0 即真、0 即假。多分支条件要按区间从高到低或从低到高顺序排列，避免后面的分支永远不可达。</p><p>if 后哪怕只有一条语句也建议加大括号，既防悬空 else，也便于后续加日志。</p><div class="codecap">例 4-1　grade.c：成绩分组审核</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 4 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块三 · 程序流程控制</span><h1>第 4 章　选择结构程序设计</h1><p class="sub">模块三 · 程序流程控制 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>9</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 if、else if、else 的互斥分支与嵌套规则</li><li>掌握 switch-case-break-default 的匹配与贯穿机制</li><li>理解短路求值 &amp;&amp; 与 || 在边界判断中的作用</li><li>掌握多分支 if 阶梯与 switch-case 的适用条件</li><li>理解悬空 else 就近配对规则与 switch 穿透现象</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>实现成绩等级评定、活动报名资格审核</li><li>把多分支条件改写成清晰的 switch 结构</li><li>设计边界测试用例验证分支覆盖</li><li>把复杂的业务评级规则拆成互斥且边界清晰的条件</li><li>用 switch 写出带 default 保护的菜单分发程序</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>用大括号明确代码块归属，避免悬空 else</li><li>测试 0、60、90、100 等关键边界值</li><li>把业务边界写成可测试的判定表，避免遗漏 60、75、90 等关键分值</li><li>用花括号统一所有分支体，消除可读性歧义</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团活动报名规则：成绩 ≥ 90 可任选题目，75～89 可报提升组，60～74 只能报基础组，低于 60 需先补考。请编写资格审核程序，输入成绩后输出分组与可参加的活动名称，并对 59、60、74、75、89、90 六个边界值逐一测试。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">9 节分层精讲 · 8 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">4.1</span>if 表达式与分支边界</h3><p>C 中非 0 即真、0 即假。多分支条件要按区间从高到低或从低到高顺序排列，避免后面的分支永远不可达。</p><p>if 后哪怕只有一条语句也建议加大括号，既防悬空 else，也便于后续加日志。</p><div class="codecap">例 4-1　grade.c：成绩分组审核</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> score;
@@ -27,7 +27,7 @@
         <span class="fn">printf</span>(<span class="str">&quot;需先参加补考\n&quot;</span>);
     }
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>4.2 switch：多分支匹配与贯穿</h3><p>switch 适合对同一个整型或字符表达式做等值匹配。每个 case 末尾的 break 不可省略，否则会继续「贯穿」执行下一个分支；default 处理未匹配情况。</p><div class="codecap">例 4-2　menu.c：菜单选项分发</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">4.2</span>switch：多分支匹配与贯穿</h3><p>switch 适合对同一个整型或字符表达式做等值匹配。每个 case 末尾的 break 不可省略，否则会继续「贯穿」执行下一个分支；default 处理未匹配情况。</p><div class="codecap">例 4-2　menu.c：菜单选项分发</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> choice;
@@ -48,6 +48,169 @@
             <span class="kw">break</span>;
     }
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>4.3 逻辑运算符与短路求值</h3><p>&amp;&amp; 与 || 从左到右短路求值：判断 score &gt;= 0 &amp;&amp; score &lt;= 100 时，若左侧为假，右侧不会执行。把可能出错的判断放在左侧，可以挡住除零与越界。</p><p>例如分母非零检查写成 den != 0 &amp;&amp; a / den &gt; 1，比先做除法再判断安全得多。</p></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · if 家族</b><span>if / else if / else</span><span>大括号与悬空 else</span><span>非 0 即真</span></div><div class="grp"><b>第二组 · switch</b><span>case 常量表达式</span><span>break 防贯穿</span><span>default 兜底</span></div><div class="grp"><b>第三组 · 逻辑与边界</b><span>&amp;&amp; || ! 真值表</span><span>短路求值</span><span>边界用例法</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 4-1　活动分组审核器</h4><ol><li>按本章工单规则实现 grade.c，四个分组各输出一行明确提示。</li><li>依次输入 59、60、74、75、89、90、-1、101 记录输出。</li><li>故意去掉一个 break，观察 switch 贯穿现象并记录。</li></ol><div class="check">验收：☐ 8 组测试输出全部正确 ☐ 非法成绩给出提示 ☐ 能解释 break 缺失的后果</div></div><div class="site-task"><h4>任务 4-2　闰年与活动日期判定</h4><ol><li>输入年份，用 (year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0) 判断闰年。</li><li>补充测试 1900、2000、2024、2026 四个年份。</li></ol><div class="check">验收：☐ 1900 为平年、2000 为闰年 ☐ 使用括号明确优先级 ☐ 输出结果含理由</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">error: expected expression before &#x27;case&#x27;</span><p><b>原因：</b>case 后面漏写常量或把变量当 case 标签；C 语言 case 标签必须是整型常量表达式。</p><p><b>修复：</b>使用字面量、const 整型常量或枚举值作为 case 标签，写成 case 1: 形式。</p></div><div class="site-err"><span class="msg">程序执行 case 1 后把 case 2、case 3 的输出一并打印</span><p><b>原因：</b>case 分支末尾漏了 break，发生贯穿。</p><p><b>修复：</b>每个非空 case 末尾补 break；若刻意共用逻辑，请加注释说明。</p></div><div class="site-err"><span class="msg">输入 60 却判为「需补考」</span><p><b>原因：</b>条件顺序写反，先判断了 score &gt; 60 或把 &gt;= 写成 &gt;。</p><p><b>修复：</b>按区间高到低排序并明确 &gt;= 与 &gt; 的边界归属，用边界用例回归。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>把 if-else 四分支改写成 switch 可行吗？为什么？什么场景更适合 switch？</li><li>写出判断字符 ch 是否为小写字母的条件表达式。</li><li>说明 &amp;&amp; 与 &amp; 的区别，各举一个适用例子。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：switch 的 case 为什么必须是常量表达式？</code></li><li><code>问报错：为什么我的菜单选 1 会把 2、3 的提示一起输出？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">选择结构的关键不在语法，而在「边界归属」与「分支互斥」。先用边界表确定 59/60、74/75 等临界值，再写代码，最后用同一组用例回归。</div></section></main><div class="site-pager"><div class="si"><a href="ch03.html">← 上一章：顺序结构与输入输出</a><span class="mid">第 4 / 12 章</span><a href="ch05.html">下一章：循环结构程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">4.3</span>逻辑运算符与短路求值</h3><p>&amp;&amp; 与 || 从左到右短路求值：判断 score &gt;= 0 &amp;&amp; score &lt;= 100 时，若左侧为假，右侧不会执行。把可能出错的判断放在左侧，可以挡住除零与越界。</p><p>例如分母非零检查写成 den != 0 &amp;&amp; a / den &gt; 1，比先做除法再判断安全得多。</p></div><div class="site-kp"><h3><span class="kn">4.4</span>构造准确条件：复合逻辑与短路保护</h3><p>选择结构的灵魂是条件表达式。单个关系往往不够，真实业务需要把多个条件组合：成绩及格且出勤达标才可评优，写作 score &gt;= 60 &amp;&amp; attendance &gt;= 80；性别为男或年龄满 18 岁，写作 gender == &#x27;M&#x27; || age &gt;= 18。</p><p>组合条件时建议主动加括号明确分组，例如 (score &gt;= 60 &amp;&amp; score &lt; 90) || is_bonus。逻辑非 ! 用来反转条件，如 !(score &lt; 60) 等价于 score &gt;= 60，但直接写后者更易懂。</p><p>德摩根律告诉我们 !(A &amp;&amp; B) 等价于 !A || !B，!(A || B) 等价于 !A &amp;&amp; !B。当条件里出现「并非两者都满足」这类表述时可用来化简。更重要的是短路特性：&amp;&amp; 左侧为假时右侧不执行，因此可以把「安全守卫」放在左侧，例如 if (count &gt; 0 &amp;&amp; total / count &gt;= 60)。</p><div class="codecap">例 4-4　condition.c：复合条件与短路保护</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score = <span class="num">88</span>, attendance = <span class="num">85</span>, count = <span class="num">0</span>, sum = <span class="num">0</span>;
+
+    <span class="kw">if</span> (score &gt;= <span class="num">60</span> &amp;&amp; attendance &gt;= <span class="num">80</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;具备评优资格\n&quot;</span>);
+    }
+    <span class="kw">if</span> (count &gt; <span class="num">0</span> &amp;&amp; (<span class="typ">double</span>)sum / count &gt;= <span class="num">60</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;平均分及格\n&quot;</span>);
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="str">&quot;无有效成绩或平均分不及格（避免了除零）\n&quot;</span>);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 4-1　常见业务条件写法对照</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>自然语言描述</th><th>正确 C 表达式</th><th>常见错写</th></tr></thead><tbody><tr><td>成绩在 60 到 100 之间</td><td>score &gt;= 60 &amp;&amp; score &lt;= 100</td><td>60 &lt;= score &lt;= 100</td></tr><tr><td>成绩小于 60 或大于 100</td><td>score &lt; 60 || score &gt; 100</td><td>score &lt; 60 &amp;&amp; score &gt; 100</td></tr><tr><td>既不优秀也不及格</td><td>!(score &gt;= 90) &amp;&amp; !(score &lt; 60)</td><td>score != 90 &amp;&amp; score != 60</td></tr><tr><td>分母非零且比值达标</td><td>n &gt; 0 &amp;&amp; (double)sum / n &gt;= 60</td><td>sum / n &gt;= 60 &amp;&amp; n &gt; 0</td></tr></tbody></table></div><div class="site-tip warn"><b>把可能出错的运算放在 &amp;&amp; 的右侧</b><ul><li>if (count &gt; 0 &amp;&amp; sum / count &gt; 60)：count 为 0 时右侧不执行，安全。</li><li>反过来写成 if (sum / count &gt; 60 &amp;&amp; count &gt; 0)：先除零再判断，程序会崩溃。</li><li>指针判空同理：p != NULL &amp;&amp; p-&gt;score &gt; 60 才安全。</li></ul></div></div><div class="site-kp"><h3><span class="kn">4.5</span>if 阶梯：多分支与边界不重不漏</h3><p>当分支超过两个，使用 if / else if / else 阶梯：条件从上到下依次求值，第一个成立的分支执行后立即跳出整条阶梯，后面的分支不再判断。因此条件必须按逻辑顺序排列，并把范围窄的、要求高的条件放在前面。</p><p>以成绩评级为例：先判 &gt;= 90（优秀），再判 &gt;= 75（良好），再判 &gt;= 60（及格），最后 else（不及格）。因为 &gt;= 90 已在前面被截走，进入第二个分支时必然满足 score &lt; 90，所以不必重复写 score &gt;= 75 &amp;&amp; score &lt; 90。这种「不重不漏」的设计叫互斥完备划分。</p><p>else 不是必需的，但强烈建议保留：即使暂时没有动作，写 else { /* 非法输入 */ } 也能提醒自己处理边界外情况。每个分支体无论多少行都加花括号，可避免日后新增语句时误改变控制范围。</p><div class="codecap">例 4-5　grade_level.c：互斥完备的成绩评级阶梯</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score;
+    <span class="typ">const</span> <span class="typ">char</span> *level;
+
+    <span class="fn">printf</span>(<span class="str">&quot;请输入成绩(0-100)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score) != <span class="num">1</span> || score &lt; <span class="num">0</span> || score &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">if</span> (score &gt;= <span class="num">90</span>) {
+        level = <span class="str">&quot;优秀&quot;</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="num">75</span>) {
+        level = <span class="str">&quot;良好&quot;</span>;
+    } <span class="kw">else</span> <span class="kw">if</span> (score &gt;= <span class="num">60</span>) {
+        level = <span class="str">&quot;及格&quot;</span>;
+    } <span class="kw">else</span> {
+        level = <span class="str">&quot;不及格&quot;</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;%d 分 → %s\n&quot;</span>, score, level);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 4-2　成绩评级判定表（测试用例）</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>输入</th><th>期望输出</th><th>覆盖意图</th></tr></thead><tbody><tr><td>0</td><td>不及格</td><td>下边界</td></tr><tr><td>59</td><td>不及格</td><td>及格线下方邻近值</td></tr><tr><td>60</td><td>及格</td><td>及格线本身</td></tr><tr><td>74 / 75</td><td>及格 / 良好</td><td>良好线两侧</td></tr><tr><td>89 / 90</td><td>良好 / 优秀</td><td>优秀线两侧</td></tr><tr><td>100</td><td>优秀</td><td>上边界</td></tr><tr><td>-1 / 101 / abc</td><td>输入无效</td><td>非法输入</td></tr></tbody></table></div></div><div class="site-kp"><h3><span class="kn">4.6</span>switch-case：等值匹配与穿透陷阱</h3><p>switch 适合「一个表达式与若干固定常量比较」的场景，例如菜单选项 1～4、成绩等级字符 &#x27;A&#x27;～&#x27;D&#x27;、星期数字。switch 后的表达式结果必须是整型或枚举类型（char 也算整型），case 后面必须是常量表达式，不能写变量或范围条件（如 case score &gt;= 90: 是语法错误）。</p><p>case 只是「入口标签」，并不自动跳出。执行完一个 case 的语句后会继续往下「穿透」执行后续 case，直到遇到 break 或 switch 结束。因此除刻意利用穿透让多个选项共享同一处理外，每个 case 末尾都应写 break;。</p><p>default 是没有任何 case 匹配时的兜底分支，位置可放在开头、中间或末尾，课程约定放在最后。良好的 switch 一定要写 default，用于提示非法选项，避免用户输错后程序毫无反应。</p><div class="codecap">例 4-6　menu_switch.c：菜单分发与故意穿透示例</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> choice;
+    <span class="fn">printf</span>(<span class="str">&quot;1.录入成绩  2.查询成绩  3.退出\n请选择：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;choice) != <span class="num">1</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">switch</span> (choice) {
+        <span class="kw">case</span> <span class="num">1</span>:
+            <span class="fn">printf</span>(<span class="str">&quot;执行：录入成绩\n&quot;</span>);
+            <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">2</span>:
+            <span class="fn">printf</span>(<span class="str">&quot;执行：查询成绩\n&quot;</span>);
+            <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">3</span>:
+            <span class="fn">printf</span>(<span class="str">&quot;程序结束\n&quot;</span>);
+            <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">4</span>:                 <span class="cmt">/* 与 case 5 共享处理：刻意穿透 */</span>
+        <span class="kw">case</span> <span class="num">5</span>:
+            <span class="fn">printf</span>(<span class="str">&quot;4/5 为预留功能，暂未开放\n&quot;</span>);
+            <span class="kw">break</span>;
+        <span class="kw">default</span>:
+            <span class="fn">printf</span>(<span class="str">&quot;无效选项，请输入 1-5\n&quot;</span>);
+            <span class="kw">break</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>switch 的三个硬限制</b><ul><li>switch 条件不能是 double 或字符串，只支持整型/字符/枚举。</li><li>case 后必须是编译期常量，不能是变量或区间；区间判断请用 if-else 阶梯。</li><li>漏写 break 会造成穿透，是初学者菜单「输入 1 却把 2、3 都执行一遍」的根因。</li></ul></div></div><div class="site-kp"><h3><span class="kn">4.7</span>嵌套 if 与悬空 else：就近配对规则</h3><p>一个分支内部再写选择结构称为嵌套 if，常用于先做资格判定、再做等级细分的业务，例如「先判断是否及格，及格后再判断是否优秀」。嵌套层级建议不超过两层，超过时优先拆成函数或改用 if-else 阶梯，避免代码变成「金字塔」。</p><p>C 语言规定：else 总是与「同一层内离它最近、尚未匹配的 if」配对，与缩进无关。这叫悬空 else 问题。下面第一段代码里，else 实际属于内层 if (b &gt; 0)，而不是看起来对齐的外层 if (a &gt; 0)。</p><p>消除歧义的唯一可靠办法：无论分支体是否只有一行，一律加大括号 { }。这既是本课程的代码规范，也是团队协作的通用底线。</p><div class="codecap">例 4-7　dangling_else.c：悬空 else 与花括号修正</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> a = <span class="num">0</span>, b = <span class="num">1</span>;
+
+    <span class="cmt">/* 易错写法：else 就近匹配内层 if (b &gt; 0)，缩进具有误导性 */</span>
+    <span class="kw">if</span> (a &gt; <span class="num">0</span>)
+        <span class="kw">if</span> (b &gt; <span class="num">0</span>)
+            <span class="fn">printf</span>(<span class="str">&quot;A\n&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">printf</span>(<span class="str">&quot;B\n&quot;</span>);          <span class="cmt">/* 实际不会输出 B */</span>
+
+    <span class="cmt">/* 规范写法：用花括号明确层次 */</span>
+    <span class="kw">if</span> (a &gt; <span class="num">0</span>) {
+        <span class="kw">if</span> (b &gt; <span class="num">0</span>) {
+            <span class="fn">printf</span>(<span class="str">&quot;A\n&quot;</span>);
+        }
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="str">&quot;外层条件不成立：C\n&quot;</span>);   <span class="cmt">/* 输出 C */</span>
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">4.8</span>条件运算符 ?: 与分支写法选择</h3><p>条件运算符 cond ? expr1 : expr2 是表达式而非语句，因此可以用在赋值右侧或 printf 参数中，例如 printf(&quot;%s\n&quot;, score &gt;= 60 ? &quot;及格&quot; : &quot;不及格&quot;)。它只计算被选中的一个分支，具有与 if-else 类似的短路特性。</p><p>适合用 ?: 的场景是「二选一且结果简短」；若要执行多条语句、涉及输入输出、或存在三层以上嵌套，应改用 if-else，因为嵌套的 ?: 极其难读。</p><p>在 switch 与 if 之间选择的原则：等值枚举、固定选项用 switch；范围判断、复合逻辑、浮点比较一律用 if-else。两者不是替代关系，而是各司其职。</p><div class="codecap">例 4-8　ternary.c：条件运算符的恰当用法</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score = <span class="num">86</span>;
+    <span class="typ">const</span> <span class="typ">char</span> *state = score &gt;= <span class="num">60</span> ? <span class="str">&quot;及格&quot;</span> : <span class="str">&quot;不及格&quot;</span>;
+    <span class="typ">int</span> fee = score &gt;= <span class="num">90</span> ? <span class="num">0</span> : <span class="num">25</span>;   <span class="cmt">/* 优秀免会费 */</span>
+
+    <span class="fn">printf</span>(<span class="str">&quot;状态：%s，会费：%d 元\n&quot;</span>, state, fee);
+    <span class="fn">printf</span>(<span class="str">&quot;绝对值：%d\n&quot;</span>, score &gt;= <span class="num">0</span> ? score : -score);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip note"><b>可读性优先于「代码短」</b><ul><li>不要为了少写几行把三层判断塞进嵌套 ?: 里，课程规定 ?: 最多一层。</li><li>分支体超过 1 条语句时必须用花括号，哪怕暂时只有一条也建议加上。</li></ul></div></div><div class="site-kp"><h3><span class="kn">4.9</span>选择结构综合实战：社团活动报名审核器</h3><p>把 if 阶梯、复合条件与 switch 组合起来，可以完成社团活动报名审核：读入学号、成绩、出勤率与志愿方向，先判断基本资格（成绩 ≥ 60 且出勤 ≥ 75），再用 switch 按方向输出分组，不合格时给出具体原因。</p><p>程序结构分为三步：输入与合法性检查 → 资格判定 → 分组输出。把「为什么不合格」写清楚，比只输出「不通过」对初学者和用户都有价值，这也是业务程序与课堂练习题的重要差别。</p><p>调试时建议按判定表逐行输入测试用例，尤其覆盖 60、75 等边界与非法选项，确认每条分支都至少走过一次。</p><div class="codecap">例 4-9　activity_check.c：报名资格审核（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score, attendance, group;
+    <span class="typ">char</span> id[<span class="num">16</span>];
+
+    <span class="fn">printf</span>(<span class="str">&quot;学号：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s&quot;</span>, id) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;成绩(0-100) 出勤率(0-100)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d %d&quot;</span>, &amp;score, &amp;attendance) != <span class="num">2</span> ||
+        score &lt; <span class="num">0</span> || score &gt; <span class="num">100</span> || attendance &lt; <span class="num">0</span> || attendance &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩或出勤率不在 0-100 范围内。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">if</span> (score &lt; <span class="num">60</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;%s：成绩未及格，暂不能报名。\n&quot;</span>, id);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+    <span class="kw">if</span> (attendance &lt; <span class="num">75</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;%s：出勤率不足 75%%，暂不能报名。\n&quot;</span>, id);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;可选分组：1.技术组  2.宣传组  3.组织组\n请选择：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;group) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">switch</span> (group) {
+        <span class="kw">case</span> <span class="num">1</span>:  <span class="fn">printf</span>(<span class="str">&quot;%s 通过审核，分配至技术组。\n&quot;</span>, id); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">2</span>:  <span class="fn">printf</span>(<span class="str">&quot;%s 通过审核，分配至宣传组。\n&quot;</span>, id); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">3</span>:  <span class="fn">printf</span>(<span class="str">&quot;%s 通过审核，分配至组织组。\n&quot;</span>, id); <span class="kw">break</span>;
+        <span class="kw">default</span>: <span class="fn">printf</span>(<span class="str">&quot;分组编号无效，报名未完成。\n&quot;</span>); <span class="kw">break</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>if 后面只跟一条语句，能不能不写花括号？</summary><div class="ans"><p>语法上可以，但课程要求一律写花括号。日后在分支里多加一行语句却忘了补括号时，第二行会无条件执行，这类 bug 极难排查。</p></div></details><details><summary>switch 里能不能用 continue？</summary><div class="ans"><p>continue 作用于循环而不是 switch，在 switch 中写 continue 会跳到外层循环的下一次迭代（若没有循环则编译报错）。跳出 switch 请用 break。</p></div></details></div></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · if 家族</b><span>if / else if / else</span><span>大括号与悬空 else</span><span>非 0 即真</span></div><div class="grp"><b>第二组 · switch</b><span>case 常量表达式</span><span>break 防贯穿</span><span>default 兜底</span></div><div class="grp"><b>第三组 · 逻辑与边界</b><span>&amp;&amp; || ! 真值表</span><span>短路求值</span><span>边界用例法</span></div><div class="grp"><b>第四组 · 条件构造</b><span>关系表达式</span><span>逻辑与 &amp;&amp; / 或 || / 非 !</span><span>短路求值保护</span><span>德摩根律化简</span></div><div class="grp"><b>第五组 · 分支语句</b><span>if / else if / else 阶梯</span><span>switch-case-break-default</span><span>条件运算符 ?:</span><span>嵌套与悬空 else</span></div><div class="grp"><b>第六组 · 测试思维</b><span>边界值 0/60/75/90/100</span><span>非法输入处理</span><span>判定表覆盖</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 4-1　活动分组审核器</h4><ol><li>按本章工单规则实现 grade.c，四个分组各输出一行明确提示。</li><li>依次输入 59、60、74、75、89、90、-1、101 记录输出。</li><li>故意去掉一个 break，观察 switch 贯穿现象并记录。</li></ol><div class="check">验收：☐ 8 组测试输出全部正确 ☐ 非法成绩给出提示 ☐ 能解释 break 缺失的后果</div></div><div class="site-task"><h4>任务 4-2　闰年与活动日期判定</h4><ol><li>输入年份，用 (year % 4 == 0 &amp;&amp; year % 100 != 0) || (year % 400 == 0) 判断闰年。</li><li>补充测试 1900、2000、2024、2026 四个年份。</li></ol><div class="check">验收：☐ 1900 为平年、2000 为闰年 ☐ 使用括号明确优先级 ☐ 输出结果含理由</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">error: expected expression before &#x27;case&#x27;</span><p><b>原因：</b>case 后面漏写常量或把变量当 case 标签；C 语言 case 标签必须是整型常量表达式。</p><p><b>修复：</b>使用字面量、const 整型常量或枚举值作为 case 标签，写成 case 1: 形式。</p></div><div class="site-err"><span class="msg">程序执行 case 1 后把 case 2、case 3 的输出一并打印</span><p><b>原因：</b>case 分支末尾漏了 break，发生贯穿。</p><p><b>修复：</b>每个非空 case 末尾补 break；若刻意共用逻辑，请加注释说明。</p></div><div class="site-err"><span class="msg">输入 60 却判为「需补考」</span><p><b>原因：</b>条件顺序写反，先判断了 score &gt; 60 或把 &gt;= 写成 &gt;。</p><p><b>修复：</b>按区间高到低排序并明确 &gt;= 与 &gt; 的边界归属，用边界用例回归。</p></div><div class="site-err"><span class="msg">error: case label does not reduce to an integer constant</span><p><b>原因：</b>case 后面写了变量、浮点数或区间表达式，例如 case score &gt;= 60:。</p><p><b>修复：</b>case 标签必须是整型常量或常量表达式；范围判断改用 if-else 阶梯。</p></div><div class="site-err"><span class="msg">error: &#x27;else&#x27; without a previous &#x27;if&#x27;</span><p><b>原因：</b>else 前面多了分号（if (a &gt; 0); else ...），或 if 与 else 之间插入了其他语句。</p><p><b>修复：</b>删掉 if 条件后的分号：分号会终止整条 if 语句，使 else 找不到配对的 if。</p></div><div class="site-err"><span class="msg">输入 1 后程序同时执行了 case 1、case 2、case 3 的内容</span><p><b>原因：</b>case 分支末尾漏写 break，发生了 switch 穿透。</p><p><b>修复：</b>在每个不需要穿透的 case 末尾补 break;；只有刻意共享逻辑时才省略。</p></div><div class="site-err"><span class="msg">warning: suggest braces around empty body in an &#x27;if&#x27; statement [-Wempty-body]</span><p><b>原因：</b>if 条件后直接跟了分号，形成空语句体，例如 if (score &gt;= 60); printf(&quot;及格&quot;);。</p><p><b>修复：</b>去掉条件后的分号，把 printf 放进花括号：if (score &gt;= 60) { printf(&quot;及格\n&quot;); }。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>把 if-else 四分支改写成 switch 可行吗？为什么？什么场景更适合 switch？</li><li>写出判断字符 ch 是否为小写字母的条件表达式。</li><li>说明 &amp;&amp; 与 &amp; 的区别，各举一个适用例子。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>表达式 60 &lt;= score &lt;= 100 为什么永远为真？写出正确写法。</li><li>switch (x) 中的 x 可以是 double 吗？case 后可以是变量吗？各说明理由。</li><li>什么是悬空 else？C 语言按什么规则决定 else 与哪个 if 配对？</li><li>若 1 &amp;&amp; (x = 5) 执行后 x 的值是多少？若 0 &amp;&amp; (x = 5) 呢？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>int a = 0; if (a = 1) printf(&quot;A&quot;); else printf(&quot;B&quot;); 输出什么？为什么？</li><li>int x = 75; if (x &gt;= 90) printf(&quot;优&quot;); else if (x &gt;= 60) printf(&quot;及格&quot;); else printf(&quot;不及格&quot;); 输出什么？</li><li>分析例 4-7 第一段代码：当 a=0、b=1 时输出什么？else 实际属于哪个 if？</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写程序 bonus.c：输入成绩与是否参加竞赛(Y/N)，成绩 ≥ 85 或（成绩 ≥ 70 且参加竞赛）可获评优，输出「获评优 / 未获评优」，并校验输入范围。<div class="hint">思路提示：把文字条件直接翻译成 (score &gt;= 85) || (score &gt;= 70 &amp;&amp; contest == &#x27;Y&#x27;)，注意 %c 前空格。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　bonus.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score, excellent;
+    <span class="typ">char</span> contest;
+
+    <span class="fn">printf</span>(<span class="str">&quot;成绩：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score) != <span class="num">1</span> || score &lt; <span class="num">0</span> || score &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;是否参加竞赛(Y/N)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot; %c&quot;</span>, &amp;contest) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    excellent = (score &gt;= <span class="num">85</span>) || (score &gt;= <span class="num">70</span> &amp;&amp; (contest == <span class="str">&#x27;Y&#x27;</span> || contest == <span class="str">&#x27;y&#x27;</span>));
+    <span class="fn">printf</span>(<span class="str">&quot;%s\n&quot;</span>, excellent ? <span class="str">&quot;获评优&quot;</span> : <span class="str">&quot;未获评优&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li><li>编写程序 weekday.c：输入 1～7 表示星期，用 switch 输出「星期一」到「星期日」，非法输入用 default 提示。<div class="hint">思路提示：case 1 到 case 7 各带 break，default 兜底。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　weekday.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> day;
+    <span class="fn">printf</span>(<span class="str">&quot;请输入星期编号(1-7)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;day) != <span class="num">1</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">switch</span> (day) {
+        <span class="kw">case</span> <span class="num">1</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期一\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">2</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期二\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">3</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期三\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">4</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期四\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">5</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期五\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">6</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期六\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">case</span> <span class="num">7</span>:  <span class="fn">printf</span>(<span class="str">&quot;星期日\n&quot;</span>); <span class="kw">break</span>;
+        <span class="kw">default</span>: <span class="fn">printf</span>(<span class="str">&quot;编号超出 1-7 范围。\n&quot;</span>); <span class="kw">break</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：switch 的 case 为什么必须是常量表达式？</code></li><li><code>问报错：为什么我的菜单选 1 会把 2、3 的提示一起输出？</code></li><li><code>问条件：把这句业务规则翻译成 C 条件表达式，并帮我列出边界测试用例：「成绩不低于 60 且出勤达到 75，或者竞赛获奖」。</code></li><li><code>问排错：我的 switch 输入 2 却执行了 2、3、4 三个分支，帮我定位原因。</code></li><li><code>问审查：检查我写的 if 阶梯是否存在条件重叠或遗漏，不要直接给答案。</code></li><li><code>问变式：给我 4 道悬空 else /read 输出题，先只给题目。</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">选择结构的关键不在语法，而在「边界归属」与「分支互斥」。先用边界表确定 59/60、74/75 等临界值，再写代码，最后用同一组用例回归。<ul class="site-summary-list"><li>复杂条件用 &amp;&amp;、||、! 组合并加括号；范围判断必须展开为两个比较，利用短路保护危险运算。</li><li>if-else 阶梯处理范围与复合条件，条件按从高到低排列做到互斥完备；switch 处理等值常量并配 break 与 default。</li><li>else 就近配对，统一加花括号即可消除悬空 else 歧义。</li><li>?: 仅适合简单二选一；写完分支后用边界值表逐一测试每条路径。</li></ul><div class="site-next">下一章衔接：第 5 章让程序具备「重复执行」能力：for、while、do-while 与循环控制。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch03.html">← 上一章：顺序结构与输入输出</a><span class="mid">第 4 / 12 章</span><a href="ch05.html">下一章：循环结构程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

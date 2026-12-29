@@ -8,14 +8,14 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 3 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块二 · 数据与输入输出</span><h1>第 3 章　顺序结构与输入输出</h1><p class="sub">模块二 · 数据与输入输出 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 printf 的格式控制：宽度、精度与对齐</li><li>掌握 scanf 的地址传递与返回值含义</li><li>理解顺序结构执行流与输入缓冲区残留问题</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>编写会员信息录入程序并格式化输出表格</li><li>对非法输入做基本校验</li><li>用 getchar 处理输入缓冲区的换行符</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>输入输出界面友好，提示明确</li><li>养成检查 scanf 返回值的健壮性习惯</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团招新登记台需要录入 3 位成员的姓名、学号与成绩，并在控制台按对齐表格输出。要求输出列宽整齐、成绩保留一位小数，且当 scanf 读取失败时给出中文提示而不是输出乱码。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>3.1 printf 格式化输出</h3><p>printf 的格式串由普通字符与转换说明组成。%d 输出 int，%f 输出 double，%c 输出字符，%s 输出字符串；%.2f 控制小数位，%8.2f 指定总宽度 8 列并右对齐，%-8s 表示左对齐。</p><p>输出 Chinese 时在 Windows 控制台可能需要 chcp 65001 或 IDE 使用 UTF-8 编码，乱码属于终端编码设置，不是 C 语法错误。</p><div class="codecap">例 3-1　format.c：对齐表格输出</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 3 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块二 · 数据与输入输出</span><h1>第 3 章　顺序结构与输入输出</h1><p class="sub">模块二 · 数据与输入输出 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>9</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 printf 的格式控制：宽度、精度与对齐</li><li>掌握 scanf 的地址传递与返回值含义</li><li>理解顺序结构执行流与输入缓冲区残留问题</li><li>说出 printf 格式说明的完整结构 %[标志][宽度][.精度][长度]转换符</li><li>解释 scanf 中 %f 与 %lf 的区别及输入缓冲区的工作方式</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>编写会员信息录入程序并格式化输出表格</li><li>对非法输入做基本校验</li><li>用 getchar 处理输入缓冲区的换行符</li><li>读取 double 并正确格式化输出对齐表格</li><li>用返回值校验与缓冲区清理写出不会因误输入崩溃的交互程序</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>输入输出界面友好，提示明确</li><li>养成检查 scanf 返回值的健壮性习惯</li><li>设计提示清晰、容错友好的控制台界面</li><li>拒绝使用 fflush(stdin) 这类不可移植写法</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团招新登记台需要录入 3 位成员的姓名、学号与成绩，并在控制台按对齐表格输出。要求输出列宽整齐、成绩保留一位小数，且当 scanf 读取失败时给出中文提示而不是输出乱码。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">9 节分层精讲 · 9 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">3.1</span>printf 格式化输出</h3><p>printf 的格式串由普通字符与转换说明组成。%d 输出 int，%f 输出 double，%c 输出字符，%s 输出字符串；%.2f 控制小数位，%8.2f 指定总宽度 8 列并右对齐，%-8s 表示左对齐。</p><p>输出 Chinese 时在 Windows 控制台可能需要 chcp 65001 或 IDE 使用 UTF-8 编码，乱码属于终端编码设置，不是 C 语法错误。</p><div class="codecap">例 3-1　format.c：对齐表格输出</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="fn">printf</span>(<span class="str">&quot;%-10s %-12s %8s\n&quot;</span>, <span class="str">&quot;姓名&quot;</span>, <span class="str">&quot;学号&quot;</span>, <span class="str">&quot;成绩&quot;</span>);
     <span class="fn">printf</span>(<span class="str">&quot;%-10s %-12s %8.1f\n&quot;</span>, <span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>);
     <span class="fn">printf</span>(<span class="str">&quot;%-10s %-12s %8.1f\n&quot;</span>, <span class="str">&quot;张雨桐&quot;</span>, <span class="str">&quot;20260102&quot;</span>, <span class="num">92.0</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>3.2 scanf：别忘了取地址符 &amp;</h3><p>scanf 要把读入的值写回变量，因此普通变量前必须加 &amp;（取地址）；字符数组名本身已是地址，读取字符串时不再加 &amp;。</p><p>scanf 返回成功读取的项数。用 if (scanf(&quot;%d&quot;, &amp;n) != 1) 判断输入是否合法，比直接信任输入更稳妥。</p><div class="codecap">例 3-2　input.c：带校验的成绩录入</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">3.2</span>scanf：别忘了取地址符 &amp;</h3><p>scanf 要把读入的值写回变量，因此普通变量前必须加 &amp;（取地址）；字符数组名本身已是地址，读取字符串时不再加 &amp;。</p><p>scanf 返回成功读取的项数。用 if (scanf(&quot;%d&quot;, &amp;n) != 1) 判断输入是否合法，比直接信任输入更稳妥。</p><div class="codecap">例 3-2　input.c：带校验的成绩录入</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> score;
@@ -30,7 +30,7 @@
     }
     <span class="fn">printf</span>(<span class="str">&quot;录入成功：%d 分，%s\n&quot;</span>, score, score &gt;= <span class="num">60</span> ? <span class="str">&quot;及格&quot;</span> : <span class="str">&quot;不及格&quot;</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>3.3 输入缓冲区与混合读取</h3><p>读完数字后的回车会留在输入缓冲区，紧接着用 %c 读取字符时会读到这个换行符，看起来像「自动跳过」。在 %c 前加一个空格：scanf(&quot; %c&quot;, &amp;ch)，空格会消耗任意空白字符。</p><div class="codecap">例 3-3　buffer.c：数字后读取字符</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">3.3</span>输入缓冲区与混合读取</h3><p>读完数字后的回车会留在输入缓冲区，紧接着用 %c 读取字符时会读到这个换行符，看起来像「自动跳过」。在 %c 前加一个空格：scanf(&quot; %c&quot;, &amp;ch)，空格会消耗任意空白字符。</p><div class="codecap">例 3-3　buffer.c：数字后读取字符</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> no;
@@ -39,6 +39,157 @@
     <span class="fn">scanf</span>(<span class="str">&quot;%d %c&quot;</span>, &amp;no, &amp;level);
     <span class="fn">printf</span>(<span class="str">&quot;编号=%d，等级=%c\n&quot;</span>, no, level);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 输出</b><span>%d / %f / %c / %s</span><span>精度 %.2f 与宽度 %8d</span><span>左对齐 - 与转义 \n \t</span></div><div class="grp"><b>第二组 · 输入</b><span>&amp; 取地址</span><span>返回成功项数</span><span>读取字符串不加 &amp;</span></div><div class="grp"><b>第三组 · 缓冲区</b><span>回车残留现象</span><span>scanf(&quot; %c&quot;) 消空白</span><span>输入校验三问</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 3-1　社团成员登记表</h4><ol><li>新建 register.c，用 scanf 读取姓名、学号与成绩。</li><li>用 %-10s 与 %8.1f 输出三行对齐表格，表头与分隔线齐全。</li><li>输入字母代替成绩，观察程序行为并补上返回值校验。</li></ol><div class="check">验收：☐ 表格列对齐 ☐ 字符串读取未加 &amp; ☐ 非法输入给出中文提示</div></div><div class="site-task"><h4>任务 3-2　成绩等级交互查询</h4><ol><li>读取一个整数成绩，输出「优秀 / 良好 / 及格 / 不及格」。</li><li>再读取一个字符 Y/N 决定是否继续，注意缓冲区换行处理。</li></ol><div class="check">验收：☐ 边界 60/75/90 判定正确 ☐ 字符读取未出现自动跳过 ☐ 有明确操作提示</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27;</span><p><b>原因：</b>scanf 中变量前漏写 &amp;，把数值当成了地址。</p><p><b>修复：</b>改为 scanf(&quot;%d&quot;, &amp;score)；读取 char 数组名时才不加 &amp;。</p></div><div class="site-err"><span class="msg">程序输出乱码或读到换行符后直接结束</span><p><b>原因：</b>数字后的回车留在缓冲区，被后续 %c 或 gets 读走。</p><p><b>修复：</b>在 %c 前加空格 scanf(&quot; %c&quot;, &amp;ch)，或用 getchar() 吸收换行。</p></div><div class="site-err"><span class="msg">运行时崩溃且提示 segmentation fault</span><p><b>原因：</b>scanf(&quot;%s&quot;, name) 输入超长字符串，写越了字符数组边界。</p><p><b>修复：</b>限制宽度 scanf(&quot;%19s&quot;, name)，数组容量至少比最大字符数多 1 个用于 &#x27;\0&#x27;。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>printf(&quot;%5d|%-5d|&quot;, 12, 34) 的输出是什么？先手算再上机验证。</li><li>为什么 scanf(&quot;%s&quot;, name) 的 name 前没有 &amp;，而 scanf(&quot;%d&quot;, &amp;age) 需要 &amp;？</li><li>给成绩录入程序补上 0～100 范围校验，并写出测试用例。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：scanf 的返回值代表什么，为什么建议检查它？</code></li><li><code>问报错：读完成绩再读 Y/N 时程序直接通过了，如何修复缓冲区问题？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">顺序结构看似最简单，却是输入健壮性的第一道关口。记住三件事：scanf 普通变量加 &amp;、检查返回值、限制字符串读取宽度。</div></section></main><div class="site-pager"><div class="si"><a href="ch02.html">← 上一章：数据类型、运算符与表达式</a><span class="mid">第 3 / 12 章</span><a href="ch04.html">下一章：选择结构程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">3.4</span>printf 完整格式控制：把表格排整齐</h3><p>printf 的转换说明完整形式为 %[标志][最小宽度][.精度][长度修饰符]转换字符。最小宽度指定至少占几列，不够时用空格补齐；精度对浮点数表示小数位数，对字符串表示最多输出几个字符；标志 - 表示左对齐，+ 表示强制显示正负号，0 表示用前导零补齐空格。</p><p>例如 printf(&quot;%8.2f|&quot;, 88.5) 输出「   88.50|」（右对齐，总宽 8），printf(&quot;%-8.2f|&quot;, 88.5) 输出「88.50   |」（左对齐）。中文字符在多数终端占两列，因此用中文做表头时对齐可能略有偏差，做精确表格建议列宽留足余量或统一用英文/数字对齐。</p><p>长度修饰符中 %ld 输出 long、%lld 输出 long long、%zu 输出 sizeof 的结果（size_t）。写错长度修饰符在 -Wall 下会收到警告，甚至造成栈读取越界，务必让占位符与实参类型一一对应。</p><div class="codecap">例 3-4　table_fmt.c：对齐成绩单</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="fn">printf</span>(<span class="str">&quot;%-8s %-10s %8s %8s\n&quot;</span>, <span class="str">&quot;姓名&quot;</span>, <span class="str">&quot;学号&quot;</span>, <span class="str">&quot;成绩&quot;</span>, <span class="str">&quot;排名&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;-----------------------------------------\n&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;%-8s %-10s %8.1f %8d\n&quot;</span>, <span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>, <span class="num">2</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;%-8s %-10s %8.1f %8d\n&quot;</span>, <span class="str">&quot;张雨桐&quot;</span>, <span class="str">&quot;20260102&quot;</span>, <span class="num">92.0</span>, <span class="num">1</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;%-8s %-10s %8.1f %8d\n&quot;</span>, <span class="str">&quot;王浩然&quot;</span>, <span class="str">&quot;20260103&quot;</span>, <span class="num">76.5</span>, <span class="num">3</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 3-1　printf 常用格式说明</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>写法</th><th>适用类型</th><th>含义 / 示例输出</th></tr></thead><tbody><tr><td>%d / %5d / %-5d</td><td>int</td><td>十进制整数；宽 5 右对齐 / 左对齐</td></tr><tr><td>%f / %.2f / %8.2f</td><td>double</td><td>小数；保留 2 位；总宽 8 右对齐</td></tr><tr><td>%c</td><td>char</td><td>输出单个字符</td></tr><tr><td>%s / %-10s / %.3s</td><td>char 数组</td><td>字符串；左对齐宽 10；最多取 3 字符</td></tr><tr><td>%ld / %lld</td><td>long / long long</td><td>长整数</td></tr><tr><td>%zu</td><td>size_t</td><td>sizeof 结果、数组元素个数</td></tr><tr><td>%%</td><td>无</td><td>输出一个百分号</td></tr></tbody></table></div><div class="site-tip warn"><b>printf 的类型必须精确匹配</b><ul><li>printf(&quot;%f&quot;, 88) 传入的是 int，却按 double 解读，输出是随机错误值甚至崩溃；应写 88.0 或 %d。</li><li>scanf 里读 double 必须用 %lf，而 printf 里输出 double 用 %f（C99 起 printf 的 %lf 与 %f 等价，课程统一用 %f）。</li><li>格式串里的占位符数量要与后面实参数量一致，少给或多给都会引起未定义行为。</li></ul></div></div><div class="site-kp"><h3><span class="kn">3.5</span>scanf 深入：格式规则、宽度限制与返回值</h3><p>scanf 按格式串从标准输入读取并写入变量地址。格式串中的空白字符（空格、\n、\t）会跳过输入中的任意数量空白；普通非空白字符要求输入严格匹配；%d 会跳过前导空白再读整数，遇到第一个非数字字符即停止，并把该字符留在缓冲区。</p><p>读取字符串 %s 时，它从第一个非空白字符开始，直到遇到下一个空白字符为止，并自动在末尾写入字符串结束符 &#x27;\0&#x27;。由于 scanf 不知道数组有多大，必须写宽度限制，如 char name[20]; scanf(&quot;%19s&quot;, name); —— 19 个可见字符加 1 个 &#x27;\0&#x27; 正好占满 20 字节，这是防止缓冲区溢出的底线。</p><p>scanf 的返回值是「成功匹配并赋值的输入项数」，EOF 表示输入结束或读取失败。任何面向用户的输入都应写成 if (scanf(...) != 期望项数) 的形式，否则一旦用户输入字母，变量将保持未初始化状态，后续计算全是垃圾值。</p><div class="codecap">例 3-5　safe_input.c：宽度限制与返回值校验</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">int</span> score;
+
+    <span class="fn">printf</span>(<span class="str">&quot;姓名（不超过 19 个字符）：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s&quot;</span>, name) != <span class="num">1</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;姓名读取失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;成绩（0-100）：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score) != <span class="num">1</span> || score &lt; <span class="num">0</span> || score &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩输入无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;%s 同学：%d 分，%s\n&quot;</span>, name, score,
+           score &gt;= <span class="num">60</span> ? <span class="str">&quot;及格&quot;</span> : <span class="str">&quot;不及格&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 3-2　scanf 常用格式与踩坑点</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>数据类型</th><th>变量声明</th><th>scanf 写法</th><th>常见错误</th></tr></thead><tbody><tr><td>int</td><td>int age;</td><td>scanf(&quot;%d&quot;, &amp;age);</td><td>漏写 &amp;</td></tr><tr><td>double</td><td>double fee;</td><td>scanf(&quot;%lf&quot;, &amp;fee);</td><td>误写成 %f</td></tr><tr><td>char</td><td>char lv;</td><td>scanf(&quot; %c&quot;, &amp;lv);</td><td>%c 前漏空格，读到换行</td></tr><tr><td>字符串</td><td>char name[20];</td><td>scanf(&quot;%19s&quot;, name);</td><td>加 &amp; 或不限制宽度</td></tr><tr><td>两个整数</td><td>int a, b;</td><td>scanf(&quot;%d %d&quot;, &amp;a, &amp;b);</td><td>只检查返回值 != 1</td></tr></tbody></table></div></div><div class="site-kp"><h3><span class="kn">3.6</span>字符输入输出：getchar 与 putchar</h3><p>getchar() 从标准输入读取一个字符，返回值为 int（不是 char！），因为它还要能返回 EOF（-1）表示输入结束。若用 char 接收，某些平台上无法区分 EOF 与有效字符。putchar(ch) 输出一个字符，比 printf(&quot;%c&quot;, ch) 更轻量。</p><p>getchar 常用于单字符菜单选择（如 Y/N）、逐字符统计以及清理输入缓冲区。调用 getchar() 时同样要回车确认，因为终端默认处于「行缓冲」模式：输入先攒在缓冲区，按下回车后才一次性交给程序。</p><p>下面的程序演示读取一行字符并统计其中数字字符的个数，用 getchar() != &#x27;\n&#x27; 作为结束条件；注意把返回值存进 int 变量，再判断是否为数字。</p><div class="codecap">例 3-6　char_count.c：用 getchar 统计一行中的数字字符</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;ctype.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> ch;
+    <span class="typ">int</span> digits = <span class="num">0</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;请输入一行文本，回车结束：&quot;</span>);
+    <span class="kw">while</span> ((ch = <span class="fn">getchar</span>()) != <span class="str">&#x27;\n&#x27;</span> &amp;&amp; ch != EOF) {
+        <span class="kw">if</span> (<span class="fn">isdigit</span>(ch)) {
+            digits++;
+        }
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;数字字符个数：%d\n&quot;</span>, digits);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip key"><b>为什么 ch 要声明为 int 而不是 char</b><ul><li>getchar() 返回 int，取值范围覆盖所有 unsigned char 值再加一个 EOF(-1)。</li><li>若写成 char ch; while ((ch = getchar()) != EOF)，当 char 为无符号类型时 EOF 永远不可能相等，循环停不下来。</li><li>课程约定：凡接收 getchar() 返回值，一律用 int ch。</li></ul></div></div><div class="site-kp"><h3><span class="kn">3.7</span>输入缓冲区的真相：回车残留与 fflush(stdin) 的误区</h3><p>当程序执行 scanf(&quot;%d&quot;, &amp;n) 时，用户输入 18 并按下回车，缓冲区里实际是「1 8 \n」。%d 读走 18，把 &#x27;\n&#x27; 留在缓冲区。紧接着执行 scanf(&quot;%c&quot;, &amp;ch)，%c 不做空白跳过，于是直接把那个 &#x27;\n&#x27; 读进 ch，看起来像「自动跳过了我输入的字母」。</p><p>解决办法有两种：一是把格式串写成 &quot; %c&quot;（%c 前加一个空格），空格指令会消耗任意数量的空白字符，再读取真正的字符；二是用 getchar() 把残留换行读掉。若后续读的是 %d 或 %s，它们本来就会自动跳过前导空白，无需额外处理。</p><p>很多网络资料推荐 fflush(stdin) 清空输入缓冲区，但 C 标准只定义了 fflush 对输出流的行为，对 stdin 使用属于未定义行为，在 GCC/Linux 上常常无效。课程禁止使用该写法，推荐用循环 getchar() 吸收到换行或 EOF 为止。</p><div class="codecap">例 3-7　buffer_fix.c：三种处理换行残留的方法对照</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> no;
+    <span class="typ">char</span> level;
+
+    <span class="fn">printf</span>(<span class="str">&quot;方法 1：格式串加空格（推荐）——输入「1 A」：&quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d %c&quot;</span>, &amp;no, &amp;level);
+    <span class="fn">printf</span>(<span class="str">&quot;读到 no=%d, level=%c\n&quot;</span>, no, level);
+
+    <span class="cmt">/* 方法 2：若已用 %c 误读到换行，可用循环清空本行剩余内容 */</span>
+    <span class="typ">int</span> ch;
+    <span class="kw">while</span> ((ch = <span class="fn">getchar</span>()) != <span class="str">&#x27;\n&#x27;</span> &amp;&amp; ch != EOF) { }
+
+    <span class="fn">printf</span>(<span class="str">&quot;方法 2：输入「2 B」：&quot;</span>);
+    <span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;no);
+    level = (<span class="typ">char</span>)<span class="fn">getchar</span>();        <span class="cmt">/* 先读走紧跟数字的换行 */</span>
+    level = (<span class="typ">char</span>)<span class="fn">getchar</span>();        <span class="cmt">/* 再读真正的字母 */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;读到 no=%d, level=%c\n&quot;</span>, no, level);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>为什么我输入数字后按回车，程序直接跳过「是否继续(Y/N)」？</summary><div class="ans"><p>因为回车 &#x27;\n&#x27; 留在缓冲区，被读取 Y/N 的 %c 或 getchar() 读走了。把 scanf(&quot;%c&quot;, &amp;ch) 改成 scanf(&quot; %c&quot;, &amp;ch) 即可，注意 %c 前的空格不能省。</p></div></details><details><summary>fflush(stdin) 到底能不能清空输入缓冲区？</summary><div class="ans"><p>不能依赖。C 标准未定义它对输入流的行为；Windows 某些运行时恰好支持，换到 Linux/macOS 就可能失效。用 while ((ch = getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF) {} 才是可移植写法。</p></div></details></div></div><div class="site-kp"><h3><span class="kn">3.8</span>健壮输入的三道防线与死循环防护</h3><p>控制台程序最怕「用户输入了意外内容，程序陷入死循环或输出乱码」。设计交互输入时按三道防线来做：第一道是明确提示，告诉用户期望什么类型与范围；第二道是检查 scanf 返回值与业务取值范围；第三道是输入失败时清理缓冲区并给出重试机会或直接安全退出。</p><p>如果对错误输入采用 while 循环反复要求重输，一定要在每次失败后清理掉缓冲区中残留的错误字符，否则scanf 会不断读到同一个非法字符，形成无限循环。</p><p>下面示例演示「最多重试 3 次」的成绩录入，既给用户改正机会，又保证不会无限卡住，适合直接迁移到后续章节的社团项目中。</p><div class="codecap">例 3-8　retry_input.c：带重试上限的健壮输入</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score = -<span class="num">1</span>;
+    <span class="typ">int</span> tries = <span class="num">0</span>;
+    <span class="typ">int</span> ch;
+
+    <span class="kw">while</span> (tries &lt; <span class="num">3</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;请输入成绩(0-100)，第 %d 次机会：&quot;</span>, tries + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score) == <span class="num">1</span> &amp;&amp; score &gt;= <span class="num">0</span> &amp;&amp; score &lt;= <span class="num">100</span>) {
+            <span class="kw">break</span>;
+        }
+        <span class="kw">while</span> ((ch = <span class="fn">getchar</span>()) != <span class="str">&#x27;\n&#x27;</span> &amp;&amp; ch != EOF) { } <span class="cmt">/* 清掉非法输入 */</span>
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效，需要 0 到 100 的整数。\n&quot;</span>);
+        score = -<span class="num">1</span>;
+        tries++;
+    }
+    <span class="kw">if</span> (score &lt; <span class="num">0</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;三次均未成功，程序安全退出。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;录入成功：%d 分\n&quot;</span>, score);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>失败后不清缓冲区 = 死循环</b><ul><li>用户输入字母 abc 后，%d 匹配失败且 a 仍留在缓冲区；下一轮 scanf(&quot;%d&quot;) 又读到 a，继续失败，无限重复。</li><li>修复关键：在失败分支用 while ((ch = getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF) {} 把整行丢弃。</li><li>循环必须设重试上限或明确的退出条件，避免程序永远等待。</li></ul></div></div><div class="site-kp"><h3><span class="kn">3.9</span>顺序结构综合实战：社团成员登记表</h3><p>把本节全部知识合起来，就能交付贯穿项目的第一个实用模块：录入 3 位社团成员的姓名、学号与成绩，按对齐表格输出，并计算平均分。程序严格按「提示 → 读取 → 校验 → 计算 → 输出」的顺序结构展开，没有分支与循环，但已经具备实用价值。</p><p>注意几处工程细节：字符串数组开 20 字节并用 %19s 限宽；成绩用 double，scanf 用 %lf；表头与数据行使用同一套宽度控制；对每次输入都检查返回值，失败立即安全退出。</p><p>这段代码也是第 6 章「用数组批量登记」与第 11 章「把登记表写入文件」的起点——先把一个人的数据做对，再扩展到一群人，是零基础最稳妥的学习节奏。</p><div class="codecap">例 3-9　register_demo.c：顺序结构完整登记程序（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> s1, s2, s3, avg;
+
+    <span class="fn">printf</span>(<span class="str">&quot;=== 青蓝社团成员登记 ===\n&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;姓名：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s&quot;</span>, name) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;学号：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s&quot;</span>, id) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;成绩1 成绩2 成绩3（用空格分隔）：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%lf %lf %lf&quot;</span>, &amp;s1, &amp;s2, &amp;s3) != <span class="num">3</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩格式错误，需要 3 个数字。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    avg = (s1 + s2 + s3) / <span class="num">3.0</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;\n%-10s %-14s %8s %8s %8s %8s\n&quot;</span>,
+           <span class="str">&quot;姓名&quot;</span>, <span class="str">&quot;学号&quot;</span>, <span class="str">&quot;成绩1&quot;</span>, <span class="str">&quot;成绩2&quot;</span>, <span class="str">&quot;成绩3&quot;</span>, <span class="str">&quot;平均分&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;------------------------------------------------------------\n&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;%-10s %-14s %8.1f %8.1f %8.1f %8.1f\n&quot;</span>,
+           name, id, s1, s2, s3, avg);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 输出</b><span>%d / %f / %c / %s</span><span>精度 %.2f 与宽度 %8d</span><span>左对齐 - 与转义 \n \t</span></div><div class="grp"><b>第二组 · 输入</b><span>&amp; 取地址</span><span>返回成功项数</span><span>读取字符串不加 &amp;</span></div><div class="grp"><b>第三组 · 缓冲区</b><span>回车残留现象</span><span>scanf(&quot; %c&quot;) 消空白</span><span>输入校验三问</span></div><div class="grp"><b>第四组 · 输出控制</b><span>宽度与左对齐 -</span><span>精度 .2f</span><span>前导零与正号</span><span>转义与中文编码</span></div><div class="grp"><b>第五组 · 输入规则</b><span>scanf 地址传递</span><span>%f 与 %lf</span><span>宽度限制 %19s</span><span>返回值校验</span></div><div class="grp"><b>第六组 · 缓冲区与健壮性</b><span>行缓冲与回车残留</span><span>scanf(&quot; %c&quot;) 消空白</span><span>getchar 循环清空</span><span>死循环防护</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 3-1　社团成员登记表</h4><ol><li>新建 register.c，用 scanf 读取姓名、学号与成绩。</li><li>用 %-10s 与 %8.1f 输出三行对齐表格，表头与分隔线齐全。</li><li>输入字母代替成绩，观察程序行为并补上返回值校验。</li></ol><div class="check">验收：☐ 表格列对齐 ☐ 字符串读取未加 &amp; ☐ 非法输入给出中文提示</div></div><div class="site-task"><h4>任务 3-2　成绩等级交互查询</h4><ol><li>读取一个整数成绩，输出「优秀 / 良好 / 及格 / 不及格」。</li><li>再读取一个字符 Y/N 决定是否继续，注意缓冲区换行处理。</li></ol><div class="check">验收：☐ 边界 60/75/90 判定正确 ☐ 字符读取未出现自动跳过 ☐ 有明确操作提示</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">warning: format &#x27;%d&#x27; expects argument of type &#x27;int *&#x27;, but argument 2 has type &#x27;int&#x27;</span><p><b>原因：</b>scanf 中变量前漏写 &amp;，把数值当成了地址。</p><p><b>修复：</b>改为 scanf(&quot;%d&quot;, &amp;score)；读取 char 数组名时才不加 &amp;。</p></div><div class="site-err"><span class="msg">程序输出乱码或读到换行符后直接结束</span><p><b>原因：</b>数字后的回车留在缓冲区，被后续 %c 或 gets 读走。</p><p><b>修复：</b>在 %c 前加空格 scanf(&quot; %c&quot;, &amp;ch)，或用 getchar() 吸收换行。</p></div><div class="site-err"><span class="msg">运行时崩溃且提示 segmentation fault</span><p><b>原因：</b>scanf(&quot;%s&quot;, name) 输入超长字符串，写越了字符数组边界。</p><p><b>修复：</b>限制宽度 scanf(&quot;%19s&quot;, name)，数组容量至少比最大字符数多 1 个用于 &#x27;\0&#x27;。</p></div><div class="site-err"><span class="msg">warning: format &#x27;%lf&#x27; expects argument of type &#x27;double *&#x27;, but argument 2 has type &#x27;float *&#x27;</span><p><b>原因：</b>变量声明为 float，scanf 却使用了 %lf；或声明为 double 却在 scanf 中写成 %f。</p><p><b>修复：</b>配对规则：float → %f，double → %lf；printf 输出 double 统一用 %f。</p></div><div class="site-err"><span class="msg">运行时输出乱码 / 成绩变成很大的随机数</span><p><b>原因：</b>scanf 输入格式失败后未检查返回值，变量保持未初始化状态就被 printf 读取。</p><p><b>修复：</b>总是用 if (scanf(...) != 项数) 校验；失败时清理缓冲区并退出或重试。</p></div><div class="site-err"><span class="msg">程序卡在输入界面反复提示「输入无效」</span><p><b>原因：</b>输入失败后未清空缓冲区中的非法字符，导致下一次 scanf 读到同一个字符。</p><p><b>修复：</b>在失败分支加入 while ((ch = getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF) {} 丢弃整行。</p></div><div class="site-err"><span class="msg">warning: too many arguments for format [-Wformat-extra-args]</span><p><b>原因：</b>printf 格式串中的 % 占位符数量少于逗号后的实参数量。</p><p><b>修复：</b>逐一核对占位符与实参数量、类型与顺序；打开 -Wall 让编译器自动检查。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>printf(&quot;%5d|%-5d|&quot;, 12, 34) 的输出是什么？先手算再上机验证。</li><li>为什么 scanf(&quot;%s&quot;, name) 的 name 前没有 &amp;，而 scanf(&quot;%d&quot;, &amp;age) 需要 &amp;？</li><li>给成绩录入程序补上 0～100 范围校验，并写出测试用例。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>为什么 scanf(&quot;%d&quot;, &amp;score) 需要 &amp;，而 scanf(&quot;%19s&quot;, name) 不需要？</li><li>char name[20]; 为什么宽度限制写成 %19s 而不是 %20s？</li><li>用户输入 88\n 后立刻用 getchar() 读字符，为什么读到的是换行而不是随后输入的字母？</li><li>说明 scanf 返回值的含义，以及 fflush(stdin) 为什么不应被使用。</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>写出 printf(&quot;%5d|%-5d|%.2f|&quot;, 12, 34, 7.5); 的输出（用下划线表示空格）。</li><li>阅读 printf(&quot;A%%B\tC\n&quot;);，写出准确输出。</li><li>int x = 0; if (scanf(&quot;%d&quot;, &amp;x) == 1) printf(&quot;OK&quot;); 当用户输入 abc 时输出什么？x 的值是多少？</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写程序 member_io.c：录入一位成员的姓名（≤19 字符）、学号（≤15 字符）、三项成绩（double），输出对齐表格与平均分，并对每次读取做返回值校验。<div class="hint">思路提示：参考例 3-9，注意 %lf 与 %.1f 的配对。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　member_io.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>], id[<span class="num">16</span>];
+    <span class="typ">double</span> a, b, c;
+
+    <span class="fn">printf</span>(<span class="str">&quot;姓名：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s&quot;</span>, name) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;学号：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s&quot;</span>, id) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;三项成绩：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%lf %lf %lf&quot;</span>, &amp;a, &amp;b, &amp;c) != <span class="num">3</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;\n%-10s %-14s %8.1f %8.1f %8.1f %8.1f\n&quot;</span>,
+           name, id, a, b, c, (a + b + c) / <span class="num">3.0</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li><li>编写程序 continue_yn.c：读入成绩后询问「是否继续(Y/N)」，用 scanf(&quot; %c&quot;, &amp;ch) 正确处理换行；输入非法字符时给出提示并安全退出。<div class="hint">思路提示：关键在 %c 前的空格；Y/y 与 N/n 都应识别。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　continue_yn.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score;
+    <span class="typ">char</span> choice;
+
+    <span class="fn">printf</span>(<span class="str">&quot;成绩：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;score) != <span class="num">1</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩输入无效。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;是否继续(Y/N)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot; %c&quot;</span>, &amp;choice) != <span class="num">1</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;选择读取失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">if</span> (choice == <span class="str">&#x27;Y&#x27;</span> || choice == <span class="str">&#x27;y&#x27;</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩 %d，继续录入。\n&quot;</span>, score);
+    } <span class="kw">else</span> <span class="kw">if</span> (choice == <span class="str">&#x27;N&#x27;</span> || choice == <span class="str">&#x27;n&#x27;</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;成绩 %d，结束录入。\n&quot;</span>, score);
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="str">&quot;无效选择，请输入 Y 或 N。\n&quot;</span>);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：scanf 的返回值代表什么，为什么建议检查它？</code></li><li><code>问报错：读完成绩再读 Y/N 时程序直接通过了，如何修复缓冲区问题？</code></li><li><code>问格式：printf 中 %-8.2f 的每个符号分别表示什么？给我三个变式让我练习。</code></li><li><code>问报错：GCC 提示 -Wformat 警告，帮我对照格式串和实参逐个检查类型。</code></li><li><code>问缓冲区：为什么我的 %c 读到了换行？请解释缓冲区里到底留下了什么字符。</code></li><li><code>问审查：帮我审查这份输入代码在用户误输入字母时会不会死循环，只指出风险不要重写。</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">顺序结构看似最简单，却是输入健壮性的第一道关口。记住三件事：scanf 普通变量加 &amp;、检查返回值、限制字符串读取宽度。<ul class="site-summary-list"><li>printf 用 [标志][宽度][.精度] 控制排版；占位符与实参的类型、数量、顺序必须一致。</li><li>scanf 必须传地址，double 用 %lf，字符串数组用 %19s 这类宽度限制防溢出。</li><li>检查 scanf 返回值是健壮输入的第一道防线；失败后要清空缓冲区防止死循环。</li><li>%c 前加空格可跳过残留换行；不要用 fflush(stdin) 清空输入流。</li></ul><div class="site-next">下一章衔接：第 4 章将让程序学会「判断」：用 if、else if、switch 处理成绩等级与菜单选择。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch02.html">← 上一章：数据类型、运算符与表达式</a><span class="mid">第 3 / 12 章</span><a href="ch04.html">下一章：选择结构程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

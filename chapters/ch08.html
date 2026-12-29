@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 8 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块五 · 函数与模块化</span><h1>第 8 章　预处理命令与工程组织</h1><p class="sub">模块五 · 函数与模块化 ｜ 建议 4 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>理解 #include、#define、条件编译在编译前阶段的作用</li><li>区分对象式宏与带参宏，识别宏展开副作用</li><li>了解多文件工程与头文件防重复包含</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用符号常量集中管理课程配置（人数上限、及格线）</li><li>编写安全的带参宏或优先用 static inline 函数</li><li>用 #ifdef 做调试开关</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>不在宏中写改变实参值的表达式</li><li>把声明放头文件、实现放源文件</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团平台需要一份统一配置：成员上限 50、及格线 60、预警线 500，并能在调试版打印详细日志、发布版关闭日志。请用预处理命令集中管理这些配置，不把数字散落在各个函数里。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>8.1 #include 与头文件职责</h3><p>#include 在预处理阶段把目标文件内容原样插入。标准库头文件用尖括号 &lt;stdio.h&gt; 从系统路径查找；自定义头文件用双引号 &quot;config.h&quot; 先查当前目录。</p><p>头文件放函数原型、结构体定义与宏；源文件放函数实现。头文件首尾使用 #ifndef / #define / #endif 防止重复包含。</p><div class="codecap">例 8-1　config.h：自定义头文件与防重复包含</div><pre class="code"><code><span class="kw">#ifndef</span> CONFIG_H
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 8 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块五 · 函数与模块化</span><h1>第 8 章　预处理命令与工程组织</h1><p class="sub">模块五 · 函数与模块化 ｜ 建议 4 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>8</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>理解 #include、#define、条件编译在编译前阶段的作用</li><li>区分对象式宏与带参宏，识别宏展开副作用</li><li>了解多文件工程与头文件防重复包含</li><li>区分 #include &lt;...&gt; 与 #include &quot;...&quot; 的搜索路径差异</li><li>说明头文件保护、条件编译与 extern 声明的作用</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用符号常量集中管理课程配置（人数上限、及格线）</li><li>编写安全的带参宏或优先用 static inline 函数</li><li>用 #ifdef 做调试开关</li><li>编写带防重复包含保护的头文件并组织多文件工程</li><li>使用 DEBUG 宏控制调试输出，避免发布版残留打印</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>不在宏中写改变实参值的表达式</li><li>把声明放头文件、实现放源文件</li><li>把配置常量集中到 config.h，把声明放 .h、实现放 .c</li><li>理解宏的文本替换本质，警惕带副作用的宏参数</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团平台需要一份统一配置：成员上限 50、及格线 60、预警线 500，并能在调试版打印详细日志、发布版关闭日志。请用预处理命令集中管理这些配置，不把数字散落在各个函数里。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">8 节分层精讲 · 11 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">8.1</span>#include 与头文件职责</h3><p>#include 在预处理阶段把目标文件内容原样插入。标准库头文件用尖括号 &lt;stdio.h&gt; 从系统路径查找；自定义头文件用双引号 &quot;config.h&quot; 先查当前目录。</p><p>头文件放函数原型、结构体定义与宏；源文件放函数实现。头文件首尾使用 #ifndef / #define / #endif 防止重复包含。</p><div class="codecap">例 8-1　config.h：自定义头文件与防重复包含</div><pre class="code"><code><span class="kw">#ifndef</span> CONFIG_H
 <span class="kw">#define</span> CONFIG_H
 
 <span class="kw">#define</span> MAX_MEMBERS <span class="num">50</span>
@@ -17,7 +17,7 @@
 
 <span class="typ">double</span> <span class="fn">calc_fee</span>(<span class="typ">int</span> members, <span class="typ">double</span> unit_price);
 
-<span class="kw">#endif</span></code></pre><h3>8.2 #define 宏与带参宏的陷阱</h3><p>宏是文本替换，不做类型检查。带参宏的每个参数与整个表达式都要加括号，例如 #define SQ(x) ((x)*(x))，否则 SQ(1+2) 会被展开成 1+2*1+2 得到 5 而不是 9。</p><p>凡涉及副作用（如 i++）或复杂逻辑，优先使用 static inline 函数：它有类型检查、只求值一次，更安全。</p><div class="codecap">例 8-2　macro.c：括号必要性与 inline 替代</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#endif</span></code></pre></div><div class="site-kp"><h3><span class="kn">8.2</span>#define 宏与带参宏的陷阱</h3><p>宏是文本替换，不做类型检查。带参宏的每个参数与整个表达式都要加括号，例如 #define SQ(x) ((x)*(x))，否则 SQ(1+2) 会被展开成 1+2*1+2 得到 5 而不是 9。</p><p>凡涉及副作用（如 i++）或复杂逻辑，优先使用 static inline 函数：它有类型检查、只求值一次，更安全。</p><div class="codecap">例 8-2　macro.c：括号必要性与 inline 替代</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">#define</span> <span class="fn">SQ</span>(x) ((x) * (x))
 
@@ -30,7 +30,7 @@
     <span class="fn">printf</span>(<span class="str">&quot;SQ(1+2)=%d, square(1+2)=%d\n&quot;</span>, <span class="fn">SQ</span>(<span class="num">1</span> + <span class="num">2</span>), <span class="fn">square</span>(<span class="num">1</span> + <span class="num">2</span>));
     <span class="fn">printf</span>(<span class="str">&quot;SQ(a++)=%d, a=%d\n&quot;</span>, <span class="fn">SQ</span>(a++), a);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>8.3 条件编译与调试开关</h3><p>#ifdef DEBUG / #endif 包裹调试输出，编译时加 -DDEBUG 即启用，发布时不加该宏即可关闭，无需删改代码。</p><div class="codecap">例 8-3　debug.c：调试日志开关</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">8.3</span>条件编译与调试开关</h3><p>#ifdef DEBUG / #endif 包裹调试输出，编译时加 -DDEBUG 即启用，发布时不加该宏即可关闭，无需删改代码。</p><div class="codecap">例 8-3　debug.c：调试日志开关</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> score = <span class="num">88</span>;
@@ -39,6 +39,129 @@
 <span class="kw">#endif</span>
     <span class="fn">printf</span>(<span class="str">&quot;最终结果：%s\n&quot;</span>, score &gt;= <span class="num">60</span> ? <span class="str">&quot;及格&quot;</span> : <span class="str">&quot;不及格&quot;</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 包含</b><span>#include &lt;...&gt; 与 &quot;...&quot;</span><span>头文件防重复包含</span><span>声明与实现分离</span></div><div class="grp"><b>第二组 · 宏</b><span>对象式宏</span><span>带参宏全括号</span><span>static inline 替代</span></div><div class="grp"><b>第三组 · 条件编译</b><span>#ifdef / #ifndef</span><span>-DDEBUG 开关</span><span>平台差异适配</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 8-1　集中配置文件 config.h</h4><ol><li>新建 config.h，定义 MAX_MEMBERS 50、PASS_LINE 60、WARN_FEE 500.0。</li><li>改写第 7 章的成绩统计函数，把硬编码的 60 与 5 替换为符号常量。</li><li>把及格线改为 65，只改一处即可验证全站生效。</li></ol><div class="check">验收：☐ 头文件有防重复包含 ☐ 业务函数无魔法数字 ☐ 改一处配置全局生效</div></div><div class="site-task"><h4>任务 8-2　调试开关与宏副作用实验</h4><ol><li>用 #ifdef DEBUG 给成绩程序加详细日志，分别用带与不带 -DDEBUG 编译运行。</li><li>对比 #define SQ(x) x*x 与 #define SQ(x) ((x)*(x)) 在 SQ(1+2) 上的结果。</li></ol><div class="check">验收：☐ 两个版本输出差异清晰 ☐ 能解释宏文本替换 ☐ 给出 inline 替代方案</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">error: macro &quot;SQ&quot; requires 1 argument, but only 0 given</span><p><b>原因：</b>带参宏调用时参数个数不匹配，或宏名与左括号之间有空格被当成对象式宏。</p><p><b>修复：</b>核对宏定义与调用参数个数；带参宏名后紧跟左括号不留空格。</p></div><div class="site-err"><span class="msg">error: unterminated #if / #ifndef</span><p><b>原因：</b>条件编译块缺少对应的 #endif。</p><p><b>修复：</b>每个 #if/#ifdef/#ifndef 配对一个 #endif，并缩进书写便于核对。</p></div><div class="site-err"><span class="msg">SQ(a++) 后 a 增加了两次，结果不符合预期</span><p><b>原因：</b>宏展开导致实参被多次求值，产生副作用。</p><p><b>修复：</b>改用 static inline 函数，或对实参先求值存临时变量再传入宏。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>#include &lt;stdio.h&gt; 与 #include &quot;my.h&quot; 的查找顺序有何不同？</li><li>为什么 #define SQ(x) x*x 在 SQ(1+2) 时出错？写出正确定义。</li><li>说明头文件为什么需要 #ifndef 保护，重复包含会导致什么编译错误。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：预处理发生在编译的哪一步，宏为什么没有类型检查？</code></li><li><code>问报错：带参宏传 a++ 后结果异常，应该怎样改写？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">预处理让配置集中、调试可控、代码可跨文件组织。记住宏是文本替换：全加括号、避免副作用，复杂逻辑用 static inline 函数。</div></section></main><div class="site-pager"><div class="si"><a href="ch07.html">← 上一章：函数与模块化程序设计</a><span class="mid">第 8 / 12 章</span><a href="ch09.html">下一章：指针与动态内存 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">8.4</span>#include 与头文件保护：防止重复定义</h3><p>预处理指令 #include 把指定文件的全部内容「原样粘贴」到当前位置。尖括号形式 #include &lt;stdio.h&gt; 先到编译器系统头文件目录查找；双引号形式 #include &quot;scores.h&quot; 先到当前源文件所在目录查找，找不到再查系统路径。因此自己写的头文件用双引号，标准库头文件用尖括号。</p><p>如果一个 .c 文件通过两条路径间接包含了同一个头文件两次，头文件中若有 struct 定义或全局变量定义，就会触发「重复定义」错误。头文件保护（include guard）用 #ifndef / #define / #endif 包住整个头文件内容，第一次包含时定义保护宏，第二次遇到 #ifndef 便直接跳过。</p><p>现代编译器也支持 #pragma once，写法更短，但 #ifndef 是 C 标准方式、可移植性最好，课程推荐掌握标准写法。注意保护宏名应唯一，通常用「文件名大写_下划线_H」。</p><div class="codecap">例 8-4　scores.h：带头文件保护的标准写法</div><pre class="code"><code><span class="kw">#ifndef</span> SCORES_H
+<span class="kw">#define</span> SCORES_H
+
+<span class="kw">#define</span> MAX_MEMBERS <span class="num">50</span>
+<span class="kw">#define</span> PASS_LINE <span class="num">60.0</span>
+
+<span class="cmt">/* 仅放函数原型，不放函数实现 */</span>
+<span class="typ">double</span> <span class="fn">calc_avg</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n);
+<span class="typ">double</span> <span class="fn">calc_pass_rate</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n);
+<span class="typ">const</span> <span class="typ">char</span> *<span class="fn">grade_text</span>(<span class="typ">double</span> s);
+
+<span class="kw">#endif</span> <span class="cmt">/* SCORES_H */</span></code></pre><div class="site-tip warn"><b>头文件里应该放什么、不该放什么</b><ul><li>适合放：函数原型、宏定义、typedef、struct 类型定义、extern 变量声明。</li><li>不该放：普通函数定义、已初始化的全局变量定义。它们放 .c 里，否则多个源文件各自包含后会产生重复定义。</li><li>例外：头文件中的 static inline 函数或 const 常量可按特定规则使用，初学阶段先严格遵守上面的分工。</li></ul></div></div><div class="site-kp"><h3><span class="kn">8.5</span>#define 宏进阶：文本替换不是函数调用</h3><p>宏在预处理阶段做纯文本替换，没有类型检查、不占栈帧、也没有「参数只求值一次」的保证。对象宏如 #define MAX_MEMBERS 50 适合定义数组容量与编译开关；函数宏如 #define SQUARE(x) ((x) * (x)) 在简单常量上可用，但传入 i++ 这类带副作用的表达式时，x 会被展开两次，导致 i 自增两次。</p><p>写函数宏时，每个参数以及整个展开式都要用括号包起来，避免与外层运算符结合改变优先级。例如 #define MAX(a,b) ((a) &gt; (b) ? (a) : (b)) 若少了内层括号，MAX(1+2, 4) 会出错。</p><p>需要执行多条语句的宏，用 do { ... } while (0) 包裹，这样在 if (cond) MACRO(); else ... 中展开后仍是一条完整语句，不会把 else 错配给宏内部的 if。现代 C 中，带类型的常量优先用 const 或 enum，需要类型安全的逻辑优先用 static inline 函数。</p><div class="codecap">例 8-5　macro.c：宏括号、副作用陷阱与 do-while(0)</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">#define</span> <span class="fn">SQUARE</span>(x) ((x) * (x))
+<span class="kw">#define</span> <span class="fn">LOG</span>(msg) <span class="kw">do</span> { <span class="fn">printf</span>(<span class="str">&quot;[LOG] %s\n&quot;</span>, (msg)); } <span class="kw">while</span> (<span class="num">0</span>)
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> i = <span class="num">3</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;SQUARE(1+2) = %d\n&quot;</span>, <span class="fn">SQUARE</span>(<span class="num">1</span> + <span class="num">2</span>));
+    <span class="fn">printf</span>(<span class="str">&quot;SQUARE(i) = %d，i = %d\n&quot;</span>, <span class="fn">SQUARE</span>(i), i);
+    <span class="cmt">/* 若写 SQUARE(i++)，i 会被自增两次，属于典型宏陷阱 */</span>
+    <span class="kw">if</span> (i &gt; <span class="num">0</span>)
+        <span class="fn">LOG</span>(<span class="str">&quot;正常范围&quot;</span>);
+    <span class="kw">else</span>
+        <span class="fn">LOG</span>(<span class="str">&quot;异常范围&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip key"><b>宏 / const / enum / inline 的选择口诀</b><ul><li>纯数值常量：const double PASS = 60.0;（有类型、可调试）。</li><li>数组容量、条件编译开关：#define MAX_N 50（编译期常量）。</li><li>一组相关整数常量：enum { PASS = 60, GOOD = 75, EXCELLENT = 90 };。</li><li>需要多次执行的小逻辑：static inline 函数，避免宏的副作用风险。</li></ul></div></div><div class="site-kp"><h3><span class="kn">8.6</span>条件编译：一份代码适配调试与多平台</h3><p>条件编译让预处理器根据宏是否定义，决定哪些代码真正进入编译。#ifdef DEBUG / #endif 是最常用的调试开关：开发时编译命令加 -DDEBUG，程序会打印详细中间值；发布时去掉该参数，调试语句在预处理阶段就被删除，不会拖慢运行速度。</p><p>#if 可进行常量表达式判断，如 #if defined(_WIN32) 针对 Windows 平台、#elif defined(__linux__) 针对 Linux，从而处理路径分隔符或控制台编码等平台差异。注意 #if 后面必须是编译期常量，不能写变量。</p><p>与用 if (debug) printf(...) 相比，条件编译的特点是「不满足的分支根本不参与编译」，适合平台差异代码和调试日志；运行期才决定的分支仍应使用普通 if。</p><div class="codecap">例 8-6　debug_switch.c：用 -DDEBUG 打开调试输出</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">double</span> <span class="fn">calc_avg</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n) {
+    <span class="typ">double</span> sum = <span class="num">0.0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        sum += a[i];
+<span class="kw">#ifdef</span> DEBUG
+        <span class="fn">printf</span>(<span class="str">&quot;[DEBUG] i=%d, a[i]=%.2f, sum=%.2f\n&quot;</span>, i, a[i], sum);
+<span class="kw">#endif</span>
+    }
+    <span class="kw">return</span> sum / n;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">double</span> s[<span class="num">3</span>] = {<span class="num">88.0</span>, <span class="num">92.0</span>, <span class="num">76.0</span>};
+    <span class="fn">printf</span>(<span class="str">&quot;平均：%.2f\n&quot;</span>, <span class="fn">calc_avg</span>(s, <span class="num">3</span>));
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cmt">/* 调试版：gcc -std=c11 -DDEBUG debug_switch.c -o debug.exe
+   发布版：gcc -std=c11 debug_switch.c -o release.exe */</span></code></pre></div><div class="site-kp"><h3><span class="kn">8.7</span>多文件工程组织与 extern 链接</h3><p>当程序超过几百行，应按职责拆成多个 .c 文件，每个 .c 配一个同名 .h 头文件。例如 scores.c 只放统计函数实现，scores.h 放其原型与相关常量，main.c 包含 scores.h 后调用。编译时把两个 .c 文件一起交给 gcc：gcc -std=c11 -Wall main.c scores.c -o app.exe。</p><p>如果多个源文件需要共享同一个全局变量，正确做法是：在一个 .c 里定义一次 int g_count = 0;，在其他需要访问的 .c 里用 extern int g_count; 声明「这个变量在别处定义」。extern 只是声明，不分配内存；定义只能有一次，否则链接时报 multiple definition。</p><p>项目目录建议按 src/、include/、bin/ 分放源文件、头文件与可执行文件，使用 -Iinclude 指定头文件搜索路径。头文件之间互相 #include 形成环时，靠头文件保护即可避免无限展开，但更好的设计是前置声明（如 struct Member;）打破循环依赖。</p><div class="codecap">例 8-7　多文件编译命令（main.c 与 scores.c 同目录）</div><pre class="code"><code>gcc -std=c11 -Wall -Wextra main.c scores.c -o app.exe
+app.exe
+
+# 若头文件放在 include/ 目录：
+gcc -std=c11 -Wall -Iinclude src/main.c src/scores.c -o bin/app.exe</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>为什么把函数定义放进 .h 会报 multiple definition？</summary><div class="ans"><p>每个 #include 该头文件的 .c 都会得到一份函数定义，链接时多个目标文件各有一份同名实现，链接器无法决定用哪一份。定义放 .c、原型放 .h 即可解决。</p></div></details><details><summary>extern int x; 与 int x; 有什么区别？</summary><div class="ans"><p>extern int x; 是声明，说明 x 在别的文件定义，本文件不分配存储；int x; 是定义，会实际分配内存（在文件作用域还默认初始化为 0）。</p></div></details></div></div><div class="site-kp"><h3><span class="kn">8.8</span>工程实战：社团成绩统计四文件结构</h3><p>综合本节内容，把成绩统计拆成四个文件：config.h 集中配置容量与及格线；scores.h 放头文件保护与函数原型；scores.c 实现统计函数；main.c 负责输入输出并调用。四者配合构成可维护、可复用、可单独编译检查的小型工程。</p><p>注意职责边界：config.h 只放常量，main.c 不直接写 50 或 60，全部引用宏名；需要修改及格线时只改 config.h 一处。这正是「配置与逻辑分离」的工程思想。</p><p>下面给出四个文件的完整内容，可分别保存后用示例中的 gcc 命令一次编译运行；这也是第 12 章综合项目多文件架构的雏形。</p><div class="codecap">例 8-8-1　config.h：集中配置</div><pre class="code"><code><span class="kw">#ifndef</span> CONFIG_H
+<span class="kw">#define</span> CONFIG_H
+
+<span class="kw">#define</span> MAX_MEMBERS <span class="num">50</span>
+<span class="kw">#define</span> PASS_LINE   <span class="num">60.0</span>
+<span class="kw">#define</span> GOOD_LINE   <span class="num">75.0</span>
+<span class="kw">#define</span> EXCELLENT_LINE <span class="num">90.0</span>
+
+<span class="kw">#endif</span></code></pre><div class="codecap">例 8-8-2　scores.h：模块接口声明</div><pre class="code"><code><span class="kw">#ifndef</span> SCORES_H
+<span class="kw">#define</span> SCORES_H
+
+<span class="kw">#include</span> <span class="str">&quot;config.h&quot;</span>
+
+<span class="typ">double</span> <span class="fn">calc_avg</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n);
+<span class="typ">double</span> <span class="fn">calc_pass_rate</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n);
+<span class="typ">const</span> <span class="typ">char</span> *<span class="fn">grade_text</span>(<span class="typ">double</span> s);
+
+<span class="kw">#endif</span></code></pre><div class="codecap">例 8-8-3　scores.c：统计逻辑实现</div><pre class="code"><code><span class="kw">#include</span> <span class="str">&quot;scores.h&quot;</span>
+
+<span class="typ">double</span> <span class="fn">calc_avg</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n) {
+    <span class="typ">double</span> sum = <span class="num">0.0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) sum += a[i];
+    <span class="kw">return</span> sum / n;
+}
+<span class="typ">double</span> <span class="fn">calc_pass_rate</span>(<span class="typ">const</span> <span class="typ">double</span> a[], <span class="typ">int</span> n) {
+    <span class="typ">int</span> pass = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (a[i] &gt;= PASS_LINE) pass++;
+    }
+    <span class="kw">return</span> (<span class="typ">double</span>)pass / n * <span class="num">100.0</span>;
+}
+<span class="typ">const</span> <span class="typ">char</span> *<span class="fn">grade_text</span>(<span class="typ">double</span> s) {
+    <span class="kw">if</span> (s &gt;= EXCELLENT_LINE) <span class="kw">return</span> <span class="str">&quot;优秀&quot;</span>;
+    <span class="kw">if</span> (s &gt;= GOOD_LINE)      <span class="kw">return</span> <span class="str">&quot;良好&quot;</span>;
+    <span class="kw">if</span> (s &gt;= PASS_LINE)      <span class="kw">return</span> <span class="str">&quot;及格&quot;</span>;
+    <span class="kw">return</span> <span class="str">&quot;不及格&quot;</span>;
+}</code></pre><div class="codecap">例 8-8-4　main.c：交互入口（编译：gcc -std=c11 -Wall main.c scores.c -o app.exe）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> <span class="str">&quot;scores.h&quot;</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">double</span> scores[MAX_MEMBERS];
+    <span class="typ">int</span> n;
+    <span class="fn">printf</span>(<span class="str">&quot;成员人数(1-%d)：&quot;</span>, MAX_MEMBERS);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt; <span class="num">1</span> || n &gt; MAX_MEMBERS) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 位成绩：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%lf&quot;</span>, &amp;scores[i]) != <span class="num">1</span> ||
+            scores[i] &lt; <span class="num">0</span> || scores[i] &gt; <span class="num">100</span>) <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;平均 %.2f，及格率 %.1f%%\n&quot;</span>,
+           <span class="fn">calc_avg</span>(scores, n), <span class="fn">calc_pass_rate</span>(scores, n));
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 位：%.1f（%s）\n&quot;</span>, i + <span class="num">1</span>, scores[i], <span class="fn">grade_text</span>(scores[i]));
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 包含</b><span>#include &lt;...&gt; 与 &quot;...&quot;</span><span>头文件防重复包含</span><span>声明与实现分离</span></div><div class="grp"><b>第二组 · 宏</b><span>对象式宏</span><span>带参宏全括号</span><span>static inline 替代</span></div><div class="grp"><b>第三组 · 条件编译</b><span>#ifdef / #ifndef</span><span>-DDEBUG 开关</span><span>平台差异适配</span></div><div class="grp"><b>第四组 · 文件包含</b><span>#include &lt;stdio.h&gt; 系统路径</span><span>#include &quot;scores.h&quot; 先找本地</span><span>头文件保护 #ifndef</span><span>循环包含防护</span></div><div class="grp"><b>第五组 · 宏与条件编译</b><span>对象宏 #define</span><span>函数宏与括号</span><span>do{...}while(0)</span><span>#ifdef / #if / #elif</span></div><div class="grp"><b>第六组 · 工程组织</b><span>config.h 集中配置</span><span>scores.h 声明</span><span>scores.c 实现</span><span>多文件 gcc 编译</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 8-1　集中配置文件 config.h</h4><ol><li>新建 config.h，定义 MAX_MEMBERS 50、PASS_LINE 60、WARN_FEE 500.0。</li><li>改写第 7 章的成绩统计函数，把硬编码的 60 与 5 替换为符号常量。</li><li>把及格线改为 65，只改一处即可验证全站生效。</li></ol><div class="check">验收：☐ 头文件有防重复包含 ☐ 业务函数无魔法数字 ☐ 改一处配置全局生效</div></div><div class="site-task"><h4>任务 8-2　调试开关与宏副作用实验</h4><ol><li>用 #ifdef DEBUG 给成绩程序加详细日志，分别用带与不带 -DDEBUG 编译运行。</li><li>对比 #define SQ(x) x*x 与 #define SQ(x) ((x)*(x)) 在 SQ(1+2) 上的结果。</li></ol><div class="check">验收：☐ 两个版本输出差异清晰 ☐ 能解释宏文本替换 ☐ 给出 inline 替代方案</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">error: macro &quot;SQ&quot; requires 1 argument, but only 0 given</span><p><b>原因：</b>带参宏调用时参数个数不匹配，或宏名与左括号之间有空格被当成对象式宏。</p><p><b>修复：</b>核对宏定义与调用参数个数；带参宏名后紧跟左括号不留空格。</p></div><div class="site-err"><span class="msg">error: unterminated #if / #ifndef</span><p><b>原因：</b>条件编译块缺少对应的 #endif。</p><p><b>修复：</b>每个 #if/#ifdef/#ifndef 配对一个 #endif，并缩进书写便于核对。</p></div><div class="site-err"><span class="msg">SQ(a++) 后 a 增加了两次，结果不符合预期</span><p><b>原因：</b>宏展开导致实参被多次求值，产生副作用。</p><p><b>修复：</b>改用 static inline 函数，或对实参先求值存临时变量再传入宏。</p></div><div class="site-err"><span class="msg">fatal error: scores.h: No such file or directory</span><p><b>原因：</b>头文件不在当前源文件目录也未通过 -I 指定搜索路径，或文件名大小写不一致。</p><p><b>修复：</b>把 .h 与 .c 放在同一目录，或使用 -Iinclude 指定目录；Windows 下确认大小写与磁盘一致。</p></div><div class="site-err"><span class="msg">multiple definition of `calc_avg&#x27;</span><p><b>原因：</b>把函数实现写进了被多个 .c 包含的头文件，或编译时重复传入了同一个 .c 文件。</p><p><b>修复：</b>头文件只留函数原型，实现移入 .c；检查 gcc 命令是否重复列出源文件。</p></div><div class="site-err"><span class="msg">warning: suggest parentheses around arithmetic in operand of &#x27;^&#x27; / 宏展开结果异常</span><p><b>原因：</b>函数宏未给参数和整体表达式加括号，导致优先级错误，或宏参数有自增副作用。</p><p><b>修复：</b>每个参数与整体都加括号；含副作用的表达式不要作为宏参数，改用 static inline 函数。</p></div><div class="site-err"><span class="msg">undefined reference to `calc_avg&#x27; 且头文件和实现看起来都在</span><p><b>原因：</b>编译命令只写了 main.c，漏掉了 scores.c；或 scores.c 中函数名拼写与原型不一致。</p><p><b>修复：</b>执行 gcc -std=c11 -Wall main.c scores.c -o app.exe，把全部实现文件一并编译链接。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>#include &lt;stdio.h&gt; 与 #include &quot;my.h&quot; 的查找顺序有何不同？</li><li>为什么 #define SQ(x) x*x 在 SQ(1+2) 时出错？写出正确定义。</li><li>说明头文件为什么需要 #ifndef 保护，重复包含会导致什么编译错误。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>#include &lt;stdio.h&gt; 与 #include &quot;scores.h&quot; 的查找顺序有何不同？</li><li>为什么头文件需要 #ifndef 保护？没有保护时可能报什么错？</li><li>#define SQUARE(x) x*x 与 #define SQUARE(x) ((x)*(x)) 在 SQUARE(1+2) 上结果有何差异？</li><li>extern int g; 与 int g; 的区别是什么？全局变量定义能出现几次？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>阅读 #define MAX(a,b) ((a)&gt;(b)?(a):(b))，求 MAX(2, 3) 与 MAX(1+2, 4) 的值。</li><li>int i = 1; 执行 int x = SQUARE(i++);（SQUARE 定义为 ((x)*(x))）后，x 与 i 各是多少？说明宏副作用。</li><li>gcc -std=c11 -DDEBUG main.c 与 gcc -std=c11 main.c 编译出的程序在 #ifdef DEBUG 部分有何差别？</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写头文件 mymath.h（含保护）与源文件 mymath.c，实现 int add(int a,int b) 与 int square(int x)，再写一个 main.c 调用它们并编译运行。<div class="hint">思路提示：头文件只放原型，源文件放定义；编译命令需包含两个 .c。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　mymath.h + mymath.c + main.c（三个文件）</div><pre class="code"><code><span class="cmt">/* ===== mymath.h ===== */</span>
+<span class="kw">#ifndef</span> MYMATH_H
+<span class="kw">#define</span> MYMATH_H
+<span class="typ">int</span> <span class="fn">add</span>(<span class="typ">int</span> a, <span class="typ">int</span> b);
+<span class="typ">int</span> <span class="fn">square</span>(<span class="typ">int</span> x);
+<span class="kw">#endif</span>
+
+<span class="cmt">/* ===== mymath.c ===== */</span>
+<span class="kw">#include</span> <span class="str">&quot;mymath.h&quot;</span>
+<span class="typ">int</span> <span class="fn">add</span>(<span class="typ">int</span> a, <span class="typ">int</span> b) { <span class="kw">return</span> a + b; }
+<span class="typ">int</span> <span class="fn">square</span>(<span class="typ">int</span> x) { <span class="kw">return</span> x * x; }
+
+<span class="cmt">/* ===== main.c ===== */</span>
+<span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> <span class="str">&quot;mymath.h&quot;</span>
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="fn">printf</span>(<span class="str">&quot;3+4=%d, 5^2=%d\n&quot;</span>, <span class="fn">add</span>(<span class="num">3</span>, <span class="num">4</span>), <span class="fn">square</span>(<span class="num">5</span>));
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+<span class="cmt">/* 编译：gcc -std=c11 -Wall main.c mymath.c -o app.exe */</span></code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：预处理发生在编译的哪一步，宏为什么没有类型检查？</code></li><li><code>问报错：带参宏传 a++ 后结果异常，应该怎样改写？</code></li><li><code>问工程：帮我设计这个 200 行程序的 .h / .c 拆分方案，说明每个文件的职责，先不要写代码。</code></li><li><code>问报错：我编译时提示 multiple definition，帮我判断是不是头文件里写了函数实现。</code></li><li><code>问宏：解释为什么 #define LOG do{...}while(0) 比直接写花括号更安全。</code></li><li><code>问编译：-DDEBUG 在编译的哪个阶段起作用？为什么发布版不会出现调试打印？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">预处理让配置集中、调试可控、代码可跨文件组织。记住宏是文本替换：全加括号、避免副作用，复杂逻辑用 static inline 函数。<ul class="site-summary-list"><li>预处理在编译前做文本替换：#include 粘贴文件、#define 替换宏、#ifdef/#if 决定参与编译的代码。</li><li>头文件放声明与类型，源文件放定义；用 #ifndef 保护避免重复包含，用 extern 声明跨文件全局变量。</li><li>宏没有类型检查且参数可能被多次求值，常量优先 const/enum，小逻辑优先 static inline。</li><li>多文件工程编译须列出所有 .c 文件，并用 -I 指定头文件目录、用 -DDEBUG 控制调试输出。</li></ul><div class="site-next">下一章衔接：第 9 章进入 C 语言核心难点：地址、指针、动态内存与常见内存错误。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch07.html">← 上一章：函数与模块化程序设计</a><span class="mid">第 8 / 12 章</span><a href="ch09.html">下一章：指针与动态内存 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

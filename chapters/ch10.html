@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 10 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块六 · 指针与复杂类型</span><h1>第 10 章　结构体、共用体与枚举</h1><p class="sub">模块六 · 指针与复杂类型 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 struct 定义、变量初始化与成员访问 . / -&gt;</li><li>掌握 typedef 简化类型名</li><li>了解共用体 union 与枚举 enum 的适用场景</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用结构体封装社团成员（姓名、学号、成绩）</li><li>编写结构体数组与结构体指针函数</li><li>用枚举表达活动类型，避免魔法数字</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>数据建模贴合业务实体</li><li>结构体指针参数优先加 const 防止误改</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">把散落的姓名数组、学号数组与成绩数组合并为一个 Member 结构体，建立 50 人的成员表，实现「录入—按成绩排序—按学号查找—输出报表」。活动类型用枚举表示（培训、竞赛、志愿服务）。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>10.1 结构体定义与成员访问</h3><p>struct 把不同类型的数据打包成一个自定义类型。普通结构体变量用 . 访问成员；结构体指针用 -&gt; 访问成员，p-&gt;score 等价于 (*p).score。</p><p>typedef struct { ... } Member; 之后可直接用 Member m; 声明变量，省去每次写 struct 关键字。</p><div class="codecap">例 10-1　member.c：结构体封装社团成员</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 10 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块六 · 指针与复杂类型</span><h1>第 10 章　结构体、共用体与枚举</h1><p class="sub">模块六 · 指针与复杂类型 ｜ 建议 6 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>6</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>8</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 struct 定义、变量初始化与成员访问 . / -&gt;</li><li>掌握 typedef 简化类型名</li><li>了解共用体 union 与枚举 enum 的适用场景</li><li>说明 struct 类型定义与变量声明的区别及内存对齐概念</li><li>区分 struct 与 union 的存储方式、enum 的取值规则</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用结构体封装社团成员（姓名、学号、成绩）</li><li>编写结构体数组与结构体指针函数</li><li>用枚举表达活动类型，避免魔法数字</li><li>用结构体数组与结构体指针对成员数据进行建模与排序</li><li>使用 typedef 简化类型名并写出清晰的函数接口</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>数据建模贴合业务实体</li><li>结构体指针参数优先加 const 防止误改</li><li>把同一实体的相关字段打包，避免并行数组失配</li><li>为结构体指针参数加 const 表达只读意图</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">把散落的姓名数组、学号数组与成绩数组合并为一个 Member 结构体，建立 50 人的成员表，实现「录入—按成绩排序—按学号查找—输出报表」。活动类型用枚举表示（培训、竞赛、志愿服务）。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">8 节分层精讲 · 8 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">10.1</span>结构体定义与成员访问</h3><p>struct 把不同类型的数据打包成一个自定义类型。普通结构体变量用 . 访问成员；结构体指针用 -&gt; 访问成员，p-&gt;score 等价于 (*p).score。</p><p>typedef struct { ... } Member; 之后可直接用 Member m; 声明变量，省去每次写 struct 关键字。</p><div class="codecap">例 10-1　member.c：结构体封装社团成员</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">typedef</span> <span class="typ">struct</span> {
     <span class="typ">char</span> name[<span class="num">20</span>];
@@ -23,7 +23,7 @@
     p-&gt;score = <span class="num">92.0</span>;
     <span class="fn">printf</span>(<span class="str">&quot;更新后成绩=%.1f\n&quot;</span>, m.score);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>10.2 结构体数组与函数参数</h3><p>Member members[50] 保存多名成员。函数接收结构体数组时传首地址，并搭配长度参数 n；只读场景加 const Member *。</p><div class="codecap">例 10-2　report.c：结构体数组遍历</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">10.2</span>结构体数组与函数参数</h3><p>Member members[50] 保存多名成员。函数接收结构体数组时传首地址，并搭配长度参数 n；只读场景加 const Member *。</p><div class="codecap">例 10-2　report.c：结构体数组遍历</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">typedef</span> <span class="typ">struct</span> {
     <span class="typ">char</span> name[<span class="num">20</span>];
@@ -42,7 +42,7 @@
     Member a[<span class="num">3</span>] = {{<span class="str">&quot;李小明&quot;</span>, <span class="num">88</span>}, {<span class="str">&quot;张雨桐&quot;</span>, <span class="num">57</span>}, {<span class="str">&quot;王晨&quot;</span>, <span class="num">92</span>}};
     <span class="fn">print_pass</span>(a, <span class="num">3</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>10.3 枚举与共用体</h3><p>enum ActivityType { TRAINING, CONTEST, VOLUNTEER }; 让类型取值有名字、可读且可参与比较，默认从 0 开始编号。</p><p>union 的所有成员共用同一块内存，大小取最大成员，任一时刻只应保存一个成员的值，常用于节省内存或解析同一数据的不同视图；初学阶段优先使用 struct。</p><div class="codecap">例 10-3　enum.c：活动类型枚举</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">10.3</span>枚举与共用体</h3><p>enum ActivityType { TRAINING, CONTEST, VOLUNTEER }; 让类型取值有名字、可读且可参与比较，默认从 0 开始编号。</p><p>union 的所有成员共用同一块内存，大小取最大成员，任一时刻只应保存一个成员的值，常用于节省内存或解析同一数据的不同视图；初学阶段优先使用 struct。</p><div class="codecap">例 10-3　enum.c：活动类型枚举</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">typedef</span> <span class="typ">enum</span> { ACT_TRAINING, ACT_CONTEST, ACT_VOLUNTEER } ActivityType;
 
@@ -54,6 +54,147 @@
         <span class="kw">case</span> ACT_VOLUNTEER:  <span class="fn">printf</span>(<span class="str">&quot;志愿服务\n&quot;</span>); <span class="kw">break</span>;
     }
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 结构体</b><span>struct 与 typedef</span><span>. 与 -&gt; 访问</span><span>嵌套与数组</span></div><div class="grp"><b>第二组 · 函数协作</b><span>传结构体指针</span><span>const 保护只读</span><span>按字段排序查找</span></div><div class="grp"><b>第三组 · 自定义类型</b><span>enum 具名常量</span><span>union 共用内存</span><span>选型：何时用 struct</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 10-1　Member 结构体成绩表</h4><ol><li>定义含 name、id、score 的 Member 结构体，建立 5 人数组。</li><li>编写 print_all 与 find_by_id 两个函数，分别输出全部与按学号查找。</li><li>按 score 降序排列并输出前三名。</li></ol><div class="check">验收：☐ 使用 -&gt; 或 . 正确访问 ☐ 函数参数为 const Member * ☐ 查找未找到有提示</div></div><div class="site-task"><h4>任务 10-2　枚举化活动分类</h4><ol><li>为 Member 增加 ActivityType 字段，用 switch 输出活动中文名。</li><li>把魔法数字 1/2/3 全部替换为枚举常量。</li><li>解释为什么 union 不适合同时保存姓名与成绩。</li></ol><div class="check">验收：☐ 无魔法数字 ☐ switch 含 default 兜底 ☐ 能说出 union 与 struct 的内存区别</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">error: request for member &#x27;score&#x27; in something not a structure or union</span><p><b>原因：</b>对普通变量用了 -&gt;，或对指针用了 .；也可能是变量类型声明错误。</p><p><b>修复：</b>结构体变量用 m.score，结构体指针用 p-&gt;score；检查变量声明是否为 Member 或 Member *。</p></div><div class="site-err"><span class="msg">error: &#x27;struct Member&#x27; has no member named &#x27;grade&#x27;</span><p><b>原因：</b>访问了结构体中未定义的字段名，或拼写不一致。</p><p><b>修复：</b>核对 struct 定义里的字段名（如 score），统一命名。</p></div><div class="site-err"><span class="msg">输出姓名时出现乱码或截断</span><p><b>原因：</b>字符数组容量不足或输入未限宽，&#x27;\0&#x27; 被覆盖。</p><p><b>修复：</b>char name[20] 搭配 scanf(&quot;%19s&quot;, m.name)，或使用 fgets 并去除末尾换行。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>typedef struct 与直接 struct Student 声明变量有什么使用差别？</li><li>p-&gt;score、(*p).score、arr[i].score 三种写法分别在什么场景使用？</li><li>为什么 union 的大小等于最大成员大小，而不是所有成员之和？</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：结构体指针为什么用 -&gt; 而不用 .？</code></li><li><code>问报错：GCC 提示 request for member in something not a structure，如何定位？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">结构体让程序开始「按业务实体建模」。把姓名、学号、成绩封装为 Member，再配合指针与数组，第 12 章的完整成绩管理系统就有了稳固的数据底座。</div></section></main><div class="site-pager"><div class="si"><a href="ch09.html">← 上一章：指针与动态内存</a><span class="mid">第 10 / 12 章</span><a href="ch11.html">下一章：文件操作与程序调试 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">10.4</span>结构体类型定义与成员访问</h3><p>结构体（struct）把多个不同类型的数据打包成一个自定义类型。定义类型本身不分配内存：struct Member { char name[20]; char id[16]; double score; }; 定义后才可声明变量 struct Member m;，此时编译器按成员顺序为各字段分配内存，sizeof(m) 通常大于各成员字节数之和，因为存在内存对齐（按最大成员边界补齐，以提高 CPU 访问效率）。</p><p>访问普通结构体变量的成员用点号 .，如 m.score = 88.5;；声明时可整体初始化：struct Member m = {&quot;李小明&quot;, &quot;20260101&quot;, 88.5}; 结构体之间可以直接整体赋值 m2 = m;，这会逐成员复制。</p><p>结构体成员也可以是数组或另一个结构体；但结构体类型不能直接包含「自身类型的变量」（会造成无限嵌套），只能包含指向自身类型的指针，这是第 12 章链表等数据结构的基础。</p><div class="codecap">例 10-4　struct_basic.c：定义、初始化、成员访问与 sizeof</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">struct</span> Member {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> score;
+};
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">struct</span> Member m = {<span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>};
+    <span class="fn">printf</span>(<span class="str">&quot;姓名：%s，学号：%s，成绩：%.1f\n&quot;</span>, m.name, m.id, m.score);
+    <span class="fn">printf</span>(<span class="str">&quot;sizeof(struct Member) = %zu 字节\n&quot;</span>, <span class="kw">sizeof</span>(m));
+
+    m.score = <span class="num">92.0</span>;
+    <span class="typ">struct</span> Member copy = m;         <span class="cmt">/* 整体复制 */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;复制后：%s %.1f\n&quot;</span>, copy.name, copy.score);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip note"><b>关于内存对齐</b><ul><li>对齐是编译器为加快访问而插入的填充字节，具体布局与平台相关，不要用 sizeof(m) 反推成员偏移。</li><li>需要精确布局（如网络协议、文件格式）时，需专门处理打包/对齐，课程正文不涉及该底层细节。</li></ul></div></div><div class="site-kp"><h3><span class="kn">10.5</span>结构体数组、指针与 -&gt; 运算符</h3><p>结构体数组把多条同类记录连续存放：struct Member team[3]; 访问第 i 条成员用 team[i].score。结合第 6 章的排序算法，按成绩排序时只需交换整条 struct Member 记录，姓名、学号、成绩自动一起移动，彻底解决了「并行数组忘记同步交换」的隐患。</p><p>结构体指针保存结构体变量的地址：struct Member *p = &amp;m;。通过指针访问成员可写 (*p).score，但更常用箭头运算符 p-&gt;score，两者完全等价。数组名 team 是首元素地址，team[i].score 等价于 (team + i)-&gt;score。</p><p>结构体作函数参数时，默认仍是值传递：整个结构体被复制一份，结构体较大时开销明显；若不修改原数据，推荐传 const struct Member *p，既避免复制又能防止误改。</p><div class="codecap">例 10-5　struct_array.c：结构体数组遍历、排序与指针访问</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="typ">struct</span> Member {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> score;
+};
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">struct</span> Member team[<span class="num">3</span>] = {
+        {<span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>},
+        {<span class="str">&quot;张雨桐&quot;</span>, <span class="str">&quot;20260102&quot;</span>, <span class="num">92.0</span>},
+        {<span class="str">&quot;王浩然&quot;</span>, <span class="str">&quot;20260103&quot;</span>, <span class="num">76.5</span>}
+    };
+    <span class="cmt">/* 按成绩降序冒泡：交换整条记录，字段不会错位 */</span>
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">2</span>; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; <span class="num">2</span> - i; j++) {
+            <span class="kw">if</span> (team[j].score &lt; team[j + <span class="num">1</span>].score) {
+                <span class="typ">struct</span> Member t = team[j];
+                team[j] = team[j + <span class="num">1</span>];
+                team[j + <span class="num">1</span>] = t;
+            }
+        }
+    }
+    <span class="kw">for</span> (<span class="typ">struct</span> Member *p = team; p &lt; team + <span class="num">3</span>; p++) {
+        <span class="fn">printf</span>(<span class="str">&quot;%-10s %-12s %.1f\n&quot;</span>, p-&gt;name, p-&gt;id, p-&gt;score);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">10.6</span>typedef 与 enum：让类型与状态会说话</h3><p>typedef 为已有类型起别名，不创建新类型、不分配内存。例如 typedef struct Member { ... } Member; 之后可直接写 Member m; 而不必每次重复 struct。数组指针等复杂类型用 typedef 简化后可读性提升明显，如 typedef char Name[20]; 使 Name 表示「20 字节字符数组」。</p><p>枚举（enum）定义一组有名字的整数常量：enum Level { LEVEL_FAIL = 0, LEVEL_PASS = 1, LEVEL_EXCELLENT = 2 }; 未显式赋值时从 0 起依次递增（若某项赋值，其后一项自动加 1）。枚举让状态值有名字，比到处写 0、1、2 更不易出错。</p><p>枚举变量本质上仍是整数，可与 int 相互赋值，但 C 的检查不如 C++ 严格；课程约定用枚举常量表示状态与分类，配合 switch 使用，并始终提供 default 兜底。</p><div class="codecap">例 10-6　typedef_enum.c：typedef 简化结构体与枚举状态</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">double</span> score;
+} Student;
+
+<span class="kw">typedef</span> <span class="typ">enum</span> { STATE_FAIL = <span class="num">0</span>, STATE_PASS = <span class="num">1</span>, STATE_EXCELLENT = <span class="num">2</span> } State;
+
+State <span class="fn">judge</span>(<span class="typ">double</span> score) {
+    <span class="kw">if</span> (score &gt;= <span class="num">90</span>) <span class="kw">return</span> STATE_EXCELLENT;
+    <span class="kw">if</span> (score &gt;= <span class="num">60</span>) <span class="kw">return</span> STATE_PASS;
+    <span class="kw">return</span> STATE_FAIL;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Student s = {<span class="str">&quot;张雨桐&quot;</span>, <span class="num">92.0</span>};
+    <span class="kw">switch</span> (<span class="fn">judge</span>(s.score)) {
+        <span class="kw">case</span> STATE_EXCELLENT: <span class="fn">printf</span>(<span class="str">&quot;%s：优秀\n&quot;</span>, s.name); <span class="kw">break</span>;
+        <span class="kw">case</span> STATE_PASS:      <span class="fn">printf</span>(<span class="str">&quot;%s：及格\n&quot;</span>, s.name); <span class="kw">break</span>;
+        <span class="kw">default</span>:              <span class="fn">printf</span>(<span class="str">&quot;%s：不及格\n&quot;</span>, s.name); <span class="kw">break</span>;
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">10.7</span>共用体 union：同一块内存的不同解释</h3><p>共用体（union）与结构体形式相似，但所有成员共用同一块起始内存，sizeof(union) 至少等于最大成员的大小（同样考虑对齐）。任一时刻只有一个成员的值有效，给另一个成员赋值会覆盖原有字节。</p><p>共用体适用于「同一对象在不同场景下按不同格式解释」或「节省内存的多选一字段」，例如某条记录的值可能是 int、double 或字符数组，并配一个类型标记 tag 说明当前应按哪种成员解读。</p><p>初学者最容易把 union 当 struct 用，同时读写多个成员得到互相覆盖的怪异结果。课程要求：除非有明确的内存复用或协议解析需求，业务数据一律用 struct。</p><div class="codecap">例 10-7　union_demo.c：union 内存共享与类型标记</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">union</span> {
+    <span class="typ">int</span> i;
+    <span class="typ">double</span> d;
+    <span class="typ">char</span> bytes[<span class="num">8</span>];
+} Value;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Value v;
+    <span class="fn">printf</span>(<span class="str">&quot;sizeof(Value) = %zu\n&quot;</span>, <span class="kw">sizeof</span>(v));
+    v.i = <span class="num">42</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;写入 int 42 后：i=%d\n&quot;</span>, v.i);
+    v.d = <span class="num">3.14</span>;                 <span class="cmt">/* 覆盖同一块内存，v.i 已失效 */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;写入 double 3.14 后：d=%.2f\n&quot;</span>, v.d);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>union 与 struct 的本质区别</b><ul><li>struct：每个成员各占独立内存，可同时有效；sizeof 为各成员之和再加对齐。</li><li>union：所有成员共享起始地址，同时只有一个有效；sizeof 由最大成员决定。</li><li>访问「非当前写入成员」的字节解释结果依赖字节序与表示，不可移植，业务代码中应避免。</li></ul></div></div><div class="site-kp"><h3><span class="kn">10.8</span>结构体实战：动态成员表与成绩统计</h3><p>将结构体数组、指针与动态内存结合，就能把社团成员表升级为「运行时确定容量」的 Member 动态数组：按人数 n 分配 n 个 Member，录入姓名、学号与三项成绩，计算个人平均分与全队统计。</p><p>这里体现结构体的最大价值：一个 Member 就是一条完整记录，传参只需传一个指针，排序交换只需交换一个结构体变量，文件保存也可整块写入（参见第 11 章）。后续第 12 章的综合项目正是以这个数据模型为骨架。</p><p>编码时仍然坚持「申请 → 判空 → 校验输入 → 释放」流程；任何输入失败分支都要先 free 再退出，避免泄漏。</p><div class="codecap">例 10-8　member_struct.c：动态结构体成员表（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> s1, s2, s3;
+    <span class="typ">double</span> avg;
+} Member;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> n;
+    <span class="fn">printf</span>(<span class="str">&quot;成员人数：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt;= <span class="num">0</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    Member *list = (Member *)<span class="fn">malloc</span>((size_t)n * <span class="kw">sizeof</span>(*list));
+    <span class="kw">if</span> (list == NULL) <span class="kw">return</span> <span class="num">1</span>;
+
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 位：姓名 学号 成绩1 成绩2 成绩3：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s %15s %lf %lf %lf&quot;</span>,
+                  list[i].name, list[i].id,
+                  &amp;list[i].s1, &amp;list[i].s2, &amp;list[i].s3) != <span class="num">5</span>) {
+            <span class="fn">free</span>(list);
+            <span class="fn">printf</span>(<span class="str">&quot;输入格式错误。\n&quot;</span>);
+            <span class="kw">return</span> <span class="num">1</span>;
+        }
+        list[i].avg = (list[i].s1 + list[i].s2 + list[i].s3) / <span class="num">3.0</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;\n%-10s %-14s %6s %6s %6s %8s\n&quot;</span>,
+           <span class="str">&quot;姓名&quot;</span>, <span class="str">&quot;学号&quot;</span>, <span class="str">&quot;成绩1&quot;</span>, <span class="str">&quot;成绩2&quot;</span>, <span class="str">&quot;成绩3&quot;</span>, <span class="str">&quot;平均分&quot;</span>);
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        Member *p = &amp;list[i];
+        <span class="fn">printf</span>(<span class="str">&quot;%-10s %-14s %6.1f %6.1f %6.1f %8.2f\n&quot;</span>,
+               p-&gt;name, p-&gt;id, p-&gt;s1, p-&gt;s2, p-&gt;s3, p-&gt;avg);
+    }
+    <span class="fn">free</span>(list);
+    list = NULL;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>为什么定义 struct Member { ... }; 后还要写 struct Member m;？</summary><div class="ans"><p>struct Member 定义的是「类型模板」，不分配内存；声明变量才分配内存。用 typedef 起别名后就可简写为 Member m;。</p></div></details><details><summary>-&gt; 和 . 什么时候用哪个？</summary><div class="ans"><p>结构体变量用 .（m.score），指向结构体的指针用 -&gt;（p-&gt;score）。等价关系：p-&gt;score 就是 (*p).score。</p></div></details></div></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 结构体</b><span>struct 与 typedef</span><span>. 与 -&gt; 访问</span><span>嵌套与数组</span></div><div class="grp"><b>第二组 · 函数协作</b><span>传结构体指针</span><span>const 保护只读</span><span>按字段排序查找</span></div><div class="grp"><b>第三组 · 自定义类型</b><span>enum 具名常量</span><span>union 共用内存</span><span>选型：何时用 struct</span></div><div class="grp"><b>第四组 · 结构体基础</b><span>struct 类型定义</span><span>成员访问 .</span><span>初始化与赋值</span><span>内存对齐与 sizeof</span></div><div class="grp"><b>第五组 · 结构体进阶</b><span>结构体数组</span><span>结构体指针与 -&gt;</span><span>值传递 vs 指针传递</span><span>typedef 简化</span></div><div class="grp"><b>第六组 · 其他构造类型</b><span>enum 枚举常量</span><span>union 共用体</span><span>嵌套结构体</span><span>动态结构体数组</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 10-1　Member 结构体成绩表</h4><ol><li>定义含 name、id、score 的 Member 结构体，建立 5 人数组。</li><li>编写 print_all 与 find_by_id 两个函数，分别输出全部与按学号查找。</li><li>按 score 降序排列并输出前三名。</li></ol><div class="check">验收：☐ 使用 -&gt; 或 . 正确访问 ☐ 函数参数为 const Member * ☐ 查找未找到有提示</div></div><div class="site-task"><h4>任务 10-2　枚举化活动分类</h4><ol><li>为 Member 增加 ActivityType 字段，用 switch 输出活动中文名。</li><li>把魔法数字 1/2/3 全部替换为枚举常量。</li><li>解释为什么 union 不适合同时保存姓名与成绩。</li></ol><div class="check">验收：☐ 无魔法数字 ☐ switch 含 default 兜底 ☐ 能说出 union 与 struct 的内存区别</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">error: request for member &#x27;score&#x27; in something not a structure or union</span><p><b>原因：</b>对普通变量用了 -&gt;，或对指针用了 .；也可能是变量类型声明错误。</p><p><b>修复：</b>结构体变量用 m.score，结构体指针用 p-&gt;score；检查变量声明是否为 Member 或 Member *。</p></div><div class="site-err"><span class="msg">error: &#x27;struct Member&#x27; has no member named &#x27;grade&#x27;</span><p><b>原因：</b>访问了结构体中未定义的字段名，或拼写不一致。</p><p><b>修复：</b>核对 struct 定义里的字段名（如 score），统一命名。</p></div><div class="site-err"><span class="msg">输出姓名时出现乱码或截断</span><p><b>原因：</b>字符数组容量不足或输入未限宽，&#x27;\0&#x27; 被覆盖。</p><p><b>修复：</b>char name[20] 搭配 scanf(&quot;%19s&quot;, m.name)，或使用 fgets 并去除末尾换行。</p></div><div class="site-err"><span class="msg">error: &#x27;Member&#x27; does not name a type / unknown type name &#x27;Member&#x27;</span><p><b>原因：</b>只写了 struct Member { ... }; 却直接写 Member m;，没有使用 struct 关键字或 typedef。</p><p><b>修复：</b>写 struct Member m;，或定义时加 typedef：typedef struct { ... } Member;。</p></div><div class="site-err"><span class="msg">error: request for member &#x27;score&#x27; in something not a structure or union</span><p><b>原因：</b>对结构体指针使用了点号，如 p.score，或对普通结构体变量用了 -&gt;。</p><p><b>修复：</b>指针用 -&gt;（p-&gt;score）或先解引用（(*p).score）；变量用 .（m.score）。</p></div><div class="site-err"><span class="msg">error: flexible array member / invalid use of struct with self reference</span><p><b>原因：</b>在 struct 内部定义了自身类型的变量成员，例如 struct Node { struct Node next; };。</p><p><b>修复：</b>改为自引用指针 struct Node { struct Node *next; };，指针大小确定，不会无限嵌套。</p></div><div class="site-err"><span class="msg">结构体排序后姓名与成绩错位（并行数组遗留问题）</span><p><b>原因：</b>仍用两个并行数组存储记录，只交换了成绩数组。</p><p><b>修复：</b>改用结构体数组，交换时整条记录一起交换：Member t = a[j]; a[j] = a[j+1]; a[j+1] = t;。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>typedef struct 与直接 struct Student 声明变量有什么使用差别？</li><li>p-&gt;score、(*p).score、arr[i].score 三种写法分别在什么场景使用？</li><li>为什么 union 的大小等于最大成员大小，而不是所有成员之和？</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>struct 与 union 在内存分配上有何本质区别？各适合什么场景？</li><li>typedef struct { ... } Member; 与 struct Member { ... }; 两种写法在声明变量时有什么不同？</li><li>为什么结构体指针访问成员用 -&gt;，而结构体变量用 .？</li><li>enum Color { RED, GREEN = 3, BLUE }; 中 RED、GREEN、BLUE 的值分别是多少？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>阅读 struct P { int x, y; }; struct P a = {1,2}, *p = &amp;a; 求 a.x、(*p).y、p-&gt;x + p-&gt;y。</li><li>若 sizeof(char[20]) + sizeof(char[16]) + sizeof(double) = 44，为什么例 10-4 中 sizeof(struct Member) 可能是 48？</li><li>union U { int i; char c[4]; }; 执行 u.i = 0x41424344; 后 u.c 的内容能直接当作字符串输出吗？为什么？</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>定义 Book 结构体（书名 char[30]、作者 char[20]、价格 double），录入 2 本书并输出价格较高那本的完整信息。<div class="hint">思路提示：用结构体数组 Book books[2];，比较 books[0].price 与 books[1].price。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　book_struct.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> title[<span class="num">30</span>];
+    <span class="typ">char</span> author[<span class="num">20</span>];
+    <span class="typ">double</span> price;
+} Book;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Book b[<span class="num">2</span>];
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">2</span>; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 本：书名 作者 价格：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%29s %19s %lf&quot;</span>, b[i].title, b[i].author, &amp;b[i].price) != <span class="num">3</span>) <span class="kw">return</span> <span class="num">1</span>;
+    }
+    Book *p = (b[<span class="num">0</span>].price &gt;= b[<span class="num">1</span>].price) ? &amp;b[<span class="num">0</span>] : &amp;b[<span class="num">1</span>];
+    <span class="fn">printf</span>(<span class="str">&quot;较贵：《%s》，作者 %s，%.2f 元\n&quot;</span>, p-&gt;title, p-&gt;author, p-&gt;price);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：结构体指针为什么用 -&gt; 而不用 .？</code></li><li><code>问报错：GCC 提示 request for member in something not a structure，如何定位？</code></li><li><code>问建模：为「社团活动」设计结构体字段（名称、日期、人数、负责人、类型），并说明各字段类型选择理由。</code></li><li><code>问辨析：什么时候应该用 struct，什么时候应该用 union？举一个 union 合理的例子。</code></li><li><code>问审查：帮我检查这段结构体数组排序代码，是否会出现字段错位或下标越界。</code></li><li><code>问迁移：如果我要把结构体数组改成动态扩容，需要维护哪两个变量？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">结构体让程序开始「按业务实体建模」。把姓名、学号、成绩封装为 Member，再配合指针与数组，第 12 章的完整成绩管理系统就有了稳固的数据底座。<ul class="site-summary-list"><li>struct 打包同一实体的多个字段，避免并行数组失配；变量用 .、指针用 -&gt;。</li><li>结构体参数优先传 const 指针，既避免整体复制又表达只读意图。</li><li>typedef 简化类型名，enum 用有名字的整数常量表达状态，union 共享内存而非并存。</li><li>结构体数组与 malloc 结合，就可以构建运行时容量可变的成员数据模型。</li></ul><div class="site-next">下一章衔接：第 11 章让数据「留下来」：文件读写与 GDB 系统化调试。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch09.html">← 上一章：指针与动态内存</a><span class="mid">第 10 / 12 章</span><a href="ch11.html">下一章：文件操作与程序调试 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

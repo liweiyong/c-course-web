@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 6 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块四 · 数组与字符串</span><h1>第 6 章　数组与字符串</h1><p class="sub">模块四 · 数组与字符串 ｜ 建议 8 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>8</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握一维、二维数组的声明、初始化与下标访问</li><li>理解数组连续存储与越界访问后果</li><li>掌握 C 字符串以 &#x27;\0&#x27; 结尾的约定与 string.h 常用函数</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用数组批量保存并排序社团成绩</li><li>用字符数组保存姓名并做安全比较与拼接</li><li>编写查找、求极值、去重的数组算法</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>始终检查下标范围 0～n-1</li><li>为字符串预留 &#x27;\0&#x27; 空间，拒绝无界输入</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团要把 10 位成员的成绩放进数组，支持「录入—求平均—找最高分—按升序排序—按姓名查找」五项操作；姓名使用字符数组保存，长度不超过 19 个字符。所有操作必须守住下标与字符串结尾两条安全线。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>6.1 一维数组：连续存储与下标边界</h3><p>int scores[10]; 在内存里申请 10 个连续的 int，下标从 0 到 9。数组名scores 是首元素地址，不能用 scores = ... 整体赋值。</p><p>C 不检查数组越界。scores[10] 会写到数组之外，轻则数据错乱，重则 segmentation fault。遍历数组统一用 for (int i = 0; i &lt; n; i++)。</p><div class="codecap">例 6-1　array.c：成绩求极值与冒泡排序</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 6 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块四 · 数组与字符串</span><h1>第 6 章　数组与字符串</h1><p class="sub">模块四 · 数组与字符串 ｜ 建议 8 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>8</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>9</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握一维、二维数组的声明、初始化与下标访问</li><li>理解数组连续存储与越界访问后果</li><li>掌握 C 字符串以 &#x27;\0&#x27; 结尾的约定与 string.h 常用函数</li><li>说明数组在内存中的连续存储特点与 sizeof 求元素个数的方法</li><li>解释字符串结尾 &#x27;\0&#x27; 的作用及 strlen 与 sizeof 的区别</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用数组批量保存并排序社团成绩</li><li>用字符数组保存姓名并做安全比较与拼接</li><li>编写查找、求极值、去重的数组算法</li><li>实现求最值、逆序、冒泡排序与顺序查找等基础数组算法</li><li>使用 strncpy、snprintf 与宽度限制处理字符串，避免缓冲区溢出</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>始终检查下标范围 0～n-1</li><li>为字符串预留 &#x27;\0&#x27; 空间，拒绝无界输入</li><li>为所有数组访问建立下标边界意识</li><li>优先选用带长度限制的安全库函数，不用 gets 与无界 strcpy</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团要把 10 位成员的成绩放进数组，支持「录入—求平均—找最高分—按升序排序—按姓名查找」五项操作；姓名使用字符数组保存，长度不超过 19 个字符。所有操作必须守住下标与字符串结尾两条安全线。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">9 节分层精讲 · 9 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">6.1</span>一维数组：连续存储与下标边界</h3><p>int scores[10]; 在内存里申请 10 个连续的 int，下标从 0 到 9。数组名scores 是首元素地址，不能用 scores = ... 整体赋值。</p><p>C 不检查数组越界。scores[10] 会写到数组之外，轻则数据错乱，重则 segmentation fault。遍历数组统一用 for (int i = 0; i &lt; n; i++)。</p><div class="codecap">例 6-1　array.c：成绩求极值与冒泡排序</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">#define</span> N <span class="num">5</span>
 
@@ -31,7 +31,7 @@
     <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; N; i++) { <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]); }
     <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>6.2 二维数组：表格数据建模</h3><p>int matrix[3][4] 表示 3 行 4 列，按行优先连续存放。遍历通常使用双重循环，外层控行、内层控列。</p><p>可用于保存「3 位成员 × 4 门课程成绩」，行代表成员、列代表科目。</p><div class="codecap">例 6-2　matrix.c：成员多科成绩表</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">6.2</span>二维数组：表格数据建模</h3><p>int matrix[3][4] 表示 3 行 4 列，按行优先连续存放。遍历通常使用双重循环，外层控行、内层控列。</p><p>可用于保存「3 位成员 × 4 门课程成绩」，行代表成员、列代表科目。</p><div class="codecap">例 6-2　matrix.c：成员多科成绩表</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> s[<span class="num">3</span>][<span class="num">3</span>] = { {<span class="num">88</span>, <span class="num">92</span>, <span class="num">79</span>}, {<span class="num">76</span>, <span class="num">85</span>, <span class="num">90</span>}, {<span class="num">95</span>, <span class="num">89</span>, <span class="num">93</span>} };
@@ -41,7 +41,7 @@
         <span class="fn">printf</span>(<span class="str">&quot;成员 %d 平均分：%.2f\n&quot;</span>, i + <span class="num">1</span>, (<span class="typ">double</span>)sum / <span class="num">3</span>);
     }
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>6.3 字符数组与字符串处理</h3><p>C 字符串是末尾带 &#x27;\0&#x27; 的字符数组。char name[20] 最多存 19 个可见字符；用 scanf(&quot;%19s&quot;, name) 限制读取宽度，防止写越界。</p><p>字符串比较不能用 name == &quot;李明&quot;（比较的是地址），要用 strcmp；拼接用 strcat（须确保目标容量足够），求长度用 strlen（不含 &#x27;\0&#x27;）。</p><div class="codecap">例 6-3　str.c：安全输入与字符串比较</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">6.3</span>字符数组与字符串处理</h3><p>C 字符串是末尾带 &#x27;\0&#x27; 的字符数组。char name[20] 最多存 19 个可见字符；用 scanf(&quot;%19s&quot;, name) 限制读取宽度，防止写越界。</p><p>字符串比较不能用 name == &quot;李明&quot;（比较的是地址），要用 strcmp；拼接用 strcat（须确保目标容量足够），求长度用 strlen（不含 &#x27;\0&#x27;）。</p><div class="codecap">例 6-3　str.c：安全输入与字符串比较</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 <span class="kw">#include</span> &lt;string.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
@@ -53,6 +53,177 @@
         <span class="fn">printf</span>(<span class="str">&quot;找到社团负责人\n&quot;</span>);
     }
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 一维数组</b><span>声明与初始化</span><span>下标 0～n-1</span><span>连续存储与越界</span><span>冒泡排序</span></div><div class="grp"><b>第二组 · 二维数组</b><span>行优先存储</span><span>双重循环遍历</span><span>表格建模</span></div><div class="grp"><b>第三组 · 字符串</b><span>&#x27;\0&#x27; 结束标志</span><span>scanf 宽度限制</span><span>strcmp / strlen / strcat</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 6-1　成绩排序与查找</h4><ol><li>定义 int scores[10]，循环录入并校验 0～100。</li><li>用选择排序或冒泡排序升序排列，输出排序前后对照。</li><li>输入一个目标分数，用顺序查找输出首次出现的位置（下标+1）。</li></ol><div class="check">验收：☐ 下标全部在 0～9 ☐ 排序结果正确 ☐ 未找到时给出明确提示</div></div><div class="site-task"><h4>任务 6-2　姓名安全匹配器</h4><ol><li>用 char names[5][20] 保存 5 位成员姓名，逐个用 scanf(&quot;%19s&quot;, ...) 录入。</li><li>输入待查姓名，用 strcmp 遍历匹配并输出结果。</li><li>把 scanf 宽度限制去掉后输入超长字符串，记录崩溃或异常现象。</li></ol><div class="check">验收：☐ 使用 strcmp 而非 == ☐ 输入带宽度限制 ☐ 附一份越界异常记录</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">Exception / segmentation fault (core dumped)</span><p><b>原因：</b>访问了数组之外的下标（如 a[10]），或字符串没有 &#x27;\0&#x27; 导致 strlen 一直读下去。</p><p><b>修复：</b>核对循环条件为 i &lt; n；为字符数组预留结尾空间并用 %19s 限制输入宽度。</p></div><div class="site-err"><span class="msg">error: incompatible types when assigning to type &#x27;int[10]&#x27; from type &#x27;int&#x27;</span><p><b>原因：</b>试图用 scores = 0; 或数组之间直接赋值，数组名不是可修改左值。</p><p><b>修复：</b>逐元素赋值或用循环初始化：for (int i=0; i&lt;10; i++) scores[i]=0;</p></div><div class="site-err"><span class="msg">比较姓名时输入相同内容却提示不匹配</span><p><b>原因：</b>用 name == &quot;李明&quot; 比较了两块内存的地址，而不是字符内容。</p><p><b>修复：</b>改用 strcmp(name, &quot;李明&quot;) == 0；注意头文件 #include &lt;string.h&gt;。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>char s[20] 最多能存多少个可见字符？为什么？</li><li>写出把数组 a[10] 中所有低于 60 的元素替换为 60 的循环。</li><li>二维数组 int m[4][5] 一共占多少个 int？最后一个元素的下标是什么？</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：为什么 C 字符串必须以 &#x27;\0&#x27; 结尾？</code></li><li><code>问报错：为什么 strcmp 之前可以直接比较地址，却不能判断姓名是否相同？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">数组把「批量数据」带进程序，也第一次把「内存边界」交到你手上。下标从 0 开始、字符串留 &#x27;\0&#x27;、输入限宽，这三条是防止崩溃的基本纪律。</div></section></main><div class="site-pager"><div class="si"><a href="ch05.html">← 上一章：循环结构程序设计</a><span class="mid">第 6 / 12 章</span><a href="ch07.html">下一章：函数与模块化程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">6.4</span>一维数组：把一批同类型数据排成一排</h3><p>数组是一组「类型相同、在内存中连续存放」的数据集合。声明形式如 int scores[5];，方括号里的 5 必须是编译期常量（C99 允许变长数组 VLA，但可移植代码建议用宏或 const 容量配合动态分配）。5 个元素下标为 0、1、2、3、4，不存在 scores[5]。</p><p>初始化可在声明时用花括号给出初值：int scores[5] = {88, 92, 76, 85, 90}; 若初值少于元素个数，其余自动补 0；若写 int scores[] = {88, 92};，编译器按初值个数自动推算长度为 2。</p><p>数组名在多数表达式中代表「首元素的地址」，因此 scanf(&quot;%d&quot;, &amp;scores[i]) 需要 &amp;（取单个元素的地址），而读取字符串到 char 数组时数组名本身已是地址。数组占内存总字节数可用 sizeof(scores) 得到，元素个数为 sizeof(scores) / sizeof(scores[0])。</p><div class="codecap">例 6-4　array_basic.c：声明、初始化、遍历与 sizeof</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">#define</span> N <span class="num">5</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> scores[N] = {<span class="num">88</span>, <span class="num">92</span>, <span class="num">76</span>, <span class="num">85</span>, <span class="num">90</span>};
+    <span class="typ">int</span> sum = <span class="num">0</span>;
+    size_t len = <span class="kw">sizeof</span>(scores) / <span class="kw">sizeof</span>(scores[<span class="num">0</span>]);
+
+    <span class="kw">for</span> (size_t i = <span class="num">0</span>; i &lt; len; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;scores[%zu] = %d\n&quot;</span>, i, scores[i]);
+        sum += scores[i];
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;共 %zu 项，总字节 %zu，平均 %.2f\n&quot;</span>,
+           len, <span class="kw">sizeof</span>(scores), (<span class="typ">double</span>)sum / len);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>C 不检查数组越界</b><ul><li>访问 scores[5] 或 scores[-1] 时，编译器通常不报错，程序可能读写相邻内存，造成数据损坏或随机崩溃（未定义行为）。</li><li>所有下标访问前都要确认 0 &lt;= i &lt; 数组长度；遍历一律用 i &lt; len，不用 i &lt;= len。</li><li>数组长度改变时，把容量写成 #define N 并统一用 sizeof 推算，避免多处硬编码不同步。</li></ul></div></div><div class="site-kp"><h3><span class="kn">6.5</span>数组基础算法：最值、逆序、冒泡排序与查找</h3><p>数组最常见的操作是遍历：从头到尾逐个访问元素，完成累加、统计、批量修改。求最大值时把 max 初始化为 a[0]（或首项读入时同步赋值），再从 i = 1 开始逐个比较，避免初始值选得不当。</p><p>冒泡排序的思路是「相邻两两比较，大的往后冒」：进行 n-1 轮，第 k 轮把当前剩余部分的最大值移动到末尾；若某一轮没有发生交换，说明已经有序，可提前 break 优化。它的时间复杂度为 O(n²)，适合初学理解算法，大数据量应改用标准库 qsort。</p><p>顺序查找逐个比对，简单但平均要查 n/2 次；二分查找要求数据已有序，每次取中间比较，把范围减半，复杂度 O(log n)。零基础阶段先把顺序查找写对，再挑战二分查找的左右边界。</p><div class="codecap">例 6-5　bubble.c：冒泡排序 + 求最值 + 顺序查找</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">#define</span> N <span class="num">5</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> a[N] = {<span class="num">88</span>, <span class="num">92</span>, <span class="num">76</span>, <span class="num">85</span>, <span class="num">90</span>};
+    <span class="typ">int</span> max = a[<span class="num">0</span>], min = a[<span class="num">0</span>], target = <span class="num">85</span>, pos = -<span class="num">1</span>;
+
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">1</span>; i &lt; N; i++) {
+        <span class="kw">if</span> (a[i] &gt; max) max = a[i];
+        <span class="kw">if</span> (a[i] &lt; min) min = a[i];
+    }
+    <span class="cmt">/* 冒泡排序（升序） */</span>
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; N - <span class="num">1</span>; i++) {
+        <span class="typ">int</span> swapped = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; N - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (a[j] &gt; a[j + <span class="num">1</span>]) {
+                <span class="typ">int</span> t = a[j]; a[j] = a[j + <span class="num">1</span>]; a[j + <span class="num">1</span>] = t;
+                swapped = <span class="num">1</span>;
+            }
+        }
+        <span class="kw">if</span> (!swapped) <span class="kw">break</span>;      <span class="cmt">/* 本轮无交换，已有序 */</span>
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; N; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]);
+        <span class="kw">if</span> (a[i] == target) pos = i;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;\n最高 %d，最低 %d，%d 在排序后下标 %d\n&quot;</span>, max, min, target, pos);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 6-1　数组常用算法对比</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>算法</th><th>前提条件</th><th>核心思想</th><th>时间复杂度</th></tr></thead><tbody><tr><td>求最值</td><td>数组非空</td><td>以首项为初始最值，逐个比较更新</td><td>O(n)</td></tr><tr><td>逆序存放</td><td>已知长度 n</td><td>双指针 i=0、j=n-1 交换后向中间靠拢</td><td>O(n)</td></tr><tr><td>冒泡排序</td><td>可随机访问</td><td>相邻比较交换，每轮固定一个最大值</td><td>O(n²)</td></tr><tr><td>顺序查找</td><td>无</td><td>从头到尾逐个比对</td><td>O(n)</td></tr><tr><td>二分查找</td><td>必须已排序</td><td>取中间值比较，折半缩小范围</td><td>O(log n)</td></tr></tbody></table></div></div><div class="site-kp"><h3><span class="kn">6.6</span>二维数组：行与列的双重循环</h3><p>二维数组声明如 int matrix[3][4];，表示 3 行 4 列共 12 个 int，下标范围分别是行 0～2、列 0～3。C 按「行优先」顺序在内存中连续存放：先放第 0 行的 4 个元素，再放第 1 行，依此类推。</p><p>遍历二维数组通常用双重循环：外层 i 遍历行，内层 j 遍历列，访问 matrix[i][j]。初始化可按行分组：int m[2][3] = {{1,2,3},{4,5,6}}; 省略内层花括号时按行优先依次填充，未给初值的元素补 0。</p><p>二维数组作函数参数时，列数必须明确写出（如 void print(int a[][4], int rows)），因为编译器需要知道每行跨越多少个元素才能算出 a[i][j] 的地址；行数则可省略并另传参数。</p><div class="codecap">例 6-6　matrix.c：3×3 矩阵转置</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">#define</span> R <span class="num">3</span>
+<span class="kw">#define</span> C <span class="num">3</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> a[R][C] = {{<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>}, {<span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>}, {<span class="num">7</span>, <span class="num">8</span>, <span class="num">9</span>}};
+    <span class="typ">int</span> b[C][R];
+
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; R; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; C; j++) {
+            b[j][i] = a[i][j];       <span class="cmt">/* 行列下标互换 */</span>
+        }
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; C; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; R; j++) {
+            <span class="fn">printf</span>(<span class="str">&quot;%4d&quot;</span>, b[i][j]);
+        }
+        <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">6.7</span>字符串的本质：字符数组与 &#x27;\0&#x27; 结束符</h3><p>C 语言没有字符串基本类型。字符串是「以空字符 &#x27;\0&#x27; 结尾的字符数组」，&#x27;\0&#x27; 的 ASCII 值为 0，它标志着字符串结束。因此存 19 个字符需要 char name[20]，最后一个位置留给 &#x27;\0&#x27;；若忘记结尾符，strlen、printf(&quot;%s&quot;) 会一直往后读内存直到碰巧遇到 0，造成越界与乱码。</p><p>三种常见初始化：char s1[6] = &quot;Hello&quot;;（编译器自动加 &#x27;\0&#x27;，长度 6）；char s2[] = &quot;Hello&quot;;（自动推算长度 6）；char s3[6] = {&#x27;H&#x27;,&#x27;e&#x27;,&#x27;l&#x27;,&#x27;l&#x27;,&#x27;o&#x27;,&#x27;\0&#x27;};（逐字符初始化必须自己写 &#x27;\0&#x27;）。写成 char s[5] = &quot;Hello&quot;; 虽然某些编译器允许但不追加 &#x27;\0&#x27;，不是合法 C 字符串。</p><p>sizeof(s) 给出数组总容量（含 &#x27;\0&#x27;），strlen(s) 给出 &#x27;\0&#x27; 之前的实际字符数（不含 &#x27;\0&#x27;），需要 #include &lt;string.h&gt;。例如 char s[20] = &quot;C&quot;; 时 sizeof(s) 为 20，strlen(s) 为 1。</p><div class="codecap">例 6-7　string_basic.c：strlen 与 sizeof 的区别</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>] = <span class="str">&quot;李明&quot;</span>;   <span class="cmt">/* UTF-8 下每个汉字占 3 字节，另留 &#x27;\\0&#x27; */</span>
+    <span class="typ">char</span> code[] = <span class="str">&quot;C11&quot;</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;name: sizeof=%zu, strlen=%zu\n&quot;</span>, <span class="kw">sizeof</span>(name), <span class="fn">strlen</span>(name));
+    <span class="fn">printf</span>(<span class="str">&quot;code: sizeof=%zu, strlen=%zu\n&quot;</span>, <span class="kw">sizeof</span>(code), <span class="fn">strlen</span>(code));
+    <span class="fn">printf</span>(<span class="str">&quot;首字符：%c，结束符：%d\n&quot;</span>, name[<span class="num">0</span>], name[<span class="fn">strlen</span>(name)]);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>字符串输入的两条底线</b><ul><li>绝不使用 gets()：它无法限制长度，早已从 C11 标准中移除，是最著名的缓冲区溢出漏洞来源。</li><li>用 scanf(&quot;%19s&quot;, name) 限制最多 19 字符；需要读入含空格的整行时用 fgets(name, sizeof(name), stdin)，并手动去掉末尾换行。</li></ul></div></div><div class="site-kp"><h3><span class="kn">6.8</span>string.h 常用函数与安全边界</h3><p>string.h 提供字符串长度、复制、拼接、比较与查找函数。strlen 返回长度；strcmp(s1, s2) 相等返回 0，s1 字典序小返回负值，大返回正值——注意「相等返回 0」与直觉相反，if (strcmp(a, b) == 0) 才表示相同。</p><p>strcpy(dest, src) 不检查 dest 容量，只有确保 dest 足够大时才能用；更安全的做法是 strncpy(dest, src, sizeof(dest) - 1) 再手动置 dest[sizeof(dest)-1] = &#x27;\0&#x27;；拼接字符串优先用 snprintf(dest, sizeof(dest), &quot;%s%s&quot;, a, b)，它保证不会越界并自动补 &#x27;\0&#x27;。</p><p>strncmp(s1, s2, n) 只比较前 n 个字符，适合前缀判断；strcmp 比较的是字符编码，对中文 UTF-8 字符串只能做「是否完全相同」的判断，不能用于按拼音排序。</p><div class="codecap">例 6-8　string_safe.c：安全复制、比较与拼接</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> first[<span class="num">20</span>] = <span class="str">&quot;李小明&quot;</span>;
+    <span class="typ">char</span> copy[<span class="num">20</span>];
+    <span class="typ">char</span> full[<span class="num">40</span>];
+
+    <span class="kw">if</span> (<span class="fn">strcmp</span>(first, <span class="str">&quot;李小明&quot;</span>) == <span class="num">0</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;姓名匹配成功\n&quot;</span>);
+    }
+    <span class="fn">strncpy</span>(copy, first, <span class="kw">sizeof</span>(copy) - <span class="num">1</span>);
+    copy[<span class="kw">sizeof</span>(copy) - <span class="num">1</span>] = <span class="str">&#x27;\0&#x27;</span>;          <span class="cmt">/* 确保以 &#x27;\\0&#x27; 结尾 */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;安全复制：%s\n&quot;</span>, copy);
+
+    <span class="fn">snprintf</span>(full, <span class="kw">sizeof</span>(full), <span class="str">&quot;%s_%s&quot;</span>, first, <span class="str">&quot;20260101&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;安全拼接：%s（长度 %zu）\n&quot;</span>, full, <span class="fn">strlen</span>(full));
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 6-2　string.h 常用函数与安全替代</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>函数</th><th>作用</th><th>安全提示</th></tr></thead><tbody><tr><td>strlen(s)</td><td>求 &#x27;\0&#x27; 前字符数</td><td>返回 size_t，不含 &#x27;\0&#x27;</td></tr><tr><td>strcmp(a, b)</td><td>逐个比较字符</td><td>相等返回 0；不可用 a == b 比较内容</td></tr><tr><td>strncmp(a, b, n)</td><td>比较前 n 个字符</td><td>适合前缀匹配</td></tr><tr><td>strcpy(d, s)</td><td>复制字符串</td><td>不检查容量，课程改用 strncpy</td></tr><tr><td>strncpy(d, s, k)</td><td>最多复制 k 字符</td><td>须手动补 &#x27;\0&#x27;</td></tr><tr><td>strcat(d, s)</td><td>拼接字符串</td><td>不检查容量，改用 snprintf</td></tr><tr><td>snprintf(d, n, fmt, ...)</td><td>格式化写入 n 字节</td><td>自动补 &#x27;\0&#x27;，推荐</td></tr></tbody></table></div><div class="site-faq"><b>初学者常见疑问</b><details><summary>为什么不能写 if (name == &quot;李小明&quot;)？</summary><div class="ans"><p>数组名 name 是地址，字符串字面量 &quot;李小明&quot; 也是地址，== 比较的是两段内存的首地址是否相同，而不是内容是否一致。比较字符串内容必须用 strcmp。</p></div></details><details><summary>用 fgets 读姓名时为什么输出多了一空行？</summary><div class="ans"><p>fgets 会把行尾的 &#x27;\n&#x27; 一起读进数组。可用 name[strcspn(name, &quot;\n&quot;)] = &#x27;\0&#x27;; 去掉末尾换行，需要 string.h。</p></div></details></div></div><div class="site-kp"><h3><span class="kn">6.9</span>数组实战：成绩排序与姓名精确匹配</h3><p>把一维数组、冒泡排序与字符串比较结合，可以实现社团成绩榜：定义固定容量的姓名数组与成绩数组（两个数组下标一一对应），循环录入 n 位成员，按成绩降序排序时「交换成绩的同时必须交换对应姓名」，否则姓名与成绩会错配——这是双数组并行维护最常见的错误。</p><p>排序完成后提供姓名查询：读入目标姓名，用 strcmp 逐个比对并输出对应成绩与名次；若未找到则给出明确提示。</p><p>该程序是第 10 章「用结构体把姓名与成绩捆绑为一个整体」的直接前置：你会亲身体会到，当数据项变多时并行数组容易失配，而结构体能把同一实体的字段安全打包。</p><div class="codecap">例 6-9　rank_board.c：成绩降序榜与姓名查询（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="kw">#define</span> MAX_N <span class="num">5</span>
+<span class="kw">#define</span> NAME_LEN <span class="num">20</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> names[MAX_N][NAME_LEN];
+    <span class="typ">double</span> scores[MAX_N];
+    <span class="typ">char</span> query[NAME_LEN];
+    <span class="typ">int</span> n, found = -<span class="num">1</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;录入人数(1-%d)：&quot;</span>, MAX_N);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt; <span class="num">1</span> || n &gt; MAX_N) <span class="kw">return</span> <span class="num">1</span>;
+
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 位姓名与成绩：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s %lf&quot;</span>, names[i], &amp;scores[i]) != <span class="num">2</span>) {
+            <span class="fn">printf</span>(<span class="str">&quot;输入格式错误。\n&quot;</span>);
+            <span class="kw">return</span> <span class="num">1</span>;
+        }
+    }
+    <span class="cmt">/* 按成绩降序冒泡：交换成绩时必须同步交换姓名 */</span>
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (scores[j] &lt; scores[j + <span class="num">1</span>]) {
+                <span class="typ">double</span> ts = scores[j]; scores[j] = scores[j + <span class="num">1</span>]; scores[j + <span class="num">1</span>] = ts;
+                <span class="typ">char</span> tn[NAME_LEN];
+                <span class="fn">strcpy</span>(tn, names[j]);
+                <span class="fn">strcpy</span>(names[j], names[j + <span class="num">1</span>]);
+                <span class="fn">strcpy</span>(names[j + <span class="num">1</span>], tn);
+            }
+        }
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;\n=== 成绩榜 ===\n&quot;</span>);
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 名：%-12s %.1f\n&quot;</span>, i + <span class="num">1</span>, names[i], scores[i]);
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;查询姓名：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s&quot;</span>, query) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (<span class="fn">strcmp</span>(names[i], query) == <span class="num">0</span>) { found = i; <span class="kw">break</span>; }
+    }
+    <span class="kw">if</span> (found &gt;= <span class="num">0</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;%s：第 %d 名，%.1f 分\n&quot;</span>, query, found + <span class="num">1</span>, scores[found]);
+    } <span class="kw">else</span> {
+        <span class="fn">printf</span>(<span class="str">&quot;未找到成员 %s\n&quot;</span>, query);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip note"><b>为什么这里 strcpy 可以接受</b><ul><li>names 各元素固定 20 字节，源与目标容量完全相同且内容均来自 %19s，故不会溢出；更通用写法可用 strncpy 或交换指针数组。</li><li>第 9 章学习指针后，可通过交换「指向姓名的指针」避免逐字符复制；第 10 章用结构体一次交换整条记录。</li></ul></div></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 一维数组</b><span>声明与初始化</span><span>下标 0～n-1</span><span>连续存储与越界</span><span>冒泡排序</span></div><div class="grp"><b>第二组 · 二维数组</b><span>行优先存储</span><span>双重循环遍历</span><span>表格建模</span></div><div class="grp"><b>第三组 · 字符串</b><span>&#x27;\0&#x27; 结束标志</span><span>scanf 宽度限制</span><span>strcmp / strlen / strcat</span></div><div class="grp"><b>第四组 · 一维数组</b><span>声明与初始化</span><span>下标 0～n-1</span><span>连续内存与地址</span><span>sizeof 求长度</span></div><div class="grp"><b>第五组 · 典型算法</b><span>遍历与累加</span><span>求最值</span><span>逆序与冒泡排序</span><span>顺序查找 / 二分查找</span></div><div class="grp"><b>第六组 · 二维数组</b><span>int a[行][列]</span><span>行优先存储</span><span>双重循环遍历</span><span>矩阵转置</span></div><div class="grp"><b>第七组 · 字符串安全</b><span>&#x27;\0&#x27; 结束符</span><span>strlen 与 sizeof</span><span>scanf %19s / fgets</span><span>strncpy / snprintf</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 6-1　成绩排序与查找</h4><ol><li>定义 int scores[10]，循环录入并校验 0～100。</li><li>用选择排序或冒泡排序升序排列，输出排序前后对照。</li><li>输入一个目标分数，用顺序查找输出首次出现的位置（下标+1）。</li></ol><div class="check">验收：☐ 下标全部在 0～9 ☐ 排序结果正确 ☐ 未找到时给出明确提示</div></div><div class="site-task"><h4>任务 6-2　姓名安全匹配器</h4><ol><li>用 char names[5][20] 保存 5 位成员姓名，逐个用 scanf(&quot;%19s&quot;, ...) 录入。</li><li>输入待查姓名，用 strcmp 遍历匹配并输出结果。</li><li>把 scanf 宽度限制去掉后输入超长字符串，记录崩溃或异常现象。</li></ol><div class="check">验收：☐ 使用 strcmp 而非 == ☐ 输入带宽度限制 ☐ 附一份越界异常记录</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">Exception / segmentation fault (core dumped)</span><p><b>原因：</b>访问了数组之外的下标（如 a[10]），或字符串没有 &#x27;\0&#x27; 导致 strlen 一直读下去。</p><p><b>修复：</b>核对循环条件为 i &lt; n；为字符数组预留结尾空间并用 %19s 限制输入宽度。</p></div><div class="site-err"><span class="msg">error: incompatible types when assigning to type &#x27;int[10]&#x27; from type &#x27;int&#x27;</span><p><b>原因：</b>试图用 scores = 0; 或数组之间直接赋值，数组名不是可修改左值。</p><p><b>修复：</b>逐元素赋值或用循环初始化：for (int i=0; i&lt;10; i++) scores[i]=0;</p></div><div class="site-err"><span class="msg">比较姓名时输入相同内容却提示不匹配</span><p><b>原因：</b>用 name == &quot;李明&quot; 比较了两块内存的地址，而不是字符内容。</p><p><b>修复：</b>改用 strcmp(name, &quot;李明&quot;) == 0；注意头文件 #include &lt;string.h&gt;。</p></div><div class="site-err"><span class="msg">运行时崩溃或出现「烫烫烫」乱码</span><p><b>原因：</b>字符数组缺少结尾 &#x27;\0&#x27;，或 scanf(&quot;%s&quot;, name) 输入超长导致写越界。</p><p><b>修复：</b>保证数组容量至少比最大字符数多 1；用 %19s 限宽；逐字符初始化时显式补 &#x27;\0&#x27;。</p></div><div class="site-err"><span class="msg">warning: comparison with string literal results in unspecified behavior [-Waddress]</span><p><b>原因：</b>用 if (name == &quot;Tom&quot;) 比较字符串内容，实际比较的是地址。</p><p><b>修复：</b>改为 if (strcmp(name, &quot;Tom&quot;) == 0)，并包含 &lt;string.h&gt;。</p></div><div class="site-err"><span class="msg">error: array type has incomplete element type / 函数参数写 void f(int a[][])</span><p><b>原因：</b>二维数组作参数时省略了列数，编译器无法计算元素地址偏移。</p><p><b>修复：</b>写明列数：void f(int a[][4], int rows)；或用一维指针加行列下标自行计算。</p></div><div class="site-err"><span class="msg">排序后姓名和成绩对不上号</span><p><b>原因：</b>用两个并行数组存储同一实体，只交换了成绩数组却忘了同步交换姓名数组。</p><p><b>修复：</b>任何交换操作必须同时交换两个数组的同一位置；更推荐第 10 章改用结构体数组。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>char s[20] 最多能存多少个可见字符？为什么？</li><li>写出把数组 a[10] 中所有低于 60 的元素替换为 60 的循环。</li><li>二维数组 int m[4][5] 一共占多少个 int？最后一个元素的下标是什么？</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>int a[5] = {1,2}; 中 a[2]、a[3]、a[4] 的值是多少？为什么？</li><li>char s[20] = &quot;C&quot;; 的 sizeof(s) 与 strlen(s) 分别是多少？&#x27;\0&#x27; 位于哪个下标？</li><li>为什么不能用 gets() 与 strcpy() 处理未知长度的输入？给出各自的安全替代。</li><li>二维数组 int m[3][4] 占多少字节？元素 m[2][3] 前面共存放了多少个 int？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>写出输出：int a[4] = {10,20,30,40}; for (int i=3; i&gt;=0; i--) printf(&quot;%d &quot;, a[i]);</li><li>写出输出：char s[10] = &quot;abc&quot;; printf(&quot;%zu %zu\n&quot;, sizeof(s), strlen(s));</li><li>写出输出：printf(&quot;%d\n&quot;, strcmp(&quot;abc&quot;, &quot;abd&quot;) &lt; 0 ? 1 : 0); 并解释 strcmp 的返回值约定。</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写程序 array_reverse.c：从键盘读入 5 个整数存入数组，逆序存放后输出原数组与逆序结果。<div class="hint">思路提示：双指针法：i=0、j=4，交换 a[i] 与 a[j] 后 i++、j--，循环条件 i &lt; j。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　array_reverse.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#define</span> N <span class="num">5</span>
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> a[N];
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; N; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 个整数：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]) != <span class="num">1</span>) <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>, j = N - <span class="num">1</span>; i &lt; j; i++, j--) {
+        <span class="typ">int</span> t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; N; i++) <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]);
+    <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li><li>编写程序 name_check.c：读入姓名（≤19 字符），用 fgets 读取含空格的整行并去掉末尾换行，统计字符个数并与 &quot;admin&quot; 比较是否相同。<div class="hint">思路提示：fgets(name, sizeof(name), stdin); name[strcspn(name, &quot;\n&quot;)] = &#x27;\0&#x27;; 需 string.h。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　name_check.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="fn">printf</span>(<span class="str">&quot;请输入姓名（可含空格）：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">fgets</span>(name, <span class="kw">sizeof</span>(name), stdin) == NULL) <span class="kw">return</span> <span class="num">1</span>;
+    name[<span class="fn">strcspn</span>(name, <span class="str">&quot;\n&quot;</span>)] = <span class="str">&#x27;\0&#x27;</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;字符数：%zu\n&quot;</span>, <span class="fn">strlen</span>(name));
+    <span class="fn">printf</span>(<span class="str">&quot;与 admin 相同吗？%s\n&quot;</span>,
+           <span class="fn">strcmp</span>(name, <span class="str">&quot;admin&quot;</span>) == <span class="num">0</span> ? <span class="str">&quot;是&quot;</span> : <span class="str">&quot;否&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：为什么 C 字符串必须以 &#x27;\0&#x27; 结尾？</code></li><li><code>问报错：为什么 strcmp 之前可以直接比较地址，却不能判断姓名是否相同？</code></li><li><code>问算法：帮我把冒泡排序的每一轮交换过程画成文字表格，先不要给代码。</code></li><li><code>问安全：检查这段字符串处理代码有没有缺少 &#x27;\0&#x27;、越界或用 gets 的风险。</code></li><li><code>问辨析：sizeof(name) 和 strlen(name) 在什么情况下相等？举一个不相等的例子。</code></li><li><code>问变式：给我 3 道二维数组下标与内存布局的练习题，附答案。</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">数组把「批量数据」带进程序，也第一次把「内存边界」交到你手上。下标从 0 开始、字符串留 &#x27;\0&#x27;、输入限宽，这三条是防止崩溃的基本纪律。<ul class="site-summary-list"><li>数组连续存储、下标从 0 到 n-1，C 不检查越界；长度用 sizeof(a)/sizeof(a[0]) 推算。</li><li>求最值、逆序、冒泡排序、顺序查找是数组四大基础算法，交换并行数组元素时必须同步。</li><li>字符串以 &#x27;\0&#x27; 结尾；比较内容用 strcmp，禁止 gets 与无界 strcpy，优先 %19s、fgets、strncpy、snprintf。</li><li>二维数组按行优先存储，作函数参数时列数不可省略。</li></ul><div class="site-next">下一章衔接：第 7 章把重复代码收拢为函数：参数传递、返回值、递归与模块化设计。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch05.html">← 上一章：循环结构程序设计</a><span class="mid">第 6 / 12 章</span><a href="ch07.html">下一章：函数与模块化程序设计 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

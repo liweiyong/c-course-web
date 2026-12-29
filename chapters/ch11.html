@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 11 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块七 · 文件与程序调试</span><h1>第 11 章　文件操作与程序调试</h1><p class="sub">模块七 · 文件与程序调试 ｜ 建议 4 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 FILE 指针与 fopen 打开模式（r/w/a、文本/二进制）</li><li>掌握 fprintf/fscanf 与 fclose 的基本用法</li><li>了解断点调试与单步执行的排错流程</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>把成员成绩保存到文本文件并从文件重新读入</li><li>对文件打开失败做容错处理</li><li>用断点与监视窗口定位循环与指针错误</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>打开文件必判空、结束必关闭</li><li>调试先复现、再缩小范围，不盲目改代码</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团成绩不能每次运行都重新录入。请把 Member 成绩表写入 members.txt，程序启动时自动读取，退出时保存更新；若文件不存在则创建空表。同时用断点调试跟踪一次排序过程，记录变量变化。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>11.1 FILE 指针与打开模式</h3><p>fopen(&quot;members.txt&quot;, &quot;r&quot;) 以只读打开；&quot;w&quot; 写模式会清空原文件；&quot;a&quot; 追加写；加 b 表示二进制模式（如 &quot;rb&quot;、&quot;wb&quot;）。</p><p>fopen 失败返回 NULL（常见于路径不存在、权限不足或文件被占用），必须判空后再读写。</p><div class="codecap">例 11-1　file_write.c：写入成绩文件</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 11 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块七 · 文件与程序调试</span><h1>第 11 章　文件操作与程序调试</h1><p class="sub">模块七 · 文件与程序调试 ｜ 建议 4 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>8</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 FILE 指针与 fopen 打开模式（r/w/a、文本/二进制）</li><li>掌握 fprintf/fscanf 与 fclose 的基本用法</li><li>了解断点调试与单步执行的排错流程</li><li>说明 FILE * 文件指针与文本/二进制打开模式的区别</li><li>解释 feof() 的正确使用时机与 fclose 的必要性</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>把成员成绩保存到文本文件并从文件重新读入</li><li>对文件打开失败做容错处理</li><li>用断点与监视窗口定位循环与指针错误</li><li>用 fprintf/fscanf 与 fgets 完成成绩表的保存与读取</li><li>使用 gcc -g 与 GDB 的 break/run/next/print 定位运行期错误</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>打开文件必判空、结束必关闭</li><li>调试先复现、再缩小范围，不盲目改代码</li><li>每次 fopen 后检查返回值，每次操作结束都 fclose</li><li>遇到崩溃先复现、再设断点观察变量，而非随意改代码碰运气</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团成绩不能每次运行都重新录入。请把 Member 成绩表写入 members.txt，程序启动时自动读取，退出时保存更新；若文件不存在则创建空表。同时用断点调试跟踪一次排序过程，记录变量变化。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">8 节分层精讲 · 7 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">11.1</span>FILE 指针与打开模式</h3><p>fopen(&quot;members.txt&quot;, &quot;r&quot;) 以只读打开；&quot;w&quot; 写模式会清空原文件；&quot;a&quot; 追加写；加 b 表示二进制模式（如 &quot;rb&quot;、&quot;wb&quot;）。</p><p>fopen 失败返回 NULL（常见于路径不存在、权限不足或文件被占用），必须判空后再读写。</p><div class="codecap">例 11-1　file_write.c：写入成绩文件</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="kw">typedef</span> <span class="typ">struct</span> {
     <span class="typ">char</span> name[<span class="num">20</span>];
@@ -28,7 +28,7 @@
     <span class="fn">fclose</span>(fp);
     <span class="fn">printf</span>(<span class="str">&quot;已保存 3 条记录\n&quot;</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>11.2 从文件读取与 EOF 循环</h3><p>用 fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) 逐条读取，返回值为成功匹配的项数；读到文件末尾返回 EOF。循环条件应写成 == 2，避免最后一行被重复处理。</p><div class="codecap">例 11-2　file_read.c：读取并统计</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">11.2</span>从文件读取与 EOF 循环</h3><p>用 fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) 逐条读取，返回值为成功匹配的项数；读到文件末尾返回 EOF。循环条件应写成 == 2，避免最后一行被重复处理。</p><div class="codecap">例 11-2　file_read.c：读取并统计</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;members.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
@@ -46,6 +46,147 @@
     <span class="kw">if</span> (count &gt; <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;平均分=%.2f\n&quot;</span>, (<span class="typ">double</span>)sum / count); }
     <span class="fn">fclose</span>(fp);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>11.3 断点调试四步法</h3><p>① 在疑似出错的循环或函数入口设断点；② 运行到断点，查看局部变量监视值；③ 单步执行，核对每一步变量是否按预期变化；④ 找到第一个「预期与实际不一致」的位置，再定位根因。</p><p>配合 gcc -g -Wall 编译可在 GDB 中查看行号与变量；IDE 的断点调试操作同理。</p></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 文件基础</b><span>FILE * 与 fopen</span><span>r / w / a / b 模式</span><span>判空与 fclose</span></div><div class="grp"><b>第二组 · 读写</b><span>fprintf / fscanf</span><span>返回值与 EOF 循环</span><span>结构体持久化</span></div><div class="grp"><b>第三组 · 调试</b><span>断点与监视</span><span>单步与变量变化</span><span>-g -Wall 编译</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 11-1　成员成绩持久化</h4><ol><li>将第 10 章的 Member 数组写入 members.txt，每人一行「姓名 成绩」。</li><li>重新运行程序时先读文件，再追加 1 位新成员，最后整体写回。</li><li>删除 members.txt 后再运行，确认程序不崩溃且提示文件不存在。</li></ol><div class="check">验收：☐ fopen 后判空 ☐ 每次打开都配对 fclose ☐ 缺文件场景有容错</div></div><div class="site-task"><h4>任务 11-2　单步调试排序循环</h4><ol><li>在冒泡排序内层 if 处设断点，观察 i、j 与 a[j]、a[j+1] 的变化。</li><li>记录一次交换前后数组的状态，验证内层循环上界 N-1-i 的作用。</li></ol><div class="check">验收：☐ 能说明断点位置选择理由 ☐ 附一组变量变化记录 ☐ 无越界访问</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">segmentation fault 发生在 fopen 之后</span><p><b>原因：</b>文件打开失败返回 NULL，未判空就直接 fprintf(fp, ...)。</p><p><b>修复：</b>始终在读写前判断 if (fp == NULL) 并提前返回；确认文件路径与工作目录一致。</p></div><div class="site-err"><span class="msg">读取文件时最后一条记录被打印两次</span><p><b>原因：</b>用 while (!feof(fp)) 作为循环条件，feof 只在读失败后才置位。</p><p><b>修复：</b>改用 while (fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) == 2) 按实际匹配项数控制循环。</p></div><div class="site-err"><span class="msg">写入中文姓名后记事本打开乱码</span><p><b>原因：</b>源文件、控制台与文本文件的编码不一致（UTF-8 与 GBK）。</p><p><b>修复：</b>统一编辑器与终端为 UTF-8；跨平台交换文件时在文档中注明编码。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>fopen 的 &quot;w&quot; 与 &quot;a&quot; 模式有什么区别？误用 &quot;w&quot; 会造成什么后果？</li><li>为什么不建议用 while (!feof(fp)) 读文件？写出正确循环条件。</li><li>简述断点调试四步法，并说明 gcc -g 的作用。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问报错：程序一打开文件就崩溃，可能与 NULL 指针有什么关系？</code></li><li><code>问概念：feof 为什么不能作为循环条件？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">文件让程序有了「跨运行记忆」，判空与关闭是两条铁律。调试则是一套可复现的方法：设断点、看变量、单步走、锁定第一个异常值。</div></section></main><div class="site-pager"><div class="si"><a href="ch10.html">← 上一章：结构体、共用体与枚举</a><span class="mid">第 11 / 12 章</span><a href="ch12.html">下一章：综合实战：学生成绩管理系统 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">11.3</span>断点调试四步法</h3><p>① 在疑似出错的循环或函数入口设断点；② 运行到断点，查看局部变量监视值；③ 单步执行，核对每一步变量是否按预期变化；④ 找到第一个「预期与实际不一致」的位置，再定位根因。</p><p>配合 gcc -g -Wall 编译可在 GDB 中查看行号与变量；IDE 的断点调试操作同理。</p></div><div class="site-kp"><h3><span class="kn">11.4</span>文件与流：FILE * 与打开模式</h3><p>C 把文件抽象为「字节流」，用 FILE *（定义在 stdio.h）表示打开的文件句柄。操作文件遵循固定三步：fopen 打开获得指针 → 读写操作 → fclose 关闭。关闭非常重要：输出数据可能还留在缓冲区里，fclose 会把它刷入磁盘并释放系统资源；不关闭可能造成数据丢失或文件被占用。</p><p>fopen 的第一个参数是路径，第二个是模式字符串。文本模式下 Windows 会把 \n 与 \r\n 相互转换，二进制模式原样读写字节。模式后加 + 表示可读可写；r 要求文件已存在，w 会清空原文件（不存在则新建），a 在末尾追加。</p><p>fopen 失败时返回 NULL（路径不存在、无权限、磁盘满等），必须检查并给出中文提示，切忌直接对 NULL 读写导致程序崩溃。</p><div class="codecap">例 11-4　file_open.c：安全打开与关闭文件</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;scores.txt&quot;</span>, <span class="str">&quot;w&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;无法创建 scores.txt，请检查当前目录写权限。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">fprintf</span>(fp, <span class="str">&quot;姓名,成绩\n&quot;</span>);
+    <span class="fn">fprintf</span>(fp, <span class="str">&quot;李小明,88.5\n&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">fclose</span>(fp) != <span class="num">0</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;关闭文件时出错。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;已写入 scores.txt\n&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 11-1　fopen 打开模式速查</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>模式</th><th>含义</th><th>文件不存在时</th><th>原有内容</th></tr></thead><tbody><tr><td>&quot;r&quot;</td><td>文本只读</td><td>失败返回 NULL</td><td>保留</td></tr><tr><td>&quot;w&quot;</td><td>文本只写</td><td>自动新建</td><td>清空</td></tr><tr><td>&quot;a&quot;</td><td>文本追加写</td><td>自动新建</td><td>保留，写到末尾</td></tr><tr><td>&quot;r+&quot;</td><td>文本读写</td><td>失败返回 NULL</td><td>保留</td></tr><tr><td>&quot;w+&quot;</td><td>文本读写</td><td>自动新建</td><td>清空</td></tr><tr><td>&quot;rb&quot; / &quot;wb&quot;</td><td>二进制读 / 写</td><td>r 失败；w 新建</td><td>w 清空</td></tr></tbody></table></div><div class="site-tip warn"><b>w 模式会直接清空原文件</b><ul><li>对已有重要数据文件使用 &quot;w&quot; 会立刻截断为 0 字节，且不可撤销；只想追加请用 &quot;a&quot;。</li><li>写关键文件时，可先写临时文件再替换，避免中途失败损坏原数据。</li></ul></div></div><div class="site-kp"><h3><span class="kn">11.5</span>顺序读写三组函数：按格式、按行、按块</h3><p>第一组 fprintf / fscanf 与 printf / scanf 用法几乎一致，只是第一个参数改为 FILE *。适合读写结构规整的文本记录，如「姓名 学号 成绩」。注意 fscanf 读取字符串同样要限宽，例如 %19s。</p><p>第二组 fgets / fputs 按行读写文本。fgets(buf, sizeof(buf), fp) 最多读 sizeof(buf)-1 个字符，遇到换行或 EOF 停止，并自动补 &#x27;\0&#x27;；它会把 &#x27;\n&#x27; 一起保留，可用 strcspn 去掉。读整行文本（含空格）优先用 fgets，比 fscanf 安全。</p><p>第三组 fread / fwrite 按字节块读写二进制，常用于结构体数组整体存取：fwrite(list, sizeof(Member), n, fp)。优点是速度快、保真度高；缺点是文件不可直接用记事本查看，且结构体含指针时直接写盘没有意义（写出的是地址而非数据）。</p><div class="codecap">例 11-5　file_rw.c：文本逐行复制（fgets + fputs）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> line[<span class="num">128</span>];
+    FILE *src = <span class="fn">fopen</span>(<span class="str">&quot;scores.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (src == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;源文件或路径 scores.txt 不存在。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    FILE *dst = <span class="fn">fopen</span>(<span class="str">&quot;scores_backup.txt&quot;</span>, <span class="str">&quot;w&quot;</span>);
+    <span class="kw">if</span> (dst == NULL) {
+        <span class="fn">fclose</span>(src);
+        <span class="fn">printf</span>(<span class="str">&quot;无法创建备份文件。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">while</span> (<span class="fn">fgets</span>(line, <span class="kw">sizeof</span>(line), src) != NULL) {
+        <span class="fn">fputs</span>(line, dst);
+    }
+    <span class="fn">fclose</span>(dst);
+    <span class="fn">fclose</span>(src);
+    <span class="fn">printf</span>(<span class="str">&quot;备份完成。\n&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip key"><b>三组函数的选用原则</b><ul><li>自己程序生成、自己程序读取的规整表格：fprintf / fscanf 最方便。</li><li>日志、配置、含空格的整行文本：fgets / fputs 最安全。</li><li>大量同类型结构体记录且不要求人类可读：fread / fwrite 最高效。</li></ul></div></div><div class="site-kp"><h3><span class="kn">11.6</span>文件定位、错误检查与 feof 的正确用法</h3><p>fseek(fp, offset, origin) 移动文件位置指针，origin 可取 SEEK_SET（文件头）、SEEK_CUR（当前位置）、SEEK_END（文件尾）；ftell(fp) 返回当前偏移（字节数，long 类型），rewind(fp) 回到开头。文本模式下 fseek 的可移植性有限，最可靠的是以 SEEK_SET 配合 ftell 得到的偏移。</p><p>初学者常写 while (!feof(fp)) { fscanf(...); }，这是错误模式：feof 只有在「一次读取已经失败并到达文件尾」之后才变为真，因此循环体会多执行一次，用上轮遗留数据产生重复记录。正确写法是直接用读取函数的返回值作循环条件：while (fscanf(fp, ...) == 期望项数) 或 while (fgets(...) != NULL)。</p><p>ferror(fp) 用于区分「正常到达文件尾」与「读写出错」；fflush(fp) 强制把输出缓冲区写入文件（输入流不要用 fflush）。</p><div class="codecap">例 11-6　file_check.c：正确的读取循环与文件大小</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;scores.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">fseek</span>(fp, <span class="num">0</span>, SEEK_END);
+    <span class="typ">long</span> size = <span class="fn">ftell</span>(fp);
+    <span class="fn">rewind</span>(fp);
+
+    <span class="typ">char</span> line[<span class="num">128</span>];
+    <span class="typ">int</span> lines = <span class="num">0</span>;
+    <span class="kw">while</span> (<span class="fn">fgets</span>(line, <span class="kw">sizeof</span>(line), fp) != NULL) {
+        lines++;
+        <span class="fn">printf</span>(<span class="str">&quot;%d: %s&quot;</span>, lines, line);
+    }
+    <span class="kw">if</span> (<span class="fn">ferror</span>(fp)) {
+        <span class="fn">printf</span>(<span class="str">&quot;读取过程中发生错误。\n&quot;</span>);
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;文件大小约 %ld 字节，共 %d 行\n&quot;</span>, size, lines);
+    <span class="fn">fclose</span>(fp);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>不要用 while (!feof(fp)) 作循环条件</b><ul><li>feof 是「事后」标志，只有读到末尾之后才置 1，所以循环会多跑一次。</li><li>正确：while (fgets(buf, sizeof(buf), fp) != NULL) 或 while (fscanf(fp, &quot;%19s %lf&quot;, name, &amp;s) == 2)。</li></ul></div></div><div class="site-kp"><h3><span class="kn">11.7</span>GDB 调试四步法：从崩溃到根因</h3><p>编译期错误有行号提示，运行期错误（崩溃、结果不对、死循环）就要靠调试器。第一步：用 gcc -std=c11 -g -Wall 编译，-g 把源码行号信息写进可执行文件；第二步：gdb app.exe 启动，用 break main 或 break 行号设断点，run 运行到断点暂停；</p><p>第三步：用 next（n，单步不进函数）、step（s，单步进入函数）、print 变量名（p，查看当前值）、continue（c，继续到下一个断点）观察程序状态；第四步：崩溃后用 backtrace（bt）查看调用栈，定位崩溃发生在哪一层函数。</p><p>除了 GDB，最朴素也最有效的手段是「在怀疑位置加 printf 打印关键变量」：先确认输入值是否正确，再看中间计算结果在哪一步偏离预期，逐步缩小范围。调完记得删掉临时打印或用 #ifdef DEBUG 包起来。</p><div class="codecap">例 11-7　GDB 常用会话示例（先 gcc -std=c11 -g -Wall main.c -o app.exe）</div><pre class="code"><code>gdb app.<span class="fn">exe</span>
+(gdb) <span class="kw">break</span> main              # 在 main 入口设断点
+(gdb) run                     # 运行到断点
+(gdb) next                    # 执行下一行（不进入函数）
+(gdb) print score             # 查看变量 score 当前值
+(gdb) <span class="kw">break</span> <span class="num">25</span>                # 在第 <span class="num">25</span> 行再设一个断点
+(gdb) <span class="kw">continue</span>                # 继续运行
+(gdb) backtrace               # 崩溃时查看调用栈
+(gdb) quit                    # 退出调试器</code></pre><div class="site-cap">表 11-2　常见症状与首选排查动作</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>症状</th><th>可能原因</th><th>排查动作</th></tr></thead><tbody><tr><td>运行时 Segmentation fault</td><td>野指针 / 空指针 / 数组越界</td><td>gdb 下 backtrace 看崩溃行，print 指针值</td></tr><tr><td>死循环</td><td>循环变量未更新或条件写反</td><td>在循环内设断点，连续 next 观察变量变化</td></tr><tr><td>结果差一点</td><td>边界条件或整数除法截断</td><td>打印输入与中间值，检查 &lt; 与 &lt;=、/ 与 %.2f</td></tr><tr><td>文件读不到</td><td>路径错误或文件未创建</td><td>检查 fopen 返回值、当前工作目录</td></tr></tbody></table></div></div><div class="site-kp"><h3><span class="kn">11.8</span>文件实战：成绩表持久化保存与读取</h3><p>把文件读写与第 10 章结构体结合，就能让社团成绩表真正「留下来」：每行保存一条记录，字段间用空格或逗号分隔，例如「李小明 20260101 88.5」。保存用 fprintf 逐条写入；读取时用 fscanf 按相同格式逐条读回，直到返回值不足项数为止。</p><p>读写格式必须严格一致，否则读取会错位；建议在新版本程序里为文件加第一行表头或版本号，便于兼容与校验。文本文件可用记事本直接检查，非常适合初学阶段核对数据。</p><p>这段代码是第 12 章综合项目「保存 / 加载」菜单功能的直接基础，把读写各封装成函数后，主程序只需在对应菜单项调用即可。</p><div class="codecap">例 11-8　persist.c：结构体成绩表保存与读回（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">#define</span> MAX_N <span class="num">50</span>
+<span class="kw">#define</span> FILE_NAME <span class="str">&quot;members.txt&quot;</span>
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> score;
+} Member;
+
+<span class="typ">int</span> <span class="fn">save_all</span>(<span class="typ">const</span> Member a[], <span class="typ">int</span> n) {
+    FILE *fp = <span class="fn">fopen</span>(FILE_NAME, <span class="str">&quot;w&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) <span class="kw">return</span> <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">fprintf</span>(fp, <span class="str">&quot;%19s %15s %.1f\n&quot;</span>, a[i].name, a[i].id, a[i].score);
+    }
+    <span class="kw">return</span> <span class="fn">fclose</span>(fp) == <span class="num">0</span> ? <span class="num">1</span> : <span class="num">0</span>;
+}
+<span class="typ">int</span> <span class="fn">load_all</span>(Member a[], <span class="typ">int</span> max_n) {
+    FILE *fp = <span class="fn">fopen</span>(FILE_NAME, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) <span class="kw">return</span> <span class="num">0</span>;
+    <span class="typ">int</span> n = <span class="num">0</span>;
+    <span class="kw">while</span> (n &lt; max_n &amp;&amp;
+           <span class="fn">fscanf</span>(fp, <span class="str">&quot;%19s %15s %lf&quot;</span>, a[n].name, a[n].id, &amp;a[n].score) == <span class="num">3</span>) {
+        n++;
+    }
+    <span class="fn">fclose</span>(fp);
+    <span class="kw">return</span> n;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Member list[MAX_N] = {
+        {<span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>},
+        {<span class="str">&quot;张雨桐&quot;</span>, <span class="str">&quot;20260102&quot;</span>, <span class="num">92.0</span>}
+    };
+    <span class="kw">if</span> (!<span class="fn">save_all</span>(list, <span class="num">2</span>)) {
+        <span class="fn">printf</span>(<span class="str">&quot;保存失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    Member loaded[MAX_N];
+    <span class="typ">int</span> n = <span class="fn">load_all</span>(loaded, MAX_N);
+    <span class="fn">printf</span>(<span class="str">&quot;从 %s 读回 %d 条记录：\n&quot;</span>, FILE_NAME, n);
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;%-10s %-12s %.1f\n&quot;</span>, loaded[i].name, loaded[i].id, loaded[i].score);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 文件基础</b><span>FILE * 与 fopen</span><span>r / w / a / b 模式</span><span>判空与 fclose</span></div><div class="grp"><b>第二组 · 读写</b><span>fprintf / fscanf</span><span>返回值与 EOF 循环</span><span>结构体持久化</span></div><div class="grp"><b>第三组 · 调试</b><span>断点与监视</span><span>单步与变量变化</span><span>-g -Wall 编译</span></div><div class="grp"><b>第四组 · 文件基础</b><span>FILE * 流指针</span><span>fopen / fclose</span><span>文本模式 vs 二进制模式</span><span>路径与权限</span></div><div class="grp"><b>第五组 · 读写方式</b><span>fprintf / fscanf</span><span>fgets / fputs</span><span>fread / fwrite</span><span>feof / ferror</span></div><div class="grp"><b>第六组 · 定位与调试</b><span>fseek / ftell / rewind</span><span>gcc -g 调试信息</span><span>GDB 断点与单步</span><span>四步排错法</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 11-1　成员成绩持久化</h4><ol><li>将第 10 章的 Member 数组写入 members.txt，每人一行「姓名 成绩」。</li><li>重新运行程序时先读文件，再追加 1 位新成员，最后整体写回。</li><li>删除 members.txt 后再运行，确认程序不崩溃且提示文件不存在。</li></ol><div class="check">验收：☐ fopen 后判空 ☐ 每次打开都配对 fclose ☐ 缺文件场景有容错</div></div><div class="site-task"><h4>任务 11-2　单步调试排序循环</h4><ol><li>在冒泡排序内层 if 处设断点，观察 i、j 与 a[j]、a[j+1] 的变化。</li><li>记录一次交换前后数组的状态，验证内层循环上界 N-1-i 的作用。</li></ol><div class="check">验收：☐ 能说明断点位置选择理由 ☐ 附一组变量变化记录 ☐ 无越界访问</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">segmentation fault 发生在 fopen 之后</span><p><b>原因：</b>文件打开失败返回 NULL，未判空就直接 fprintf(fp, ...)。</p><p><b>修复：</b>始终在读写前判断 if (fp == NULL) 并提前返回；确认文件路径与工作目录一致。</p></div><div class="site-err"><span class="msg">读取文件时最后一条记录被打印两次</span><p><b>原因：</b>用 while (!feof(fp)) 作为循环条件，feof 只在读失败后才置位。</p><p><b>修复：</b>改用 while (fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) == 2) 按实际匹配项数控制循环。</p></div><div class="site-err"><span class="msg">写入中文姓名后记事本打开乱码</span><p><b>原因：</b>源文件、控制台与文本文件的编码不一致（UTF-8 与 GBK）。</p><p><b>修复：</b>统一编辑器与终端为 UTF-8；跨平台交换文件时在文档中注明编码。</p></div><div class="site-err"><span class="msg">fopen 返回 NULL，程序一运行就崩溃</span><p><b>原因：</b>文件路径不存在、相对路径基于的工作目录与预期不同，或文件被占用；未检查返回值直接读写。</p><p><b>修复：</b>始终 if (fp == NULL) { perror(&quot;fopen&quot;); return 1; }；在终端确认当前目录与文件位置。</p></div><div class="site-err"><span class="msg">读取文件时最后一行被重复输出一遍</span><p><b>原因：</b>使用 while (!feof(fp)) 循环，feof 在最后一次读失败后才置真，导致多处理一次旧数据。</p><p><b>修复：</b>改用 while (fgets(...) != NULL) 或 while (fscanf(...) == 期望项数)。</p></div><div class="site-err"><span class="msg">写入后立即打开 txt 文件是空的或内容不全</span><p><b>原因：</b>未调用 fclose（或程序异常退出），输出仍滞留在缓冲区中。</p><p><b>修复：</b>每次写完都 fclose(fp)；需要立即落盘但不关闭时调用 fflush(fp)。</p></div><div class="site-err"><span class="msg">GDB 提示「No symbol table info available」</span><p><b>原因：</b>编译时没有加 -g，可执行文件不含源码行号与符号信息。</p><p><b>修复：</b>重新执行 gcc -std=c11 -g -Wall main.c -o app.exe 后再调试。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>fopen 的 &quot;w&quot; 与 &quot;a&quot; 模式有什么区别？误用 &quot;w&quot; 会造成什么后果？</li><li>为什么不建议用 while (!feof(fp)) 读文件？写出正确循环条件。</li><li>简述断点调试四步法，并说明 gcc -g 的作用。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>fopen 的 &quot;r&quot;、&quot;w&quot;、&quot;a&quot; 三种模式在「文件不存在」与「文件已存在」时行为有何不同？</li><li>为什么不能写 while (!feof(fp)) 读取文件？给出正确的循环写法。</li><li>文本模式与二进制模式有何区别？什么时候必须用 &quot;rb&quot;/&quot;wb&quot;？</li><li>为什么编译调试版要加 -g？next 与 step 有什么不同？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>阅读例 11-8，若 members.txt 中只有 1 条完整记录与 1 条残缺行，load_all 会返回多少？为什么？</li><li>fseek(fp, 0, SEEK_END); long n = ftell(fp); 的作用是什么？</li><li>下面代码有什么问题：FILE *fp = fopen(&quot;data.txt&quot;, &quot;r&quot;); fscanf(fp, &quot;%d&quot;, &amp;x); fclose(fp);</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写程序 append_score.c：向 scores.txt 追加一条「姓名 成绩」记录（使用 &quot;a&quot; 模式），随后以 &quot;r&quot; 模式读出并打印全部内容。<div class="hint">思路提示：追加用 fprintf(fp, &quot;%19s %.1f\n&quot;, name, score); 读取用 fgets 循环。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　append_score.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">double</span> score;
+    <span class="typ">char</span> line[<span class="num">128</span>];
+
+    <span class="fn">printf</span>(<span class="str">&quot;姓名与成绩：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s %lf&quot;</span>, name, &amp;score) != <span class="num">2</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;scores.txt&quot;</span>, <span class="str">&quot;a&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;打开文件失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="fn">fprintf</span>(fp, <span class="str">&quot;%s %.1f\n&quot;</span>, name, score);
+    <span class="fn">fclose</span>(fp);
+
+    fp = <span class="fn">fopen</span>(<span class="str">&quot;scores.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;=== 当前文件内容 ===\n&quot;</span>);
+    <span class="kw">while</span> (<span class="fn">fgets</span>(line, <span class="kw">sizeof</span>(line), fp) != NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;%s&quot;</span>, line);
+    }
+    <span class="fn">fclose</span>(fp);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问报错：程序一打开文件就崩溃，可能与 NULL 指针有什么关系？</code></li><li><code>问概念：feof 为什么不能作为循环条件？</code></li><li><code>问调试：我的程序出现 Segmentation fault，以下是 gdb backtrace 输出，帮我判断最可能哪一行出错。</code></li><li><code>问文件：为什么我的程序读文件最后多出一行旧数据？帮我检查 feof 的用法。</code></li><li><code>问设计：为社团成员表设计文本文件格式，要求含表头与姓名（可能含空格），给出读写方案。</code></li><li><code>问排查：fopen 返回 NULL 时应该收集哪些信息来定位路径或权限问题？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">文件让程序有了「跨运行记忆」，判空与关闭是两条铁律。调试则是一套可复现的方法：设断点、看变量、单步走、锁定第一个异常值。<ul class="site-summary-list"><li>文件操作三步：fopen（必查 NULL）→ 读写 → fclose（必关闭）；w 清空、a 追加、r 要求已存在。</li><li>按格式用 fprintf/fscanf，按行用 fgets/fputs，按块用 fread/fwrite；读取循环依靠函数返回值，不用 while(!feof)。</li><li>fseek/ftell/rewind 定位，ferror 判错，fflush 立即刷出缓冲区。</li><li>调试四步：gcc -g 编译 → break/run 设断点 → next/step/print 观察 → backtrace 定位崩溃栈。</li></ul><div class="site-next">下一章衔接：第 12 章把前 11 章全部能力汇聚成一个可运行、可持续迭代的学生成绩管理系统。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch10.html">← 上一章：结构体、共用体与枚举</a><span class="mid">第 11 / 12 章</span><a href="ch12.html">下一章：综合实战：学生成绩管理系统 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

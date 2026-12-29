@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 12 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块八 · 综合实战与验收</span><h1>第 12 章　综合实战：学生成绩管理系统</h1><p class="sub">模块八 · 综合实战与验收 ｜ 建议 4 学时 ｜ 4 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>4</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>整合结构体、数组、函数、指针、枚举与文件六大知识点</li><li>理解菜单驱动程序的事件循环架构</li><li>掌握分轮迭代验收与回归测试思想</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>独立完成 6 项功能的控制台成绩管理系统</li><li>用文件读写实现数据持久化</li><li>按 100 分验收表自评并修复缺陷</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>按迭代交付，每轮都能编译运行</li><li>写清使用说明与已知边界</li><li>用 AI 做代码审查而非代写全部</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">交付「青蓝社团成绩与活动管理平台」控制台版：启动时从 members.txt 读取成员表，提供 1 录入、2 显示全部、3 按学号查找、4 按成绩排序、5 统计平均分与及格率、6 保存并退出六项功能。每轮迭代都必须可编译、可运行、可演示。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>12.1 系统架构与模块划分</h3><p>系统采用「数据 + 函数 + 菜单循环」三层结构：数据层用 Member 数组与 MAX_MEMBERS 上限；业务层拆分为 load、add、show、find、sort、stats、save 七个函数；交互层由 do-while 菜单驱动。</p><p>所有函数通过 Member *arr 与 int *count 参数共享状态，避免滥用全局变量。</p><div class="codecap">例 12-1　main.c：菜单驱动主循环骨架</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 12 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块八 · 综合实战与验收</span><h1>第 12 章　综合实战：学生成绩管理系统</h1><p class="sub">模块八 · 综合实战与验收 ｜ 建议 4 学时 ｜ 4 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>4</b><span>实训任务</span></div><div class="kpi"><b>8</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>整合结构体、数组、函数、指针、枚举与文件六大知识点</li><li>理解菜单驱动程序的事件循环架构</li><li>掌握分轮迭代验收与回归测试思想</li><li>说明菜单状态机、动态数组容量管理与模块间调用关系</li><li>说出「添加/查询/修改/删除/排序/统计/持久化」各模块的输入输出约定</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>独立完成 6 项功能的控制台成绩管理系统</li><li>用文件读写实现数据持久化</li><li>按 100 分验收表自评并修复缺陷</li><li>独立完成一个 150 行以上、可编译零警告的综合控制台程序</li><li>按 100 分验收清单逐项自测并修复运行期缺陷</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>按迭代交付，每轮都能编译运行</li><li>写清使用说明与已知边界</li><li>用 AI 做代码审查而非代写全部</li><li>按功能迭代交付，每完成一个模块就编译测试一次</li><li>对用户输入、文件失败与内存释放给出完整防护</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">交付「青蓝社团成绩与活动管理平台」控制台版：启动时从 members.txt 读取成员表，提供 1 录入、2 显示全部、3 按学号查找、4 按成绩排序、5 统计平均分与及格率、6 保存并退出六项功能。每轮迭代都必须可编译、可运行、可演示。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">8 节分层精讲 · 5 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">12.1</span>系统架构与模块划分</h3><p>系统采用「数据 + 函数 + 菜单循环」三层结构：数据层用 Member 数组与 MAX_MEMBERS 上限；业务层拆分为 load、add、show、find、sort、stats、save 七个函数；交互层由 do-while 菜单驱动。</p><p>所有函数通过 Member *arr 与 int *count 参数共享状态，避免滥用全局变量。</p><div class="codecap">例 12-1　main.c：菜单驱动主循环骨架</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 <span class="kw">#include</span> <span class="str">&quot;config.h&quot;</span>
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
@@ -29,6 +29,280 @@
         }
     } <span class="kw">while</span> (choice != <span class="num">0</span>);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>12.2 四轮迭代路线</h3><p>第 1 轮：完成结构体定义与录入/显示全部，能跑通菜单。第 2 轮：加入查找与排序函数，验证下标边界。第 3 轮：加入统计与异常处理（空表、非法成绩、容量满）。第 4 轮：接入文件读写与 100 分验收自评，撰写使用说明。</p><h3>12.3 回归测试清单</h3><p>每次改动后用固定用例回归：空表统计不除零、成绩 0 与 100 边界、重复学号、超过 50 人、文件缺失、非法菜单输入。测试记录写入实训报告。</p></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 数据层</b><span>Member 结构体</span><span>MAX_MEMBERS 上限</span><span>members.txt 持久化</span></div><div class="grp"><b>第二组 · 业务层</b><span>add / find / sort / stats</span><span>指针参数共享状态</span><span>const 只读保护</span></div><div class="grp"><b>第三组 · 交互与验收</b><span>do-while 菜单</span><span>switch 分发</span><span>四轮迭代与回归测试</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">4 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 12-1　第 1 轮：骨架与录入显示</h4><ol><li>建立 main.c、config.h、members.c 三个文件，写好函数原型与菜单循环。</li><li>实现 add_member 与 show_all，录入 3 位成员并显示表格。</li><li>编译零警告，截图记录第 1 轮可运行证据。</li></ol><div class="check">验收：☐ 菜单可正常进出 ☐ 录入含 0～100 校验 ☐ 编译零错误零警告</div></div><div class="site-task"><h4>任务 12-2　第 2 轮：查找与排序</h4><ol><li>实现 find_by_id 与 sort_by_score（降序），未找到时给出提示。</li><li>用 5 条含相同成绩的数据回归排序稳定性与下标边界。</li></ol><div class="check">验收：☐ 查无此人有明确提示 ☐ 排序结果正确 ☐ 无越界访问</div></div><div class="site-task"><h4>任务 12-3　第 3 轮：统计与异常防护</h4><ol><li>实现 stats：输出平均分、最高分、最低分、及格率。</li><li>对空表、人数已达上限、非法输入三种异常给出中文提示。</li></ol><div class="check">验收：☐ 空表不除零 ☐ 容量满不越界 ☐ 非法输入不崩溃</div></div><div class="site-task"><h4>任务 12-4　第 4 轮：文件持久化与验收</h4><ol><li>启动时 load_all，退出前 save_all，验证重启后数据仍在。</li><li>按 100 分自评表逐项打分并附运行截图，用 AI 做一次代码审查。</li></ol><div class="check">验收：☐ 重启数据不丢失 ☐ 缺文件可正常启动 ☐ 自评表与截图齐全</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">error: too few arguments to function &#x27;add_member&#x27;</span><p><b>原因：</b>函数原型需要数组指针与计数指针两个参数，调用时只传了一个。</p><p><b>修复：</b>按原型补全实参：add_member(list, &amp;count);，其中 count 需传地址才能更新人数。</p></div><div class="site-err"><span class="msg">录入 50 人后继续添加导致数据覆盖</span><p><b>原因：</b>未检查 count &lt; MAX_MEMBERS 就写入 list[count]。</p><p><b>修复：</b>在 add_member 开头判断 if (count &gt;= MAX_MEMBERS) 并提示容量已满。</p></div><div class="site-err"><span class="msg">空表统计时输出异常浮点值</span><p><b>原因：</b>count == 0 时仍计算 sum / count 造成除零。</p><p><b>修复：</b>先判断 count &gt; 0 再计算平均分与及格率，否则提示「暂无成员数据」。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>为什么菜单循环选择 do-while 而不是 while？换成 while 需要怎样调整？</li><li>若把 count 定义为全局变量而非指针参数，会带来哪些维护风险？</li><li>为系统补充一条新功能（如按姓名模糊查找），写出函数原型与调用位置。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问代码：帮我审查 add_member 的边界校验是否遗漏了输入失败的情况。</code></li><li><code>问报错：我的成绩管理系统重启后数据丢失，应该检查 load_all 还是 save_all？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">综合实战把前 11 章串成一条完整工程链：结构体建模、函数分工、指针传参、文件持久化、菜单调度与回归测试。能从零交付这一系统，即达到本课程的能力目标。</div></section></main><div class="site-pager"><div class="si"><a href="ch11.html">← 上一章：文件操作与程序调试</a><span class="mid">第 12 / 12 章</span><span class="ph"></span></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">12.2</span>四轮迭代路线</h3><p>第 1 轮：完成结构体定义与录入/显示全部，能跑通菜单。第 2 轮：加入查找与排序函数，验证下标边界。第 3 轮：加入统计与异常处理（空表、非法成绩、容量满）。第 4 轮：接入文件读写与 100 分验收自评，撰写使用说明。</p></div><div class="site-kp"><h3><span class="kn">12.3</span>回归测试清单</h3><p>每次改动后用固定用例回归：空表统计不除零、成绩 0 与 100 边界、重复学号、超过 50 人、文件缺失、非法菜单输入。测试记录写入实训报告。</p></div><div class="site-kp"><h3><span class="kn">12.4</span>需求拆解与数据模型：先画骨架再写代码</h3><p>综合项目不是把前面语法堆在一起，而是按「数据模型 + 功能清单 + 交互流程」三步设计。数据模型用第 10 章的结构体描述一名成员：姓名、学号、成绩三个字段；存储用第 9 章的动态数组，维护「当前已用数量 count」与「已分配容量 capacity」两个整数。</p><p>功能清单覆盖 8 个菜单项：1 添加成员、2 显示全部、3 按学号查询、4 修改成绩、5 删除成员、6 成绩排序、7 统计概览、8 保存/加载与退出。每个功能对应一个独立函数，main 只负责显示菜单与分发调用，保持第 7 章「高内聚、低耦合」的模块化原则。</p><p>交互流程是一个典型的菜单状态机：显示菜单 → 读取整数选择 → switch 分发 → 执行完回到菜单，直到选择「退出」才 break 并释放全部内存。全部功能选项用整数，可避开 %c 读取换行符的麻烦。</p><div class="site-cap">表 12-1　项目模块与对应知识点</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>模块</th><th>核心函数</th><th>依赖章节</th></tr></thead><tbody><tr><td>数据模型</td><td>struct Member / ensure_capacity</td><td>第 9、10 章</td></tr><tr><td>添加与显示</td><td>add_member / show_all</td><td>第 3、6、9 章</td></tr><tr><td>查询修改删除</td><td>find_by_id / modify / delete</td><td>第 4、5、10 章</td></tr><tr><td>排序与统计</td><td>sort_desc / show_stats</td><td>第 5、6、7 章</td></tr><tr><td>保存与加载</td><td>save_file / load_file</td><td>第 11 章</td></tr><tr><td>菜单与退出</td><td>main / free_all</td><td>第 4、7、9 章</td></tr></tbody></table></div></div><div class="site-kp"><h3><span class="kn">12.5</span>添加与显示模块：动态扩容与整齐表格</h3><p>添加成员前先调用 ensure_capacity() 检查容量：若 count == capacity，就把 capacity 翻倍（初始为 4），用 realloc 申请新空间，并先用临时指针接收以防失败丢失原地址。录入时校验姓名非空、成绩在 0～100 之间、学号不重复。</p><p>显示模块先判断 count == 0 并给出「暂无数据」提示，避免空表；随后用 printf 的 %-10s、%-14s、%8.1f 输出表头与每条记录，使列宽整齐。</p><p>这两个模块做完就应立即编译运行：能添加 3 条并整齐显示，说明动态数组、结构体与格式化输出三块已经打通。</p><div class="codecap">例 12-4　ensure.c：动态容量管理（可复用函数）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> { <span class="typ">char</span> name[<span class="num">20</span>]; <span class="typ">char</span> id[<span class="num">16</span>]; <span class="typ">double</span> score; } Member;
+
+Member *g_list = NULL;
+<span class="typ">int</span> g_count = <span class="num">0</span>, g_cap = <span class="num">0</span>;
+
+<span class="typ">int</span> <span class="fn">ensure_capacity</span>(<span class="typ">int</span> need) {
+    <span class="kw">if</span> (need &lt;= g_cap) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="typ">int</span> new_cap = g_cap == <span class="num">0</span> ? <span class="num">4</span> : g_cap * <span class="num">2</span>;
+    <span class="kw">while</span> (new_cap &lt; need) new_cap *= <span class="num">2</span>;
+    Member *tmp = (Member *)<span class="fn">realloc</span>(g_list, (size_t)new_cap * <span class="kw">sizeof</span>(*g_list));
+    <span class="kw">if</span> (tmp == NULL) <span class="kw">return</span> <span class="num">0</span>;      <span class="cmt">/* 失败时原 g_list 仍有效 */</span>
+    g_list = tmp;
+    g_cap = new_cap;
+    <span class="kw">return</span> <span class="num">1</span>;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="kw">if</span> (!<span class="fn">ensure_capacity</span>(<span class="num">1</span>)) <span class="kw">return</span> <span class="num">1</span>;
+    g_list[<span class="num">0</span>] = (Member){<span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;20260101&quot;</span>, <span class="num">88.5</span>};
+    g_count = <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;%s %.1f\n&quot;</span>, g_list[<span class="num">0</span>].name, g_list[<span class="num">0</span>].score);
+    <span class="fn">free</span>(g_list);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip key"><b>C99 复合字面量与动态扩容</b><ul><li>(Member){&quot;李小明&quot;, &quot;20260101&quot;, 88.5} 是 C99 起的复合字面量，可整体给结构体赋值。</li><li>realloc 一定要用临时指针接收，成功后再替换原指针；失败时旧内存仍可安全 free。</li></ul></div></div><div class="site-kp"><h3><span class="kn">12.6</span>查询、修改与删除模块：按学号定位</h3><p>三个模块共享一个查找函数 int find_by_id(const char *id)：遍历 g_list，用 strcmp(g_list[i].id, id) == 0 找到匹配下标并返回，未找到返回 -1。把公共查找逻辑抽成一个函数，可避免三处重复遍历和不一致。</p><p>修改成绩：先查学号，再读取新成绩并校验 0～100，更新 g_list[pos].score。删除成员：找到下标 pos 后，从 pos+1 到 g_count-1 依次把后一条记录前移一位（g_list[i-1] = g_list[i]），最后 g_count--，无需释放单个元素，因为整块动态数组仍由 g_list 管理。</p><p>删除后数组容量不缩容，方便后续继续添加；程序退出时统一 free(g_list) 一次即可，既简单又不会泄漏。</p><div class="codecap">例 12-5　delete_member.c：删除函数的元素前移逻辑</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> { <span class="typ">char</span> name[<span class="num">20</span>]; <span class="typ">char</span> id[<span class="num">16</span>]; <span class="typ">double</span> score; } Member;
+
+<span class="typ">int</span> <span class="fn">find_by_id</span>(<span class="typ">const</span> Member a[], <span class="typ">int</span> n, <span class="typ">const</span> <span class="typ">char</span> *id) {
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (<span class="fn">strcmp</span>(a[i].id, id) == <span class="num">0</span>) <span class="kw">return</span> i;
+    }
+    <span class="kw">return</span> -<span class="num">1</span>;
+}
+<span class="typ">int</span> <span class="fn">delete_by_id</span>(Member a[], <span class="typ">int</span> *n, <span class="typ">const</span> <span class="typ">char</span> *id) {
+    <span class="typ">int</span> pos = <span class="fn">find_by_id</span>(a, *n, id);
+    <span class="kw">if</span> (pos &lt; <span class="num">0</span>) <span class="kw">return</span> <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = pos + <span class="num">1</span>; i &lt; *n; i++) {
+        a[i - <span class="num">1</span>] = a[i];          <span class="cmt">/* 后续记录整体前移一位 */</span>
+    }
+    (*n)--;
+    <span class="kw">return</span> <span class="num">1</span>;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Member a[<span class="num">3</span>] = {{<span class="str">&quot;甲&quot;</span>, <span class="str">&quot;001&quot;</span>, <span class="num">80</span>}, {<span class="str">&quot;乙&quot;</span>, <span class="str">&quot;002&quot;</span>, <span class="num">90</span>}, {<span class="str">&quot;丙&quot;</span>, <span class="str">&quot;003&quot;</span>, <span class="num">70</span>}};
+    <span class="typ">int</span> n = <span class="num">3</span>;
+    <span class="kw">if</span> (<span class="fn">delete_by_id</span>(a, &amp;n, <span class="str">&quot;002&quot;</span>)) {
+        <span class="fn">printf</span>(<span class="str">&quot;删除成功，剩余 %d 人：&quot;</span>, n);
+        <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) <span class="fn">printf</span>(<span class="str">&quot;%s &quot;</span>, a[i].name);
+        <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    }
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">12.7</span>排序、统计与持久化：让数据产生价值</h3><p>排序模块按成绩降序冒泡，交换整条 Member 记录，保证姓名、学号、成绩同步移动；也可用标准库 qsort 配合比较函数，代码更简洁，课程要求先掌握冒泡再了解 qsort。</p><p>统计模块遍历一次数组，同时累加总分、记录最高/最低分、统计及格人数，输出平均分与及格率；当 count == 0 时直接提示「无数据」，避免 sum / 0。</p><p>持久化用第 11 章的 save_file / load_file：每行一条记录，字段按「姓名 学号 成绩」用空格分隔；启动时自动 load_file 可恢复上次数据，退出前可手动保存。读写格式必须与注释中的约定严格一致。</p><div class="codecap">例 12-6　sort_stats.c：排序与统计函数（可直接嵌入项目）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> { <span class="typ">char</span> name[<span class="num">20</span>]; <span class="typ">char</span> id[<span class="num">16</span>]; <span class="typ">double</span> score; } Member;
+
+<span class="typ">void</span> <span class="fn">sort_desc</span>(Member a[], <span class="typ">int</span> n) {
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n - <span class="num">1</span>; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; n - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (a[j].score &lt; a[j + <span class="num">1</span>].score) {
+                Member t = a[j]; a[j] = a[j + <span class="num">1</span>]; a[j + <span class="num">1</span>] = t;
+            }
+        }
+    }
+}
+<span class="typ">void</span> <span class="fn">show_stats</span>(<span class="typ">const</span> Member a[], <span class="typ">int</span> n) {
+    <span class="kw">if</span> (n &lt;= <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;暂无成绩数据。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="typ">double</span> sum = <span class="num">0.0</span>, max = a[<span class="num">0</span>].score, min = a[<span class="num">0</span>].score;
+    <span class="typ">int</span> pass = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        sum += a[i].score;
+        <span class="kw">if</span> (a[i].score &gt; max) max = a[i].score;
+        <span class="kw">if</span> (a[i].score &lt; min) min = a[i].score;
+        <span class="kw">if</span> (a[i].score &gt;= <span class="num">60.0</span>) pass++;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;人数 %d，平均 %.2f，最高 %.1f，最低 %.1f，及格率 %.1f%%\n&quot;</span>,
+           n, sum / n, max, min, (<span class="typ">double</span>)pass / n * <span class="num">100.0</span>);
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Member a[<span class="num">3</span>] = {{<span class="str">&quot;甲&quot;</span>, <span class="str">&quot;001&quot;</span>, <span class="num">80</span>}, {<span class="str">&quot;乙&quot;</span>, <span class="str">&quot;002&quot;</span>, <span class="num">92</span>}, {<span class="str">&quot;丙&quot;</span>, <span class="str">&quot;003&quot;</span>, <span class="num">70</span>}};
+    <span class="fn">sort_desc</span>(a, <span class="num">3</span>);
+    <span class="fn">show_stats</span>(a, <span class="num">3</span>);
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) <span class="fn">printf</span>(<span class="str">&quot;%s %.1f\n&quot;</span>, a[i].name, a[i].score);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">12.8</span>综合项目完整参考实现（单文件版，C11）</h3><p>下面给出把 8 个模块整合在一起的完整单文件版本，可直接保存为 app.c 并用 gcc -std=c11 -Wall -Wextra app.c -o app.exe 编译运行。它综合运用结构体、动态内存、函数模块化、字符串比较、循环与文件读写，是全书知识的收官检验。</p><p>学习建议：先自己按 12.4～12.7 分模块实现，卡住时再对照参考代码；不要直接复制运行。完成单文件版后，可进一步把函数原型抽到 members.h、实现拆到 members.c、菜单留在 main.c，升级为第 8 章的多文件工程。</p><p>验收时按 100 分清单逐项核对：编译零警告（20 分）、添加与显示（15 分）、查询修改删除（20 分）、排序统计（15 分）、文件保存加载（15 分）、输入与内存安全（10 分）、代码规范与注释（5 分）。</p><div class="codecap">例 12-7　app.c：学生成绩管理系统完整参考实现（C11 / GCC）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="kw">#define</span> DATA_FILE <span class="str">&quot;members.txt&quot;</span>
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> score;
+} Member;
+
+<span class="typ">static</span> Member *g_list = NULL;
+<span class="typ">static</span> <span class="typ">int</span> g_count = <span class="num">0</span>, g_cap = <span class="num">0</span>;
+
+<span class="cmt">/* 确保至少能容纳 need 条记录 */</span>
+<span class="typ">static</span> <span class="typ">int</span> <span class="fn">ensure_capacity</span>(<span class="typ">int</span> need) {
+    <span class="kw">if</span> (need &lt;= g_cap) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="typ">int</span> new_cap = g_cap == <span class="num">0</span> ? <span class="num">4</span> : g_cap * <span class="num">2</span>;
+    <span class="kw">while</span> (new_cap &lt; need) new_cap *= <span class="num">2</span>;
+    Member *tmp = (Member *)<span class="fn">realloc</span>(g_list, (size_t)new_cap * <span class="kw">sizeof</span>(*g_list));
+    <span class="kw">if</span> (tmp == NULL) <span class="kw">return</span> <span class="num">0</span>;
+    g_list = tmp;
+    g_cap = new_cap;
+    <span class="kw">return</span> <span class="num">1</span>;
+}
+<span class="cmt">/* 按学号查找，返回下标；未找到返回 -1 */</span>
+<span class="typ">static</span> <span class="typ">int</span> <span class="fn">find_by_id</span>(<span class="typ">const</span> <span class="typ">char</span> *id) {
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; g_count; i++) {
+        <span class="kw">if</span> (<span class="fn">strcmp</span>(g_list[i].id, id) == <span class="num">0</span>) <span class="kw">return</span> i;
+    }
+    <span class="kw">return</span> -<span class="num">1</span>;
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">add_member</span>(<span class="typ">void</span>) {
+    Member m;
+    <span class="kw">if</span> (!<span class="fn">ensure_capacity</span>(g_count + <span class="num">1</span>)) { <span class="fn">printf</span>(<span class="str">&quot;内存不足。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="fn">printf</span>(<span class="str">&quot;姓名 学号 成绩(0-100)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%19s %15s %lf&quot;</span>, m.name, m.id, &amp;m.score) != <span class="num">3</span> ||
+        m.score &lt; <span class="num">0</span> || m.score &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效。\n&quot;</span>);
+        <span class="kw">return</span>;
+    }
+    <span class="kw">if</span> (<span class="fn">find_by_id</span>(m.id) &gt;= <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;该学号已存在。\n&quot;</span>); <span class="kw">return</span>; }
+    g_list[g_count++] = m;
+    <span class="fn">printf</span>(<span class="str">&quot;添加成功，当前 %d 人。\n&quot;</span>, g_count);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">show_all</span>(<span class="typ">void</span>) {
+    <span class="kw">if</span> (g_count == <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;暂无成员数据。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="fn">printf</span>(<span class="str">&quot;\n%-10s %-14s %8s\n&quot;</span>, <span class="str">&quot;姓名&quot;</span>, <span class="str">&quot;学号&quot;</span>, <span class="str">&quot;成绩&quot;</span>);
+    <span class="fn">printf</span>(<span class="str">&quot;-------------------------------------\n&quot;</span>);
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; g_count; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;%-10s %-14s %8.1f\n&quot;</span>, g_list[i].name, g_list[i].id, g_list[i].score);
+    }
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">query_member</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="fn">printf</span>(<span class="str">&quot;输入学号：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s&quot;</span>, id) != <span class="num">1</span>) <span class="kw">return</span>;
+    <span class="typ">int</span> pos = <span class="fn">find_by_id</span>(id);
+    <span class="kw">if</span> (pos &lt; <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;未找到该学号。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="fn">printf</span>(<span class="str">&quot;%s（%s）：%.1f 分\n&quot;</span>, g_list[pos].name, id, g_list[pos].score);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">modify_member</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="typ">double</span> score;
+    <span class="fn">printf</span>(<span class="str">&quot;输入学号与新成绩：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s %lf&quot;</span>, id, &amp;score) != <span class="num">2</span> || score &lt; <span class="num">0</span> || score &gt; <span class="num">100</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;输入无效。\n&quot;</span>);
+        <span class="kw">return</span>;
+    }
+    <span class="typ">int</span> pos = <span class="fn">find_by_id</span>(id);
+    <span class="kw">if</span> (pos &lt; <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;未找到该学号。\n&quot;</span>); <span class="kw">return</span>; }
+    g_list[pos].score = score;
+    <span class="fn">printf</span>(<span class="str">&quot;修改成功。\n&quot;</span>);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">delete_member</span>(<span class="typ">void</span>) {
+    <span class="typ">char</span> id[<span class="num">16</span>];
+    <span class="fn">printf</span>(<span class="str">&quot;输入要删除的学号：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%15s&quot;</span>, id) != <span class="num">1</span>) <span class="kw">return</span>;
+    <span class="typ">int</span> pos = <span class="fn">find_by_id</span>(id);
+    <span class="kw">if</span> (pos &lt; <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;未找到该学号。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="kw">for</span> (<span class="typ">int</span> i = pos + <span class="num">1</span>; i &lt; g_count; i++) g_list[i - <span class="num">1</span>] = g_list[i];
+    g_count--;
+    <span class="fn">printf</span>(<span class="str">&quot;删除成功，剩余 %d 人。\n&quot;</span>, g_count);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">sort_desc</span>(<span class="typ">void</span>) {
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; g_count - <span class="num">1</span>; i++) {
+        <span class="kw">for</span> (<span class="typ">int</span> j = <span class="num">0</span>; j &lt; g_count - <span class="num">1</span> - i; j++) {
+            <span class="kw">if</span> (g_list[j].score &lt; g_list[j + <span class="num">1</span>].score) {
+                Member t = g_list[j]; g_list[j] = g_list[j + <span class="num">1</span>]; g_list[j + <span class="num">1</span>] = t;
+            }
+        }
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;已按成绩降序排列。\n&quot;</span>);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">show_stats</span>(<span class="typ">void</span>) {
+    <span class="kw">if</span> (g_count == <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;暂无成绩数据。\n&quot;</span>); <span class="kw">return</span>; }
+    <span class="typ">double</span> sum = <span class="num">0.0</span>, max = g_list[<span class="num">0</span>].score, min = g_list[<span class="num">0</span>].score;
+    <span class="typ">int</span> pass = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; g_count; i++) {
+        sum += g_list[i].score;
+        <span class="kw">if</span> (g_list[i].score &gt; max) max = g_list[i].score;
+        <span class="kw">if</span> (g_list[i].score &lt; min) min = g_list[i].score;
+        <span class="kw">if</span> (g_list[i].score &gt;= <span class="num">60.0</span>) pass++;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;人数 %d，平均 %.2f，最高 %.1f，最低 %.1f，及格率 %.1f%%\n&quot;</span>,
+           g_count, sum / g_count, max, min,
+           (<span class="typ">double</span>)pass / g_count * <span class="num">100.0</span>);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">save_file</span>(<span class="typ">void</span>) {
+    FILE *fp = <span class="fn">fopen</span>(DATA_FILE, <span class="str">&quot;w&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) { <span class="fn">printf</span>(<span class="str">&quot;保存失败：无法写入 %s\n&quot;</span>, DATA_FILE); <span class="kw">return</span>; }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; g_count; i++) {
+        <span class="fn">fprintf</span>(fp, <span class="str">&quot;%19s %15s %.1f\n&quot;</span>,
+                g_list[i].name, g_list[i].id, g_list[i].score);
+    }
+    <span class="fn">fclose</span>(fp);
+    <span class="fn">printf</span>(<span class="str">&quot;已保存 %d 条记录到 %s\n&quot;</span>, g_count, DATA_FILE);
+}
+<span class="typ">static</span> <span class="typ">void</span> <span class="fn">load_file</span>(<span class="typ">void</span>) {
+    FILE *fp = <span class="fn">fopen</span>(DATA_FILE, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) <span class="kw">return</span>;         <span class="cmt">/* 首次运行没有数据文件属正常情况 */</span>
+    g_count = <span class="num">0</span>;
+    <span class="kw">while</span> (<span class="fn">ensure_capacity</span>(g_count + <span class="num">1</span>) &amp;&amp;
+           <span class="fn">fscanf</span>(fp, <span class="str">&quot;%19s %15s %lf&quot;</span>,
+                  g_list[g_count].name, g_list[g_count].id,
+                  &amp;g_list[g_count].score) == <span class="num">3</span>) {
+        g_count++;
+    }
+    <span class="fn">fclose</span>(fp);
+    <span class="fn">printf</span>(<span class="str">&quot;已加载 %d 条记录。\n&quot;</span>, g_count);
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> choice;
+    <span class="fn">load_file</span>();
+    <span class="kw">for</span> (;;) {
+        <span class="fn">printf</span>(<span class="str">&quot;\n===== 青蓝社团成绩管理系统 =====\n&quot;</span>);
+        <span class="fn">printf</span>(<span class="str">&quot;1.添加  2.显示  3.查询  4.修改  5.删除\n&quot;</span>);
+        <span class="fn">printf</span>(<span class="str">&quot;6.排序  7.统计  8.保存  0.退出\n请选择：&quot;</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;choice) != <span class="num">1</span>) {
+            <span class="fn">printf</span>(<span class="str">&quot;输入无效，请输入数字。\n&quot;</span>);
+            <span class="kw">return</span> <span class="num">1</span>;
+        }
+        <span class="kw">switch</span> (choice) {
+            <span class="kw">case</span> <span class="num">1</span>: <span class="fn">add_member</span>();   <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">2</span>: <span class="fn">show_all</span>();     <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">3</span>: <span class="fn">query_member</span>(); <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">4</span>: <span class="fn">modify_member</span>();<span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">5</span>: <span class="fn">delete_member</span>();<span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">6</span>: <span class="fn">sort_desc</span>();    <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">7</span>: <span class="fn">show_stats</span>();   <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">8</span>: <span class="fn">save_file</span>();    <span class="kw">break</span>;
+            <span class="kw">case</span> <span class="num">0</span>:
+                <span class="fn">free</span>(g_list);
+                g_list = NULL;
+                <span class="fn">printf</span>(<span class="str">&quot;已释放内存，程序结束。\n&quot;</span>);
+                <span class="kw">return</span> <span class="num">0</span>;
+            <span class="kw">default</span>:
+                <span class="fn">printf</span>(<span class="str">&quot;无效选项，请输入 0-8。\n&quot;</span>);
+                <span class="kw">break</span>;
+        }
+    }
+}</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>为什么菜单循环用 for (;;) 而不是 while (1)？</summary><div class="ans"><p>两者完全等价，都表示无限循环，靠 case 0 中的 return 0 退出；这里 return 同时触发 free 并结束程序，结构最清晰。</p></div></details><details><summary>输入字母导致 scanf 失败后为什么直接退出？</summary><div class="ans"><p>示例采用「失败即安全退出」的简化策略；若要允许重试，可按第 3 章例 3-8 加上清空缓冲区与重试上限。</p></div></details><details><summary>怎样把它升级为多文件工程？</summary><div class="ans"><p>把 Member 定义与 9 个函数原型放进 members.h，函数实现放进 members.c，main 与菜单留在 app.c；编译时执行 gcc -std=c11 -Wall app.c members.c -o app.exe。</p></div></details></div></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 数据层</b><span>Member 结构体</span><span>MAX_MEMBERS 上限</span><span>members.txt 持久化</span></div><div class="grp"><b>第二组 · 业务层</b><span>add / find / sort / stats</span><span>指针参数共享状态</span><span>const 只读保护</span></div><div class="grp"><b>第三组 · 交互与验收</b><span>do-while 菜单</span><span>switch 分发</span><span>四轮迭代与回归测试</span></div><div class="grp"><b>第四组 · 架构设计</b><span>Member 数据模型</span><span>动态数组 capacity/count</span><span>菜单状态机</span><span>模块职责划分</span></div><div class="grp"><b>第五组 · 核心功能</b><span>添加与显示</span><span>按学号查询/修改/删除</span><span>成绩排序</span><span>平均分与及格率</span></div><div class="grp"><b>第六组 · 交付验收</b><span>文本文件保存/加载</span><span>输入与内存防护</span><span>gcc -Wall 零警告</span><span>100 分自评清单</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">4 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 12-1　第 1 轮：骨架与录入显示</h4><ol><li>建立 main.c、config.h、members.c 三个文件，写好函数原型与菜单循环。</li><li>实现 add_member 与 show_all，录入 3 位成员并显示表格。</li><li>编译零警告，截图记录第 1 轮可运行证据。</li></ol><div class="check">验收：☐ 菜单可正常进出 ☐ 录入含 0～100 校验 ☐ 编译零错误零警告</div></div><div class="site-task"><h4>任务 12-2　第 2 轮：查找与排序</h4><ol><li>实现 find_by_id 与 sort_by_score（降序），未找到时给出提示。</li><li>用 5 条含相同成绩的数据回归排序稳定性与下标边界。</li></ol><div class="check">验收：☐ 查无此人有明确提示 ☐ 排序结果正确 ☐ 无越界访问</div></div><div class="site-task"><h4>任务 12-3　第 3 轮：统计与异常防护</h4><ol><li>实现 stats：输出平均分、最高分、最低分、及格率。</li><li>对空表、人数已达上限、非法输入三种异常给出中文提示。</li></ol><div class="check">验收：☐ 空表不除零 ☐ 容量满不越界 ☐ 非法输入不崩溃</div></div><div class="site-task"><h4>任务 12-4　第 4 轮：文件持久化与验收</h4><ol><li>启动时 load_all，退出前 save_all，验证重启后数据仍在。</li><li>按 100 分自评表逐项打分并附运行截图，用 AI 做一次代码审查。</li></ol><div class="check">验收：☐ 重启数据不丢失 ☐ 缺文件可正常启动 ☐ 自评表与截图齐全</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">error: too few arguments to function &#x27;add_member&#x27;</span><p><b>原因：</b>函数原型需要数组指针与计数指针两个参数，调用时只传了一个。</p><p><b>修复：</b>按原型补全实参：add_member(list, &amp;count);，其中 count 需传地址才能更新人数。</p></div><div class="site-err"><span class="msg">录入 50 人后继续添加导致数据覆盖</span><p><b>原因：</b>未检查 count &lt; MAX_MEMBERS 就写入 list[count]。</p><p><b>修复：</b>在 add_member 开头判断 if (count &gt;= MAX_MEMBERS) 并提示容量已满。</p></div><div class="site-err"><span class="msg">空表统计时输出异常浮点值</span><p><b>原因：</b>count == 0 时仍计算 sum / count 造成除零。</p><p><b>修复：</b>先判断 count &gt; 0 再计算平均分与及格率，否则提示「暂无成员数据」。</p></div><div class="site-err"><span class="msg">菜单输入选项后程序直接退出 / 一直提示无效选项</span><p><b>原因：</b>scanf(&quot;%d&quot;) 读取失败后未处理缓冲区残留，或非数字字符不断留在输入流。</p><p><b>修复：</b>检查 scanf 返回值；失败时用 while ((ch = getchar()) != &#x27;\n&#x27; &amp;&amp; ch != EOF) {} 清空本行并继续循环。</p></div><div class="site-err"><span class="msg">删除成员后显示列表最后一条重复出现</span><p><b>原因：</b>删除时只执行了 g_count--，没有把后续元素整体前移。</p><p><b>修复：</b>从 pos+1 遍历到 g_count-1，执行 g_list[i-1] = g_list[i]，再把 g_count 减 1。</p></div><div class="site-err"><span class="msg">程序退出时提示 free(): invalid pointer</span><p><b>原因：</b>在循环中移动过 g_list 指针（如 g_list++），导致 free 的不是 malloc/realloc 返回的首地址。</p><p><b>修复：</b>始终用下标 g_list[i] 访问，不修改 g_list 本身；必要时另存原始指针备份。</p></div><div class="site-err"><span class="msg">保存后再加载，成绩变成 0 或记录数不对</span><p><b>原因：</b>save_file 与 load_file 的格式串或字段顺序不一致，或加载时未检查 fscanf 返回值。</p><p><b>修复：</b>读写共用同一格式 &quot;%19s %15s %lf&quot;；加载循环以 fscanf(...) == 3 为条件。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>为什么菜单循环选择 do-while 而不是 while？换成 while 需要怎样调整？</li><li>若把 count 定义为全局变量而非指针参数，会带来哪些维护风险？</li><li>为系统补充一条新功能（如按姓名模糊查找），写出函数原型与调用位置。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>为什么项目要同时维护 g_count（已用数量）与 g_cap（已分配容量），而不是只用一个？</li><li>删除动态数组中间元素时，为什么需要把后续元素整体前移？能否只把 g_count 减 1？</li><li>find_by_id 为什么返回下标而不是直接返回 Member？返回下标对修改与删除有什么好处？</li><li>程序退出时 free(g_list) 一次是否足够？为什么不需要逐个释放每条记录？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>阅读例 12-5：若数组为 [甲(001), 乙(002), 丙(003)]，删除 002 后 a[0]、a[1] 分别是什么？n 是多少？</li><li>在例 12-7 中，若 0 条数据时选择「7.统计」，会发生除零吗？程序如何防护？</li><li>阅读 load_file：为什么文件不存在时直接 return 而不是报错退出？</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>在完整参考实现基础上扩展功能：增加菜单项「9.按姓名模糊查找」（用 strstr 判断姓名是否包含输入的关键字），并输出所有匹配成员。<div class="hint">思路提示：需要 #include &lt;string.h&gt;；遍历 g_list，用 strstr(g_list[i].name, key) != NULL 判定匹配。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　search_by_name.c：模糊查找函数（可嵌入项目）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;string.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> { <span class="typ">char</span> name[<span class="num">20</span>]; <span class="typ">char</span> id[<span class="num">16</span>]; <span class="typ">double</span> score; } Member;
+
+<span class="typ">void</span> <span class="fn">search_by_name</span>(<span class="typ">const</span> Member a[], <span class="typ">int</span> n, <span class="typ">const</span> <span class="typ">char</span> *key) {
+    <span class="typ">int</span> hits = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (<span class="fn">strstr</span>(a[i].name, key) != NULL) {
+            <span class="fn">printf</span>(<span class="str">&quot;%-10s %-14s %.1f\n&quot;</span>, a[i].name, a[i].id, a[i].score);
+            hits++;
+        }
+    }
+    <span class="kw">if</span> (hits == <span class="num">0</span>) <span class="fn">printf</span>(<span class="str">&quot;没有匹配的姓名。\n&quot;</span>);
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Member a[<span class="num">3</span>] = {{<span class="str">&quot;李小明&quot;</span>, <span class="str">&quot;001&quot;</span>, <span class="num">88.5</span>},
+                   {<span class="str">&quot;张雨桐&quot;</span>, <span class="str">&quot;002&quot;</span>, <span class="num">92.0</span>},
+                   {<span class="str">&quot;王浩然&quot;</span>, <span class="str">&quot;003&quot;</span>, <span class="num">76.5</span>}};
+    <span class="fn">search_by_name</span>(a, <span class="num">3</span>, <span class="str">&quot;小&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问代码：帮我审查 add_member 的边界校验是否遗漏了输入失败的情况。</code></li><li><code>问报错：我的成绩管理系统重启后数据丢失，应该检查 load_all 还是 save_all？</code></li><li><code>问架构：帮我为成绩管理系统补一个「按学号排序」菜单项，给出函数签名与调用位置，先不写完整代码。</code></li><li><code>问审查：帮我审查这份综合项目代码在异常输入、文件失败与内存释放三方面的漏洞，逐条列出。</code></li><li><code>问测试：为这个 8 功能菜单系统设计 12 条测试用例，覆盖正常、边界与非法输入。</code></li><li><code>问重构：如何把单文件版拆成 members.h / members.c / app.c 三个文件？给出每个文件应包含的内容清单。</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">综合实战把前 11 章串成一条完整工程链：结构体建模、函数分工、指针传参、文件持久化、菜单调度与回归测试。能从零交付这一系统，即达到本课程的能力目标。<ul class="site-summary-list"><li>综合项目以 Member 结构体 + 动态数组为核心，用 count/capacity 管理容量，用菜单状态机组织交互。</li><li>8 个功能模块各自独立，公共查找抽成 find_by_id，删除用元素前移，排序交换整条记录。</li><li>文本持久化用 fprintf/fscanf 保持格式一致；启动加载、退出 free，全程检查输入与分配结果。</li><li>用 100 分验收清单逐项自测，并尝试拆分为多文件工程，即完成从「会写语句」到「会做项目」的跨越。</li></ul><div class="site-next">下一章衔接：恭喜完成全书 12 章！建议回看附件册速查表，并用综合项目参加课程结课验收。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch11.html">← 上一章：文件操作与程序调试</a><span class="mid">第 12 / 12 章</span><span class="ph"></span></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

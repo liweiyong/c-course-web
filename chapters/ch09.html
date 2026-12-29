@@ -8,7 +8,7 @@
 <script src="../assets/js/site.js" defer></script>
 </head>
 <body>
-<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 9 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块六 · 指针与复杂类型</span><h1>第 9 章　指针与动态内存</h1><p class="sub">模块六 · 指针与复杂类型 ｜ 建议 8 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>8</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>理解地址与指针变量、取地址 &amp; 与解引用 *</li><li>掌握指针与数组名的关系及指针算术</li><li>掌握 malloc/free 动态内存管理与常见内存错误</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用指针参数为函数实现「修改实参」</li><li>用动态数组按实际人数保存成绩</li><li>排查空指针与野指针导致的崩溃</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>malloc 后必判空、用完必 free、free 后不再用</li><li>不返回局部变量的地址</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团人数不固定，不能写死 50 个数组槽位。请在程序运行时读取实际人数 n，用 malloc 动态申请 int[n] 保存成绩，完成求平均与排序后释放内存；同时编写一个 swap 函数，通过指针参数真正交换两个成员的成绩。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>9.1 地址、指针变量与解引用</h3><p>每个变量在内存中有地址，&amp;x 取出地址，指针变量保存地址，*p 访问该地址上的值。int *p = &amp;score; 读作「p 指向 score」。</p><p>未初始化的指针是野指针，解引用它可能立即崩溃；暂时不指向任何对象时应置为 NULL。</p><div class="codecap">例 9-1　ptr.c：取地址与解引用</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 9 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块六 · 指针与复杂类型</span><h1>第 9 章　指针与动态内存</h1><p class="sub">模块六 · 指针与复杂类型 ｜ 建议 8 学时 ｜ 2 个实训任务</p><div class="kpis"><div class="kpi"><b>8</b><span>学时</span></div><div class="kpi"><b>2</b><span>实训任务</span></div><div class="kpi"><b>9</b><span>知识节</span></div><div class="kpi"><b>7</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>理解地址与指针变量、取地址 &amp; 与解引用 *</li><li>掌握指针与数组名的关系及指针算术</li><li>掌握 malloc/free 动态内存管理与常见内存错误</li><li>从内存视角解释 &amp;、* 与指针类型的关系</li><li>区分栈与堆、野指针与空指针、内存泄漏与越界访问</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>用指针参数为函数实现「修改实参」</li><li>用动态数组按实际人数保存成绩</li><li>排查空指针与野指针导致的崩溃</li><li>用指针参数实现真正的两数交换与多结果输出</li><li>用 malloc/realloc/free 构建可增长的动态成绩表并正确释放</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>malloc 后必判空、用完必 free、free 后不再用</li><li>不返回局部变量的地址</li><li>每次动态分配后检查返回值，每次 free 后及时置 NULL</li><li>用 Valgrind/AddressSanitizer 或逐行追踪验证内存安全</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团人数不固定，不能写死 50 个数组槽位。请在程序运行时读取实际人数 n，用 malloc 动态申请 int[n] 保存成绩，完成求平均与排序后释放内存；同时编写一个 swap 函数，通过指针参数真正交换两个成员的成绩。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">9 节分层精讲 · 9 个可运行示例 · 代码可一键复制</span></h2><div class="site-kp"><h3><span class="kn">9.1</span>地址、指针变量与解引用</h3><p>每个变量在内存中有地址，&amp;x 取出地址，指针变量保存地址，*p 访问该地址上的值。int *p = &amp;score; 读作「p 指向 score」。</p><p>未初始化的指针是野指针，解引用它可能立即崩溃；暂时不指向任何对象时应置为 NULL。</p><div class="codecap">例 9-1　ptr.c：取地址与解引用</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
     <span class="typ">int</span> score = <span class="num">88</span>;
@@ -17,7 +17,7 @@
     *p = <span class="num">95</span>;                 <span class="cmt">/* 通过指针修改原变量 */</span>
     <span class="fn">printf</span>(<span class="str">&quot;修改后 score=%d\n&quot;</span>, score);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>9.2 指针参数：让函数修改实参</h3><p>值传递无法修改普通实参，传入地址即可。函数形参写 int *a、int *b，调用时写 swap(&amp;x, &amp;y)，函数内用 *a 与 *b 交换内容。</p><div class="codecap">例 9-2　swap_ptr.c：真正交换两个整数</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">9.2</span>指针参数：让函数修改实参</h3><p>值传递无法修改普通实参，传入地址即可。函数形参写 int *a、int *b，调用时写 swap(&amp;x, &amp;y)，函数内用 *a 与 *b 交换内容。</p><div class="codecap">例 9-2　swap_ptr.c：真正交换两个整数</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 
 <span class="typ">void</span> <span class="fn">swap</span>(<span class="typ">int</span> *a, <span class="typ">int</span> *b) {
     <span class="typ">int</span> t = *a;
@@ -30,7 +30,7 @@
     <span class="fn">swap</span>(&amp;x, &amp;y);
     <span class="fn">printf</span>(<span class="str">&quot;x=%d, y=%d\n&quot;</span>, x, y);
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre><h3>9.3 指针与数组、动态内存</h3><p>数组名在多数表达式中退化为首元素地址，a[i] 等价于 *(a + i)。但数组名是地址常量，不能做 a++；指针变量可以自增。</p><p>malloc(n * sizeof(int)) 在堆区申请空间，返回 void* 需强制转换；申请失败返回 NULL，必须判空。使用完毕 free(p)，并把 p 置 NULL 防止悬空指针。</p><div class="codecap">例 9-3　dynamic.c：按实际人数动态存成绩</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">9.3</span>指针与数组、动态内存</h3><p>数组名在多数表达式中退化为首元素地址，a[i] 等价于 *(a + i)。但数组名是地址常量，不能做 a++；指针变量可以自增。</p><p>malloc(n * sizeof(int)) 在堆区申请空间，返回 void* 需强制转换；申请失败返回 NULL，必须判空。使用完毕 free(p)，并把 p 置 NULL 防止悬空指针。</p><div class="codecap">例 9-3　dynamic.c：按实际人数动态存成绩</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
 <span class="kw">#include</span> &lt;stdlib.h&gt;
 
 <span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
@@ -53,6 +53,176 @@
     <span class="fn">free</span>(scores);
     scores = NULL;
     <span class="kw">return</span> <span class="num">0</span>;
-}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 指针基础</b><span>&amp; 取地址 / * 解引用</span><span>NULL 与野指针</span><span>指针类型与步长</span></div><div class="grp"><b>第二组 · 指针与函数</b><span>地址参数修改实参</span><span>数组名退化为指针</span><span>const 指针保护</span></div><div class="grp"><b>第三组 · 堆内存</b><span>malloc / calloc / free</span><span>判空与释放后置 NULL</span><span>内存泄漏与越界</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 9-1　指针版成绩交换与排序</h4><ol><li>实现 void swap(int *a, int *b) 并验证调用后实参确实交换。</li><li>把冒泡排序改为指针下标写法 *(a + j) &gt; *(a + j + 1)。</li><li>故意把 swap(&amp;x, &amp;y) 写成 swap(x, y)，记录编译器警告并解释。</li></ol><div class="check">验收：☐ 实参交换成功 ☐ 能读懂 *(a+i) 与 a[i] 等价 ☐ 附漏写 &amp; 的警告记录</div></div><div class="site-task"><h4>任务 9-2　动态成员成绩表</h4><ol><li>运行时输入人数 n，用 malloc 申请 int[n] 保存成绩。</li><li>完成输入、求平均、找最高分，最后 free 并将指针置 NULL。</li><li>补充 n &lt;= 0 与 malloc 返回 NULL 的异常分支。</li></ol><div class="check">验收：☐ malloc 后判空 ☐ 每条成功路径都有 free ☐ free 后指针置 NULL</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">warning: assignment to &#x27;int *&#x27; from &#x27;int&#x27; makes pointer from integer without a cast</span><p><b>原因：</b>把整数值直接赋给指针，常见原因是漏写 &amp; 或把 int 与 int* 混用。</p><p><b>修复：</b>传入地址 &amp;x；若确实需要整数地址转换，须显式强转并确认语义正确。</p></div><div class="site-err"><span class="msg">segmentation fault (core dumped)</span><p><b>原因：</b>解引用 NULL 或野指针、越界访问动态数组、或 free 后继续访问。</p><p><b>修复：</b>malloc 后判空；严格用 0～n-1 下标；free 后立即 p = NULL；不返回局部变量地址。</p></div><div class="site-err"><span class="msg">warning: &#x27;p&#x27; is used uninitialized in this function</span><p><b>原因：</b>指针未赋初值就解引用。</p><p><b>修复：</b>声明时初始化 int *p = NULL;，真正指向有效地址后再使用。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>int a[5] = {1,2,3,4,5}; 中 *(a + 3) 的值是多少？为什么 a++ 不合法？</li><li>为什么函数不能 return 局部变量的地址？会引发什么问题？</li><li>写出 malloc 申请 n 个 double 并判空的完整代码片段。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：数组名和指针变量有哪些相同点与不同点？</code></li><li><code>问报错：程序偶发 segmentation fault，如何系统排查空指针与野指针？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">指针让 C 能直接操作地址，也把内存管理责任交给你。&amp;、*、malloc、free 四件事配合起来，才能写出既灵活又稳定的动态数据结构。</div></section></main><div class="site-pager"><div class="si"><a href="ch08.html">← 上一章：预处理命令与工程组织</a><span class="mid">第 9 / 12 章</span><a href="ch10.html">下一章：结构体、共用体与枚举 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
+}</code></pre></div><div class="site-kp"><h3><span class="kn">9.4</span>地址与指针变量：三个视角讲透指针</h3><p>内存视角：每个字节都有唯一编号（地址），变量占据若干连续字节，首字节编号就是变量地址。&amp;x 取得 x 的地址，*p 按 p 中保存的地址去访问那个内存单元，称为解引用。指针变量本身也是变量，它存的不是普通数值，而是「另一个对象的地址」。</p><p>类型视角：int *p 与 double *q 保存的都是地址，但类型决定了两件事——解引用时按几个字节解释（int 通常 4 字节、double 通常 8 字节），以及 p+1 跳过几个字节（步长分别为 sizeof(int)、sizeof(double)）。这就是「指针类型是地址的使用说明书」。</p><p>操作视角：int x = 10; int *p = &amp;x; 之后 *p 与 x 指向同一块内存，执行 *p = 20 会直接把 x 改为 20。声明指针时若暂时不指向有效对象，必须初始化为 NULL（#include &lt;stddef.h&gt; 或 stdio.h），绝不能留未初始化的野指针。</p><div class="codecap">例 9-4　pointer_basic.c：取地址、解引用与指针类型步长</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> x = <span class="num">10</span>;
+    <span class="typ">int</span> *p = &amp;x;          <span class="cmt">/* p 保存 x 的地址 */</span>
+    <span class="typ">double</span> d = <span class="num">3.5</span>;
+    <span class="typ">double</span> *q = &amp;d;
+
+    <span class="fn">printf</span>(<span class="str">&quot;x=%d, &amp;x=%p, p=%p, *p=%d\n&quot;</span>, x, (<span class="typ">void</span> *)&amp;x, (<span class="typ">void</span> *)p, *p);
+    *p = <span class="num">20</span>;              <span class="cmt">/* 通过指针修改 x */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;执行 *p=20 后，x=%d\n&quot;</span>, x);
+    <span class="fn">printf</span>(<span class="str">&quot;p+1 比 p 多 %zu 字节，q+1 比 q 多 %zu 字节\n&quot;</span>,
+           (size_t)((<span class="typ">char</span> *)(p + <span class="num">1</span>) - (<span class="typ">char</span> *)p),
+           (size_t)((<span class="typ">char</span> *)(q + <span class="num">1</span>) - (<span class="typ">char</span> *)q));
+    <span class="fn">printf</span>(<span class="str">&quot;空指针：%p\n&quot;</span>, (<span class="typ">void</span> *)NULL);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip warn"><b>野指针比空指针更危险</b><ul><li>空指针 NULL 明确表示「不指向任何对象」，解引用它会立即崩溃，容易定位。</li><li>野指针保存的是一个无效或已释放的地址，解引用可能悄悄改坏别的内存，也可能随机崩溃，危害更大。</li><li>杜绝野指针三原则：声明即初始化（NULL 或有效地址）；free 后立即置 NULL；不返回局部变量地址。</li></ul></div></div><div class="site-kp"><h3><span class="kn">9.5</span>指针与数组：数组名就是首元素地址</h3><p>数组名在绝大多数表达式中会自动转换为「指向第 0 个元素的指针」。若 int a[5] = {10,20,30,40,50}; int *p = a; 则 p 指向 a[0]，p + i 指向 a[i]，于是 p[i] 与 *(p + i) 完全等价，a[i] 与 *(a + i) 也完全等价。</p><p>但数组名与指针变量并非完全相同：数组名是地址常量，不能写 a++ 或 a = p；而指针是变量，可以 p++ 遍历数组。另外 sizeof(a) 得到整个数组字节数，sizeof(p) 只得到指针本身大小（64 位系统通常 8 字节）。数组作为函数参数后会退化为指针，函数内 sizeof 因此拿不到原数组长度，必须额外传长度参数。</p><p>用指针遍历数组时，务必清楚边界：允许指向「末尾元素之后一个位置」（如 p + 5 合法，可用于循环结束比较），但不允许解引用它，更不能越界读写。</p><div class="codecap">例 9-5　ptr_array.c：下标法、指针法与 sizeof 差异</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> a[<span class="num">5</span>] = {<span class="num">10</span>, <span class="num">20</span>, <span class="num">30</span>, <span class="num">40</span>, <span class="num">50</span>};
+    <span class="typ">int</span> *p = a;
+
+    <span class="fn">printf</span>(<span class="str">&quot;a[2]=%d, *(a+2)=%d, p[2]=%d, *(p+2)=%d\n&quot;</span>,
+           a[<span class="num">2</span>], *(a + <span class="num">2</span>), p[<span class="num">2</span>], *(p + <span class="num">2</span>));
+    <span class="fn">printf</span>(<span class="str">&quot;sizeof(a)=%zu, sizeof(p)=%zu\n&quot;</span>, <span class="kw">sizeof</span>(a), <span class="kw">sizeof</span>(p));
+    <span class="kw">for</span> (<span class="typ">int</span> *q = a; q &lt; a + <span class="num">5</span>; q++) {
+        <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, *q);
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+    <span class="cmt">/* a++ 非法（数组名是常量）；p++ 合法 */</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-tip key"><b>指针运算三条规定</b><ul><li>p + n 的地址增量是 n × sizeof(*p)，不是 n 字节。</li><li>两个同类型指针相减 p2 - p1 得到相隔的元素个数（ptrdiff_t），常用于求数组元素个数。</li><li>只能在同一数组范围内做指针加减与比较；不同数组的指针相减或比较是未定义行为。</li></ul></div></div><div class="site-kp"><h3><span class="kn">9.6</span>指针作函数参数：真正修改外部变量</h3><p>第 7 章的 swap 失败，是因为普通变量传的是副本。改为 void swap(int *pa, int *pb)，调用时传 &amp;x、&amp;y，函数内通过 *pa 与 *pb 交换的是调用者栈帧里的真实变量，因此交换生效。记住口诀：「要改谁，就传谁的地址」。</p><p>const 与指针结合有两种常见位置，含义截然不同：const int *p（或 int const *p）表示「不能通过 p 修改所指数据」，常用于只读遍历数组；int *const p 表示「p 本身不能再指向别处」，但所指数据可改。读声明时从右往左念最不容易混。</p><p>指针还让函数能「返回」多个结果：把需要写回的变量地址作为参数传入，函数内用 *out = 值; 写回。第 12 章的综合项目会大量使用输出参数与结构体返回值。</p><div class="codecap">例 9-6　ptr_param.c：真正交换 + 多结果输出 + const 只读保护</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">void</span> <span class="fn">swap</span>(<span class="typ">int</span> *pa, <span class="typ">int</span> *pb) {
+    <span class="typ">int</span> t = *pa;
+    *pa = *pb;
+    *pb = t;
+}
+<span class="typ">void</span> <span class="fn">min_max</span>(<span class="typ">const</span> <span class="typ">int</span> a[], <span class="typ">int</span> n, <span class="typ">int</span> *out_min, <span class="typ">int</span> *out_max) {
+    *out_min = *out_max = a[<span class="num">0</span>];
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">1</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (a[i] &lt; *out_min) *out_min = a[i];
+        <span class="kw">if</span> (a[i] &gt; *out_max) *out_max = a[i];
+    }
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> x = <span class="num">3</span>, y = <span class="num">8</span>;
+    <span class="fn">swap</span>(&amp;x, &amp;y);
+    <span class="fn">printf</span>(<span class="str">&quot;交换后：x=%d, y=%d\n&quot;</span>, x, y);
+
+    <span class="typ">int</span> a[<span class="num">4</span>] = {<span class="num">88</span>, <span class="num">92</span>, <span class="num">76</span>, <span class="num">85</span>}, lo, hi;
+    <span class="fn">min_max</span>(a, <span class="num">4</span>, &amp;lo, &amp;hi);
+    <span class="fn">printf</span>(<span class="str">&quot;最低 %d，最高 %d\n&quot;</span>, lo, hi);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div><div class="site-kp"><h3><span class="kn">9.7</span>动态内存：栈与堆、malloc/calloc/realloc/free</h3><p>此前数组大小都在编译期固定，而实际业务中「录入人数」往往运行时才知道。栈（stack）由编译器自动分配释放、容量较小、函数返回即失效；堆（heap）由程序员通过标准库手动申请释放、容量大得多、生命周期由自己控制。动态内存就在堆上。</p><p>malloc(size) 申请 size 字节的原始内存并返回 void *，内容未初始化；calloc(n, size) 申请 n 个 size 字节并全部清零；realloc(ptr, new_size) 调整已分配区域大小，可能移动内存并返回新地址；free(ptr) 归还内存。四者声明在 stdlib.h。</p><p>malloc 必须检查返回值是否为 NULL（内存不足时申请失败），使用 sizeof(*p) 计算元素大小以避免类型写错。free 之后原指针变成悬空指针，应立即置 NULL；对同一块内存 free 两次、或 free 非 malloc 返回的地址，都是未定义行为。</p><div class="codecap">例 9-7　dynamic_basic.c：动态申请、写入、扩容与释放</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> n = <span class="num">4</span>, i;
+    <span class="typ">int</span> *a = (<span class="typ">int</span> *)<span class="fn">malloc</span>(n * <span class="kw">sizeof</span>(*a));
+    <span class="kw">if</span> (a == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;内存分配失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; n; i++) a[i] = (i + <span class="num">1</span>) * <span class="num">10</span>;
+
+    <span class="cmt">/* 扩容到 6 个元素：先用临时指针接收，防止 realloc 失败丢失原地址 */</span>
+    <span class="typ">int</span> *tmp = (<span class="typ">int</span> *)<span class="fn">realloc</span>(a, <span class="num">6</span> * <span class="kw">sizeof</span>(*a));
+    <span class="kw">if</span> (tmp == NULL) {
+        <span class="fn">free</span>(a);
+        <span class="fn">printf</span>(<span class="str">&quot;扩容失败，已释放原内存。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    a = tmp;
+    a[<span class="num">4</span>] = <span class="num">50</span>; a[<span class="num">5</span>] = <span class="num">60</span>;
+    <span class="kw">for</span> (i = <span class="num">0</span>; i &lt; <span class="num">6</span>; i++) <span class="fn">printf</span>(<span class="str">&quot;%d &quot;</span>, a[i]);
+    <span class="fn">printf</span>(<span class="str">&quot;\n&quot;</span>);
+
+    <span class="fn">free</span>(a);
+    a = NULL;                 <span class="cmt">/* 防止悬空指针 */</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-cap">表 9-1　动态内存四函数对照</div><div class="site-table-wrap"><table class="site-tbl"><thead><tr><th>函数</th><th>作用</th><th>关键点</th></tr></thead><tbody><tr><td>malloc(n)</td><td>申请 n 字节，不初始化</td><td>必须检查 != NULL；内容为不确定值</td></tr><tr><td>calloc(n, s)</td><td>申请 n×s 字节并清零</td><td>适合计数、标志数组</td></tr><tr><td>realloc(p, n)</td><td>调整为 n 字节</td><td>可能返回新地址，需用临时指针接收</td></tr><tr><td>free(p)</td><td>释放 p 指向的堆块</td><td>只释放一次；之后把 p 置 NULL</td></tr></tbody></table></div><div class="site-tip warn"><b>动态内存四大事故</b><ul><li>内存泄漏：malloc 后忘记 free，程序长时间运行会耗尽内存。</li><li>丢失首地址：对 p++ 后再 free(p)，释放的不是起始地址；应另存备份指针。</li><li>重复释放：对同一地址 free 两次，会破坏堆管理结构。</li><li>越界访问：申请 4 个 int 却写到 a[4]，可能破坏堆元数据导致崩溃。</li></ul></div></div><div class="site-kp"><h3><span class="kn">9.8</span>动态数组实战：可增长的成绩表</h3><p>把动态内存与循环结合，就能实现「人数运行时输入」的成绩表：先读入 n，用 malloc 申请 n 个 double，逐个录入与统计，最后 free。相比固定 MAX_MEMBERS 的数组，它既不会浪费空间，也不会因人数超限而截断。</p><p>若需要在运行中追加成员，可封装「容量 capacity + 已用长度 count」两个量：当 count == capacity 时用 realloc 把容量翻倍，再写入新元素。这是动态数组（vector）的基本原理，后续 Java/Python 的列表扩容也是同一思想。</p><p>每次写动态代码都按「申请 → 判空 → 使用（不越界）→ 释放 → 置 NULL」五步核对，能挡住绝大多数内存错误。</p><div class="codecap">例 9-8　dynamic_scores.c：运行时确定人数的动态成绩表（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> n, pass = <span class="num">0</span>;
+    <span class="typ">double</span> *scores, sum = <span class="num">0.0</span>;
+
+    <span class="fn">printf</span>(<span class="str">&quot;成员人数：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt;= <span class="num">0</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    scores = (<span class="typ">double</span> *)<span class="fn">malloc</span>((size_t)n * <span class="kw">sizeof</span>(*scores));
+    <span class="kw">if</span> (scores == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;内存不足，分配失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="fn">printf</span>(<span class="str">&quot;第 %d 位成绩(0-100)：&quot;</span>, i + <span class="num">1</span>);
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%lf&quot;</span>, &amp;scores[i]) != <span class="num">1</span> ||
+            scores[i] &lt; <span class="num">0</span> || scores[i] &gt; <span class="num">100</span>) {
+            <span class="fn">free</span>(scores);
+            scores = NULL;
+            <span class="fn">printf</span>(<span class="str">&quot;输入无效，已终止。\n&quot;</span>);
+            <span class="kw">return</span> <span class="num">1</span>;
+        }
+        sum += scores[i];
+        <span class="kw">if</span> (scores[i] &gt;= <span class="num">60.0</span>) pass++;
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;平均 %.2f，及格 %d/%d 人，及格率 %.1f%%\n&quot;</span>,
+           sum / n, pass, n, (<span class="typ">double</span>)pass / n * <span class="num">100.0</span>);
+    <span class="fn">free</span>(scores);
+    scores = NULL;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><div class="site-faq"><b>初学者常见疑问</b><details><summary>malloc(0) 会返回 NULL 吗？</summary><div class="ans"><p>C 标准允许返回 NULL，也允许返回一个可供 free 的唯一非空指针，行为实现相关。不要依赖 malloc(0)，需要 0 个元素时直接不分配。</p></div></details><details><summary>free 之后内存里的数据还在吗？</summary><div class="ans"><p>free 只是把这块内存归还给分配器，内容可能暂时未被擦除，但它已不属于你的程序，再读取就是未定义行为（use-after-free）。free 后立刻置 NULL 是最有效的防护。</p></div></details><details><summary>为什么 malloc 前要写 (int *) 强转？</summary><div class="ans"><p>在 C 语言中 void * 可以隐式转换为任意对象指针，不需要强转；加上强转反而能掩盖「忘记 #include &lt;stdlib.h&gt;」的错误。课程写法保留强转便于初学识别类型，但需确保已包含 stdlib.h。</p></div></details></div></div><div class="site-kp"><h3><span class="kn">9.9</span>进阶速览：多级指针与函数指针（了解）</h3><p>指针本身也是变量，也有地址，因此可以有「指向指针的指针」：int **pp = &amp;p;，此时 *pp 等价于 p，**pp 等价于 x。它常用于「函数需要修改调用者手里的指针变量本身」，例如安全封装 realloc：void grow(int **p, int new_n) { *p = realloc(*p, ...); }。</p><p>函数指针保存的是函数入口地址，声明如 int (*fp)(int, int) = add;，之后 fp(3, 4) 与 add(3, 4) 效果相同。它是实现回调机制的基础（标准库 qsort 的比较函数参数就是函数指针），初学阶段只需认识形式，第 12 章实战时再按需深入。</p><p>掌握指针的关键不是背符号，而是每写一行都问自己三个问题：这个地址指向哪块内存？这块内存有多大、什么类型？它还有效吗（是否已释放）？养成这个习惯，就能把 C 最难的部分变成最可控的部分。</p><div class="codecap">例 9-9　func_ptr.c：函数指针与二级指针最小示例</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">add</span>(<span class="typ">int</span> a, <span class="typ">int</span> b) { <span class="kw">return</span> a + b; }
+<span class="typ">int</span> <span class="fn">sub</span>(<span class="typ">int</span> a, <span class="typ">int</span> b) { <span class="kw">return</span> a - b; }
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> (*op)(<span class="typ">int</span>, <span class="typ">int</span>) = add;      <span class="cmt">/* 函数指针指向 add */</span>
+    <span class="fn">printf</span>(<span class="str">&quot;add(7,3)=%d\n&quot;</span>, <span class="fn">op</span>(<span class="num">7</span>, <span class="num">3</span>));
+    op = sub;
+    <span class="fn">printf</span>(<span class="str">&quot;sub(7,3)=%d\n&quot;</span>, <span class="fn">op</span>(<span class="num">7</span>, <span class="num">3</span>));
+
+    <span class="typ">int</span> x = <span class="num">42</span>;
+    <span class="typ">int</span> *p = &amp;x;
+    <span class="typ">int</span> **pp = &amp;p;
+    <span class="fn">printf</span>(<span class="str">&quot;**pp=%d\n&quot;</span>, **pp);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 指针基础</b><span>&amp; 取地址 / * 解引用</span><span>NULL 与野指针</span><span>指针类型与步长</span></div><div class="grp"><b>第二组 · 指针与函数</b><span>地址参数修改实参</span><span>数组名退化为指针</span><span>const 指针保护</span></div><div class="grp"><b>第三组 · 堆内存</b><span>malloc / calloc / free</span><span>判空与释放后置 NULL</span><span>内存泄漏与越界</span></div><div class="grp"><b>第四组 · 指针基础</b><span>&amp; 取地址 / * 解引用</span><span>指针类型决定步长</span><span>空指针 NULL</span><span>野指针与未初始化</span></div><div class="grp"><b>第五组 · 指针与数组</b><span>数组名即首地址</span><span>p[i] ≡ *(p+i)</span><span>指针加减运算</span><span>数组名不可 ++</span></div><div class="grp"><b>第六组 · 指针参数</b><span>传地址修改实参</span><span>const int *p</span><span>int *const p</span><span>输出参数</span></div><div class="grp"><b>第七组 · 动态内存</b><span>栈 vs 堆</span><span>malloc / calloc</span><span>realloc / free</span><span>内存泄漏与重复释放</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">2 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 9-1　指针版成绩交换与排序</h4><ol><li>实现 void swap(int *a, int *b) 并验证调用后实参确实交换。</li><li>把冒泡排序改为指针下标写法 *(a + j) &gt; *(a + j + 1)。</li><li>故意把 swap(&amp;x, &amp;y) 写成 swap(x, y)，记录编译器警告并解释。</li></ol><div class="check">验收：☐ 实参交换成功 ☐ 能读懂 *(a+i) 与 a[i] 等价 ☐ 附漏写 &amp; 的警告记录</div></div><div class="site-task"><h4>任务 9-2　动态成员成绩表</h4><ol><li>运行时输入人数 n，用 malloc 申请 int[n] 保存成绩。</li><li>完成输入、求平均、找最高分，最后 free 并将指针置 NULL。</li><li>补充 n &lt;= 0 与 malloc 返回 NULL 的异常分支。</li></ol><div class="check">验收：☐ malloc 后判空 ☐ 每条成功路径都有 free ☐ free 后指针置 NULL</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">7 条真实诊断</span></h2><div class="site-err"><span class="msg">warning: assignment to &#x27;int *&#x27; from &#x27;int&#x27; makes pointer from integer without a cast</span><p><b>原因：</b>把整数值直接赋给指针，常见原因是漏写 &amp; 或把 int 与 int* 混用。</p><p><b>修复：</b>传入地址 &amp;x；若确实需要整数地址转换，须显式强转并确认语义正确。</p></div><div class="site-err"><span class="msg">segmentation fault (core dumped)</span><p><b>原因：</b>解引用 NULL 或野指针、越界访问动态数组、或 free 后继续访问。</p><p><b>修复：</b>malloc 后判空；严格用 0～n-1 下标；free 后立即 p = NULL；不返回局部变量地址。</p></div><div class="site-err"><span class="msg">warning: &#x27;p&#x27; is used uninitialized in this function</span><p><b>原因：</b>指针未赋初值就解引用。</p><p><b>修复：</b>声明时初始化 int *p = NULL;，真正指向有效地址后再使用。</p></div><div class="site-err"><span class="msg">warning: assignment to &#x27;int *&#x27; from &#x27;int&#x27; makes pointer from integer without a cast</span><p><b>原因：</b>把数值直接赋给指针，或声明指针时漏写星号（如 int p; p = &amp;x;）。</p><p><b>修复：</b>声明写 int *p = &amp;x;；指针只能接收地址或 NULL，不能接收普通整数。</p></div><div class="site-err"><span class="msg">Segmentation fault / 程序停止工作（访问非法地址）</span><p><b>原因：</b>解引用未初始化指针、空指针、已 free 的指针或越界地址。</p><p><b>修复：</b>声明即初始化为 NULL；解引用前确认非 NULL；free 后立刻置 NULL；核对下标范围。</p></div><div class="site-err"><span class="msg">free(): double free detected in tcache 2 / invalid pointer</span><p><b>原因：</b>重复释放同一地址，或释放的不是 malloc/calloc/realloc 返回的首地址。</p><p><b>修复：</b>每块内存只 free 一次，free 后立即置 NULL；不要对 p++ 后的指针调用 free。</p></div><div class="site-err"><span class="msg">realloc 后原数据丢失或程序崩溃</span><p><b>原因：</b>写成 a = realloc(a, new_size);，当 realloc 失败返回 NULL 时原地址被覆盖，造成内存泄漏且后续解引用 NULL。</p><p><b>修复：</b>先用临时指针接收：int *tmp = realloc(a, new_size); if (tmp != NULL) a = tmp; else { free(a); ... }。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><div class="site-ex-group"><h4>A. 基础巩固</h4><ol><li>int a[5] = {1,2,3,4,5}; 中 *(a + 3) 的值是多少？为什么 a++ 不合法？</li><li>为什么函数不能 return 局部变量的地址？会引发什么问题？</li><li>写出 malloc 申请 n 个 double 并判空的完整代码片段。</li></ol></div><div class="site-ex-group"><h4>B. 概念辨析（先判断，再上机验证）</h4><ol><li>int *p; 与 *p = 5; 分别有什么问题？为什么必须先让 p 指向有效内存？</li><li>int *p 与 double *q 都保存地址，它们的 p+1 步长为什么不同？</li><li>const int *p 与 int *const p 的含义有何区别？</li><li>malloc、calloc、realloc、free 各做什么？为什么 realloc 不能直接用原指针接收返回值？</li></ol></div><div class="site-ex-group"><h4>C. 代码阅读（写出运行结果并解释）</h4><ol><li>int a[3] = {1,2,3}; int *p = a; 求 *(p+2)、p[1]、*p++ 的值（先说明 *p++ 的运算顺序）。</li><li>int x=10, y=20; int *p=&amp;x, *q=&amp;y; *p=*q; 执行后 x 与 y 分别是多少？</li><li>下列代码错在哪里：int *p = malloc(sizeof(int)); p = 100; free(p);</li></ol></div><div class="site-ex-group"><h4>D. 编程实战（附参考代码）</h4><ol><li>编写程序 swap_ptr.c：用指针参数实现两个 double 的交换，在 main 中读入两个数，输出交换前后的值。<div class="hint">思路提示：void swap(double *a, double *b)，调用 swap(&amp;x, &amp;y)。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　swap_ptr.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">void</span> <span class="fn">swap</span>(<span class="typ">double</span> *a, <span class="typ">double</span> *b) {
+    <span class="typ">double</span> t = *a;
+    *a = *b;
+    *b = t;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">double</span> x, y;
+    <span class="fn">printf</span>(<span class="str">&quot;输入两个数：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%lf %lf&quot;</span>, &amp;x, &amp;y) != <span class="num">2</span>) <span class="kw">return</span> <span class="num">1</span>;
+    <span class="fn">printf</span>(<span class="str">&quot;交换前：%.2f, %.2f\n&quot;</span>, x, y);
+    <span class="fn">swap</span>(&amp;x, &amp;y);
+    <span class="fn">printf</span>(<span class="str">&quot;交换后：%.2f, %.2f\n&quot;</span>, x, y);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li><li>编写程序 dyn_max.c：运行时输入 n（1～100），动态分配 n 个 int，读入后求最大值并释放内存；分配失败或输入非法时安全退出。<div class="hint">思路提示：int *a = malloc(n * sizeof(*a)); 检查 NULL；用 a[0] 初始化 max；结束 free(a); a = NULL;。</div><details class="site-ref"><summary>参考代码（先独立完成后再展开）</summary><div class="ref-body"><div class="codecap">参考代码　dyn_max.c（C11）</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+<span class="kw">#include</span> &lt;stdlib.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> n, max;
+    <span class="fn">printf</span>(<span class="str">&quot;元素个数(1-100)：&quot;</span>);
+    <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;n) != <span class="num">1</span> || n &lt; <span class="num">1</span> || n &gt; <span class="num">100</span>) <span class="kw">return</span> <span class="num">1</span>;
+
+    <span class="typ">int</span> *a = (<span class="typ">int</span> *)<span class="fn">malloc</span>((size_t)n * <span class="kw">sizeof</span>(*a));
+    <span class="kw">if</span> (a == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;内存分配失败。\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (<span class="fn">scanf</span>(<span class="str">&quot;%d&quot;</span>, &amp;a[i]) != <span class="num">1</span>) {
+            <span class="fn">free</span>(a);
+            <span class="kw">return</span> <span class="num">1</span>;
+        }
+        <span class="kw">if</span> (i == <span class="num">0</span> || a[i] &gt; max) max = a[i];
+    }
+    <span class="fn">printf</span>(<span class="str">&quot;最大值：%d\n&quot;</span>, max);
+    <span class="fn">free</span>(a);
+    a = NULL;
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></div></details></li></ol></div><h3 style="margin-top:20px;">AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：数组名和指针变量有哪些相同点与不同点？</code></li><li><code>问报错：程序偶发 segmentation fault，如何系统排查空指针与野指针？</code></li><li><code>问内存：用「内存视角-类型视角-操作视角」解释 int **pp = &amp;p;，并画文字示意图。</code></li><li><code>问排错：我的程序偶发 Segmentation fault，帮我按野指针、空指针、越界、重复释放四类排查。</code></li><li><code>问审查：检查这段 malloc/realloc/free 代码是否有内存泄漏或 realloc 失败丢地址的风险。</code></li><li><code>问辨析：const int *p、int const *p、int *const p 三者分别限制什么？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">指针让 C 能直接操作地址，也把内存管理责任交给你。&amp;、*、malloc、free 四件事配合起来，才能写出既灵活又稳定的动态数据结构。<ul class="site-summary-list"><li>指针保存地址，其类型决定解引用的字节数与加减步长；声明即初始化，解引用前确保有效。</li><li>数组名是首元素地址常量，p[i] 等价于 *(p+i)；数组作参数退化为指针，须另传长度。</li><li>要修改外部普通变量必须传其地址；const 修饰目标与修饰指针变量含义不同。</li><li>堆内存用 malloc/calloc/realloc/free 管理，遵循「申请→判空→不越界→释放→置 NULL」五步。</li></ul><div class="site-next">下一章衔接：第 10 章把多个字段打包为一个整体：结构体、共用体、枚举与 typedef。</div></div></section></main><div class="site-pager"><div class="si"><a href="ch08.html">← 上一章：预处理命令与工程组织</a><span class="mid">第 9 / 12 章</span><a href="ch10.html">下一章：结构体、共用体与枚举 →</a></div></div><footer class="site-footer"><div class="si"><p><b>《C程序设计》课程教学网站</b>　·　高职计算机类专业 · 零基础适用 · 72 学时 · 8 个教学模块 · 12 章 · 26 个实训任务 · 8 段式统一体例</p><p>技术底座：Dev-C++ / VS Code + MinGW-w64（GCC 13.x）· C11 标准 · GDB 断点调试　｜　贯穿项目：青蓝社团成绩与活动管理平台（控制台版）</p><p>双 AI 教学：Qoder CN（编码辅助）＋ DeepSeek（智能答疑）　｜　教学流程：学习目标 / 需求工单 / 知识储备 / 知识地图 / 实训任务与验收 / 高频报错与调试 / 习题与 AI 助学 / 本章小结</p><p><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a></p><p class="fl">南京信息职业技术学院 <b>李维勇</b> 版权所有　邮箱：liwy@njcit.cn　2026年12月。　·　材料含 AIGC 生成内容，仅用于教学。　·　全站零动画、零第三方库，建议浏览器：Chrome / Edge / Safari 最新版。</p></div></footer>
 </body>
 </html>

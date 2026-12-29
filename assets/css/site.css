@@ -233,6 +233,73 @@ pre.code.site-code .val{color:#0f9d58;font-weight:600;}
 .site-summary{background:#f0fdf4;border:1px solid #ccebd7;border-radius:9px;padding:12px 15px;
   font-size:13px;color:#14532d;line-height:1.85;}
 
+/* ---------------------------------------------------------------- 扩充教材组件
+   面向零基础学习者的分层讲解：知识节卡片、对照表、易错提示、FAQ、分级习题与参考代码。
+   全部零动画、零第三方库，打印时自动展开并去交互。 */
+.site-kp{border:1px solid var(--st-line);border-radius:10px;background:#fdfefe;
+  padding:16px 18px;margin:14px 0 0;}
+.site-kp > h3{margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--st-line-2);
+  font-size:15.5px;color:var(--st-head);}
+.site-kp > h3 .kn{display:inline-block;background:var(--st-accent-bg);color:var(--st-accent);
+  border-radius:5px;padding:1px 7px;font-size:12px;margin-right:8px;vertical-align:1px;font-weight:600;}
+.site-kp p{margin:0 0 10px;font-size:13.5px;line-height:1.9;color:var(--st-text);}
+.site-kp p:last-child{margin-bottom:0;}
+.site-kp strong,.site-kp b{color:var(--st-head);}
+.site-kp .codes{display:grid;grid-template-columns:1fr;gap:0;}
+.site-kp pre.code{margin:8px 0 14px;}
+.site-cap{font-size:12px;font-weight:600;color:var(--st-text-2);margin:12px 0 6px;
+  padding-left:9px;border-left:3px solid #94a3b8;}
+.site-table-wrap{overflow-x:auto;margin:10px 0 14px;border:1px solid var(--st-line);border-radius:8px;}
+.site-table-wrap table.site-tbl{border:0;border-radius:8px;}
+.site-table-wrap table.site-tbl th,.site-table-wrap table.site-tbl td{border-color:var(--st-line-2);}
+.site-table-wrap table.site-tbl td code{background:#f2f5f9;border:1px solid var(--st-line-2);
+  border-radius:4px;padding:1px 5px;font-family:var(--st-mono);font-size:12px;color:#2b3a4b;}
+
+.site-tip{border-radius:8px;padding:11px 14px;margin:12px 0;font-size:13px;line-height:1.85;}
+.site-tip b{display:block;font-size:13px;margin-bottom:4px;}
+.site-tip ul,.site-tip ol{margin:0;padding-left:19px;font-size:12.8px;line-height:1.85;}
+.site-tip.key{background:#eff6ff;border:1px solid #d9e4fb;border-left:4px solid #1d4ed8;color:#1e3a5f;}
+.site-tip.key b{color:#1d4ed8;}
+.site-tip.warn{background:#fff7ed;border:1px solid #f6dfc1;border-left:4px solid #d97706;color:#7c2d12;}
+.site-tip.warn b{color:#b45309;}
+.site-tip.note{background:#f8fafc;border:1px solid var(--st-line);border-left:4px solid #64748b;color:#334155;}
+.site-tip.note b{color:#334155;}
+
+.site-faq{margin:12px 0 2px;}
+.site-faq > b{display:block;font-size:12.5px;color:var(--st-text-2);margin-bottom:6px;}
+.site-faq details{border:1px solid var(--st-line);border-radius:8px;background:#f8fafc;margin:6px 0;}
+.site-faq summary{cursor:pointer;padding:8px 12px;font-size:13px;font-weight:600;color:var(--st-head);
+  list-style:none;position:relative;padding-right:30px;}
+.site-faq summary::-webkit-details-marker{display:none;}
+.site-faq summary::after{content:"＋";position:absolute;right:11px;top:7px;color:var(--st-accent);font-weight:600;}
+.site-faq details[open] summary::after{content:"－";}
+.site-faq .ans{padding:0 12px 10px;font-size:12.8px;color:var(--st-text-2);line-height:1.85;}
+
+.site-ex-group{margin:14px 0 0;}
+.site-ex-group h4{margin:0 0 8px;font-size:14px;color:var(--st-head);
+  padding-left:9px;border-left:3px solid var(--st-accent);}
+.site-ex-group ol{padding-left:22px;}
+.site-ex-group li{margin:6px 0;}
+.site-ex-group .hint{font-size:12.5px;color:var(--st-text-3);}
+.site-ref{border:1px solid var(--st-line);border-radius:8px;background:#f8fafc;margin:8px 0 12px;}
+.site-ref > summary{cursor:pointer;padding:8px 12px;font-size:12.8px;font-weight:600;color:var(--st-accent);
+  list-style:none;position:relative;padding-right:30px;}
+.site-ref > summary::-webkit-details-marker{display:none;}
+.site-ref > summary::after{content:"展开参考代码 ▾";position:absolute;right:11px;top:8px;
+  font-size:11.5px;font-weight:400;color:var(--st-text-3);}
+.site-ref[open] > summary::after{content:"收起参考代码 ▴";}
+.site-ref .ref-body{padding:0 12px 12px;}
+.site-ref .ref-body pre.code{margin:6px 0 0;}
+.site-summary-list{margin:10px 0 0;padding-left:20px;font-size:13px;line-height:1.9;}
+.site-next{margin-top:10px;padding-top:9px;border-top:1px solid #ccebd7;font-size:12.5px;color:#166534;}
+
+@media print{
+  .site-faq details,.site-ref{display:block !important;}
+  .site-faq details:not([open]) .ans,.site-ref:not([open]) .ref-body{display:block !important;}
+  .site-faq summary::after,.site-ref > summary::after{display:none;}
+  .site-kp,.site-table-wrap,.site-tip,.site-faq,.site-ex-group{break-inside:avoid;}
+}
+
 /* ---------------------------------------------------------------- 打印 */
 @media print{
   .site-header,.site-crumb,.site-pager,.site-footer,.code-copy,.site-toolbar{display:none !important;}
