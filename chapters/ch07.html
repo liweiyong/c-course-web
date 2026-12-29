@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 7 章 函数与模块化程序设计 ·《C程序设计》</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 7 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块五 · 函数与模块化</span><h1>第 7 章　函数与模块化程序设计</h1><p class="sub">模块五 · 函数与模块化 ｜ 建议 8 学时 ｜ 6 个实训任务</p><div class="kpis"><div class="kpi"><b>8</b><span>学时</span></div><div class="kpi"><b>6</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握函数定义、声明（原型）与调用三者的关系</li><li>理解形参与实参、值传递的含义</li><li>掌握局部变量、全局变量与 static 存储类别的作用域</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>把成绩统计拆分为录入、求平均、排序、输出四个函数</li><li>编写带返回值与无返回值两类函数</li><li>用函数原型解决跨文件与先后调用问题</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>遵循单一职责，一个函数只做一件事</li><li>函数命名动宾结构，参数不超过 4 个</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团成绩平台进入模块化改造：把原来挤在 main 里的录入、求平均、找最高分、输出报表拆成独立函数，由 main 充当调度员。要求每个函数有清晰的参数表与返回值，并补充函数原型，便于第 12 章综合实战复用。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>7.1 函数定义、原型与调用</h3><p>函数定义给出完整实现；函数原型（声明）只写返回类型、函数名与形参类型，以分号结尾。调用在前、定义在后时必须先写原型，否则 GCC 会给出隐式声明警告甚至错误。</p><p>main 应当短小清晰，只负责流程调度；业务逻辑放到独立函数，便于单独测试与复用。</p><div class="codecap">例 7-1　func.c：成绩统计函数拆分</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">double</span> <span class="fn">average</span>(<span class="typ">const</span> <span class="typ">int</span> a[], <span class="typ">int</span> n);
+<span class="typ">int</span> <span class="fn">maximum</span>(<span class="typ">const</span> <span class="typ">int</span> a[], <span class="typ">int</span> n);
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> s[<span class="num">5</span>] = {<span class="num">78</span>, <span class="num">92</span>, <span class="num">65</span>, <span class="num">88</span>, <span class="num">71</span>};
+    <span class="fn">printf</span>(<span class="str">&quot;平均分=%.2f，最高分=%d\n&quot;</span>, <span class="fn">average</span>(s, <span class="num">5</span>), <span class="fn">maximum</span>(s, <span class="num">5</span>));
+    <span class="kw">return</span> <span class="num">0</span>;
+}
+
+<span class="typ">double</span> <span class="fn">average</span>(<span class="typ">const</span> <span class="typ">int</span> a[], <span class="typ">int</span> n) {
+    <span class="typ">int</span> sum = <span class="num">0</span>;
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; n; i++) { sum += a[i]; }
+    <span class="kw">return</span> (<span class="typ">double</span>)sum / n;
+}
+
+<span class="typ">int</span> <span class="fn">maximum</span>(<span class="typ">const</span> <span class="typ">int</span> a[], <span class="typ">int</span> n) {
+    <span class="typ">int</span> max = a[<span class="num">0</span>];
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">1</span>; i &lt; n; i++) {
+        <span class="kw">if</span> (a[i] &gt; max) { max = a[i]; }
+    }
+    <span class="kw">return</span> max;
+}</code></pre><h3>7.2 形参与实参：值传递</h3><p>C 的参数传递默认是值传递：调用函数时把实参的值复制一份给形参，函数内修改形参不会影响调用处的实参。数组名作参数时传递的是首地址，因此函数内可以通过下标修改原数组元素。</p><p>若希望函数修改某个普通变量，需要传入它的地址（在第 9 章指针中展开）。</p><div class="codecap">例 7-2　swap.c：值传递对照实验</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">void</span> <span class="fn">try_change</span>(<span class="typ">int</span> x) {
+    x = <span class="num">999</span>;
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="typ">int</span> score = <span class="num">60</span>;
+    <span class="fn">try_change</span>(score);
+    <span class="fn">printf</span>(<span class="str">&quot;调用后 score = %d\n&quot;</span>, score);   <span class="cmt">/* 仍为 60 */</span>
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><h3>7.3 作用域、生命周期与 static</h3><p>局部变量默认 auto，进入代码块创建、离开代码块销毁，未初始化时值不确定。全局变量定义在所有函数之外，默认初始化为 0，整个程序运行期间存在。</p><p>static 修饰局部变量可保留上次调用后的值；修饰全局变量与函数则限制其链接范围仅在本文件内，避免多文件同名冲突。</p><div class="codecap">例 7-3　counter.c：static 局部计数器</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">void</span> <span class="fn">visit</span>(<span class="typ">void</span>) {
+    <span class="typ">static</span> <span class="typ">int</span> count = <span class="num">0</span>;   <span class="cmt">/* 只初始化一次，值跨调用保留 */</span>
+    count++;
+    <span class="fn">printf</span>(<span class="str">&quot;累计访问次数：%d\n&quot;</span>, count);
+}
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    <span class="fn">visit</span>(); <span class="fn">visit</span>(); <span class="fn">visit</span>();
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 函数结构</b><span>返回类型 / 函数名 / 形参表</span><span>原型声明与定义顺序</span><span>return 与 void</span></div><div class="grp"><b>第二组 · 参数传递</b><span>值传递复制副本</span><span>数组名传递首地址</span><span>const 保护只读数组</span></div><div class="grp"><b>第三组 · 作用域</b><span>局部变量与全局</span><span>static 保留状态</span><span>单一职责与命名</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">6 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 7-1　任务 7-1　成绩模块四件套</h4><ol><li>把第 6 章的成绩程序拆成 input_scores、print_report、get_average、get_max 四个函数。</li><li>在 main 之上写齐函数原型，用 const int a[] 保护只读数组参数。</li><li>逐个函数测试：空数组之外的最小规模 1 个元素是否正常。</li></ol><div class="check">验收：☐ main 不超过 20 行 ☐ 原型齐全零警告 ☐ 单元素边界测试通过</div></div><div class="site-task"><h4>任务 7-2　任务 7-2　值传递与地址传递对比</h4><ol><li>运行 try_change(int x)，记录实参是否改变。</li><li>把参数改为数组形式 void bump(int a[], int n)，在函数中把每个元素 +1，观察主函数数组变化。</li><li>用一句话写出两种传递的本质区别。</li></ol><div class="check">验收：☐ 能解释副本与地址的区别 ☐ 实验记录完整 ☐ 代码加注释说明</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">warning: implicit declaration of function &#x27;average&#x27; / error: conflicting types for &#x27;average&#x27;</span><p><b>原因：</b>调用位置在函数定义之前且未写原型，或原型的参数类型与定义不一致。</p><p><b>修复：</b>在 main 之前补上完整函数原型，并保证原型与定义的返回类型、参数个数与类型完全一致。</p></div><div class="site-err"><span class="msg">undefined reference to `calc_average&#x27;</span><p><b>原因：</b>只写了函数原型或调用，忘了写函数体；或多文件编译时漏链接了实现文件。</p><p><b>修复：</b>补上函数定义；多文件场景在 gcc 命令中列出全部 .c 源文件。</p></div><div class="site-err"><span class="msg">程序输出 -858993460 等随机值</span><p><b>原因：</b>函数内局部变量 sum、count 未初始化就直接累加。</p><p><b>修复：</b>声明时赋初值：int sum = 0;；static 变量只初始化一次，仍需显式给初值。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>函数原型与函数定义有什么区别？为什么推荐把原型集中写在 main 之前？</li><li>值传递时函数内修改形参，实参会不会变？数组作参数时呢？</li><li>写一个函数 int count_pass(const int a[], int n) 统计及格人数，并给出调用示例。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问概念：const int a[] 作为形参有什么作用？</code></li><li><code>问报错：GCC 提示 implicit declaration of function，应该怎么补？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">函数是控制复杂度的核心工具。把大程序拆成职责单一的小函数，先写原型再写调用，用 const 明确只读参数，程序就从「一整坨」变成可测试、可复用的模块。</div></section></main><div class="site-pager"><div class="si"><a href="ch06.html">← 上一章：数组与字符串</a><span class="mid">第 7 / 12 章</span><a href="ch08.html">下一章：预处理命令与工程组织 →</a></div></div><div class="site-footer"><div class="si"><b>C程序设计</b> 课程教学网站 · 8 模块 / 12 章 / 72 学时 / 26 个实训任务<br>贯穿项目：青蓝社团成绩与活动管理平台（控制台版） · 环境：Dev-C++ / VS Code + MinGW-w64（GCC）<br><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a><div class="fl">© 2026 李维勇（liwy@njcit.cn）版权所有 · 全站零动画、零第三方库，可离线打开</div></div></div>
+</body>
+</html>

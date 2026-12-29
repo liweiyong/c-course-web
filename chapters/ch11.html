@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 11 章 文件操作与程序调试 ·《C程序设计》</title>
+<link rel="stylesheet" href="../assets/css/site.css">
+<script src="../assets/js/site.js" defer></script>
+</head>
+<body>
+<div class="site-header"><div class="si"><a class="site-brand" href="../index.html"><span class="site-brand-mark">C</span><span class="site-brand-txt"><b>C程序设计</b><i>高职 · 零基础 · 项目任务驱动 · 72 学时</i></span></a><nav class="site-nav"><a href="../index.html">首页</a><a href="../chapters.html" class="on">课程目录</a><a href="../resources.html">配套资源</a><a href="../companion/learn-outline.html">学习提纲</a><a href="../companion/tasks.html">学习任务卡</a><a href="../companion/appendix.html">附件册</a></nav></div></div><div class="site-crumb"><div class="si"><a href="../index.html">首页</a><span class="sep">›</span><a href="../chapters.html">课程目录</a><span class="sep">›</span><b>第 11 章</b></div></div><main class="site-wrap"><div class="site-hero"><span class="badge">8 段式统一体例 ｜ 模块七 · 文件与程序调试</span><h1>第 11 章　文件操作与程序调试</h1><p class="sub">模块七 · 文件与程序调试 ｜ 建议 4 学时 ｜ 4 个实训任务</p><div class="kpis"><div class="kpi"><b>4</b><span>学时</span></div><div class="kpi"><b>4</b><span>实训任务</span></div><div class="kpi"><b>3</b><span>知识节</span></div><div class="kpi"><b>3</b><span>真实报错</span></div></div></div><section class="site-sec" id="s1"><h2><span class="no">1</span>学习目标<span class="meta">知识 · 能力 · 素养</span></h2><div class="site-goals"><div class="site-goal"><b>知识目标</b><ul><li>掌握 FILE 指针与 fopen 打开模式（r/w/a、文本/二进制）</li><li>掌握 fprintf/fscanf 与 fclose 的基本用法</li><li>了解断点调试与单步执行的排错流程</li></ul></div><div class="site-goal"><b>能力目标</b><ul><li>把成员成绩保存到文本文件并从文件重新读入</li><li>对文件打开失败做容错处理</li><li>用断点与监视窗口定位循环与指针错误</li></ul></div><div class="site-goal"><b>素养目标</b><ul><li>打开文件必判空、结束必关闭</li><li>调试先复现、再缩小范围，不盲目改代码</li></ul></div></div></section><section class="site-sec" id="s2"><h2><span class="no">2</span>需求工单<span class="meta">贯穿项目驱动</span></h2><div class="site-ticket">社团成绩不能每次运行都重新录入。请把 Member 成绩表写入 members.txt，程序启动时自动读取，退出时保存更新；若文件不存在则创建空表。同时用断点调试跟踪一次排序过程，记录变量变化。</div></section><section class="site-sec" id="s3"><h2><span class="no">3</span>知识储备<span class="meta">3 节 · 代码可一键复制</span></h2><h3>11.1 FILE 指针与打开模式</h3><p>fopen(&quot;members.txt&quot;, &quot;r&quot;) 以只读打开；&quot;w&quot; 写模式会清空原文件；&quot;a&quot; 追加写；加 b 表示二进制模式（如 &quot;rb&quot;、&quot;wb&quot;）。</p><p>fopen 失败返回 NULL（常见于路径不存在、权限不足或文件被占用），必须判空后再读写。</p><div class="codecap">例 11-1　file_write.c：写入成绩文件</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="kw">typedef</span> <span class="typ">struct</span> {
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">int</span> score;
+} Member;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    Member a[<span class="num">3</span>] = {{<span class="str">&quot;李小明&quot;</span>, <span class="num">88</span>}, {<span class="str">&quot;张雨桐&quot;</span>, <span class="num">92</span>}, {<span class="str">&quot;王晨&quot;</span>, <span class="num">71</span>}};
+    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;members.txt&quot;</span>, <span class="str">&quot;w&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;文件打开失败\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">1</span>;
+    }
+    <span class="kw">for</span> (<span class="typ">int</span> i = <span class="num">0</span>; i &lt; <span class="num">3</span>; i++) {
+        <span class="fn">fprintf</span>(fp, <span class="str">&quot;%s %d\n&quot;</span>, a[i].name, a[i].score);
+    }
+    <span class="fn">fclose</span>(fp);
+    <span class="fn">printf</span>(<span class="str">&quot;已保存 3 条记录\n&quot;</span>);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><h3>11.2 从文件读取与 EOF 循环</h3><p>用 fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) 逐条读取，返回值为成功匹配的项数；读到文件末尾返回 EOF。循环条件应写成 == 2，避免最后一行被重复处理。</p><div class="codecap">例 11-2　file_read.c：读取并统计</div><pre class="code"><code><span class="kw">#include</span> &lt;stdio.h&gt;
+
+<span class="typ">int</span> <span class="fn">main</span>(<span class="typ">void</span>) {
+    FILE *fp = <span class="fn">fopen</span>(<span class="str">&quot;members.txt&quot;</span>, <span class="str">&quot;r&quot;</span>);
+    <span class="kw">if</span> (fp == NULL) {
+        <span class="fn">printf</span>(<span class="str">&quot;未找到数据文件，将使用空表\n&quot;</span>);
+        <span class="kw">return</span> <span class="num">0</span>;
+    }
+    <span class="typ">char</span> name[<span class="num">20</span>];
+    <span class="typ">int</span> score, count = <span class="num">0</span>, sum = <span class="num">0</span>;
+    <span class="kw">while</span> (<span class="fn">fscanf</span>(fp, <span class="str">&quot;%19s %d&quot;</span>, name, &amp;score) == <span class="num">2</span>) {
+        <span class="fn">printf</span>(<span class="str">&quot;%-12s %d\n&quot;</span>, name, score);
+        sum += score;
+        count++;
+    }
+    <span class="kw">if</span> (count &gt; <span class="num">0</span>) { <span class="fn">printf</span>(<span class="str">&quot;平均分=%.2f\n&quot;</span>, (<span class="typ">double</span>)sum / count); }
+    <span class="fn">fclose</span>(fp);
+    <span class="kw">return</span> <span class="num">0</span>;
+}</code></pre><h3>11.3 断点调试四步法</h3><p>① 在疑似出错的循环或函数入口设断点；② 运行到断点，查看局部变量监视值；③ 单步执行，核对每一步变量是否按预期变化；④ 找到第一个「预期与实际不一致」的位置，再定位根因。</p><p>配合 gcc -g -Wall 编译可在 GDB 中查看行号与变量；IDE 的断点调试操作同理。</p></section><section class="site-sec" id="s4"><h2><span class="no">4</span>本章知识地图<span class="meta">速查与复盘</span></h2><div class="site-map"><div class="grp"><b>第一组 · 文件基础</b><span>FILE * 与 fopen</span><span>r / w / a / b 模式</span><span>判空与 fclose</span></div><div class="grp"><b>第二组 · 读写</b><span>fprintf / fscanf</span><span>返回值与 EOF 循环</span><span>结构体持久化</span></div><div class="grp"><b>第三组 · 调试</b><span>断点与监视</span><span>单步与变量变化</span><span>-g -Wall 编译</span></div></div></section><section class="site-sec" id="s5"><h2><span class="no">5</span>实训任务与验收<span class="meta">4 张任务卡 · 100 分自评</span></h2><div class="site-task"><h4>任务 11-1　任务 11-1　成员成绩持久化</h4><ol><li>将第 10 章的 Member 数组写入 members.txt，每人一行「姓名 成绩」。</li><li>重新运行程序时先读文件，再追加 1 位新成员，最后整体写回。</li><li>删除 members.txt 后再运行，确认程序不崩溃且提示文件不存在。</li></ol><div class="check">验收：☐ fopen 后判空 ☐ 每次打开都配对 fclose ☐ 缺文件场景有容错</div></div><div class="site-task"><h4>任务 11-2　任务 11-2　单步调试排序循环</h4><ol><li>在冒泡排序内层 if 处设断点，观察 i、j 与 a[j]、a[j+1] 的变化。</li><li>记录一次交换前后数组的状态，验证内层循环上界 N-1-i 的作用。</li></ol><div class="check">验收：☐ 能说明断点位置选择理由 ☐ 附一组变量变化记录 ☐ 无越界访问</div></div></section><section class="site-sec" id="s6"><h2><span class="no">6</span>高频报错与调试<span class="meta">教材真实诊断</span></h2><div class="site-err"><span class="msg">segmentation fault 发生在 fopen 之后</span><p><b>原因：</b>文件打开失败返回 NULL，未判空就直接 fprintf(fp, ...)。</p><p><b>修复：</b>始终在读写前判断 if (fp == NULL) 并提前返回；确认文件路径与工作目录一致。</p></div><div class="site-err"><span class="msg">读取文件时最后一条记录被打印两次</span><p><b>原因：</b>用 while (!feof(fp)) 作为循环条件，feof 只在读失败后才置位。</p><p><b>修复：</b>改用 while (fscanf(fp, &quot;%19s %d&quot;, name, &amp;score) == 2) 按实际匹配项数控制循环。</p></div><div class="site-err"><span class="msg">写入中文姓名后记事本打开乱码</span><p><b>原因：</b>源文件、控制台与文本文件的编码不一致（UTF-8 与 GBK）。</p><p><b>修复：</b>统一编辑器与终端为 UTF-8；跨平台交换文件时在文档中注明编码。</p></div></section><section class="site-sec" id="s7"><h2><span class="no">7</span>习题、自检与 AI 助学</h2><h3>课后习题</h3><ol><li>fopen 的 &quot;w&quot; 与 &quot;a&quot; 模式有什么区别？误用 &quot;w&quot; 会造成什么后果？</li><li>为什么不建议用 while (!feof(fp)) 读文件？写出正确循环条件。</li><li>简述断点调试四步法，并说明 gcc -g 的作用。</li></ol><h3>AI 提问示例</h3><div class="site-ai"><ul><li><code>问报错：程序一打开文件就崩溃，可能与 NULL 指针有什么关系？</code></li><li><code>问概念：feof 为什么不能作为循环条件？</code></li></ul></div><p class="note">提示：先自己写出判断与代码，再用 AI 核对；所有建议需经 GCC 编译验证。</p></section><section class="site-sec" id="s8"><h2><span class="no">8</span>本章小结</h2><div class="site-summary">文件让程序有了「跨运行记忆」，判空与关闭是两条铁律。调试则是一套可复现的方法：设断点、看变量、单步走、锁定第一个异常值。</div></section></main><div class="site-pager"><div class="si"><a href="ch10.html">← 上一章：结构体、共用体与枚举</a><span class="mid">第 11 / 12 章</span><a href="ch12.html">下一章：综合实战：学生成绩管理系统 →</a></div></div><div class="site-footer"><div class="si"><b>C程序设计</b> 课程教学网站 · 8 模块 / 12 章 / 72 学时 / 26 个实训任务<br>贯穿项目：青蓝社团成绩与活动管理平台（控制台版） · 环境：Dev-C++ / VS Code + MinGW-w64（GCC）<br><a href="../index.html">首页</a> · <a href="../chapters.html">课程目录</a> · <a href="../resources.html">配套资源</a> · <a href="../README.md">使用说明</a><div class="fl">© 2026 李维勇（liwy@njcit.cn）版权所有 · 全站零动画、零第三方库，可离线打开</div></div></div>
+</body>
+</html>
